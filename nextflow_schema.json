@@ -49,6 +49,27 @@
             "type": "object",
             "fa_icon": "fas fa-dna",
             "description": "Reference genome related files and options required for the workflow.",
+            "required": [
+                "genome_fasta",
+                "genome_fai",
+                "genome_dict",
+                "germline_resource",
+                "germline_resource_tbi",
+                "sage_known_hotspots_somatic",
+                "sage_highconf_regions",
+                "sage_pon",
+                "ensembl_vep_cache",
+                "hmf_ensembl_data",
+                "curation_ann",
+                "gridss_index",
+                "gridss_pon_breakends",
+                "gridss_pon_breakpoints",
+                "gridss_known_fusions",
+                "gridss_repeatmasker_annotations",
+                "targets_bed",
+                "interval_list",
+                "jumble_ref"
+            ],
             "properties": {
                 "genome": {
                     "type": "string",
@@ -75,117 +96,205 @@
                 },
                 "genome_fasta": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.fa(sta)?$",
                     "description": "Path to reference genome FASTA.",
+                    "help_text": "Mandatory. Must end with `.fa` or `.fasta`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "genome_fai": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.fai$",
                     "description": "Path to reference genome FAI.",
+                    "help_text": "Mandatory. Must end with `.fai`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "genome_dict": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.dict$",
                     "description": "Path to reference genome dict.",
+                    "help_text": "Mandatory. Must end with `.dict`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "bwamem2_index": {
                     "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
                     "description": "Path to reference genome bwa-mem2 index.",
+                    "help_text": "Optional. If not provided, the bwa-mem2 index is built from `--genome_fasta`. Must be an existing directory.",
                     "fa_icon": "far fa-file-code"
                 },
                 "dbsnp_vcf": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.vcf\\.gz$",
                     "description": "Path to dbSNP VCF file for variant annotation.",
+                    "help_text": "Optional. Must end with `.vcf.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "dbsnp_vcf_tbi": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.vcf\\.gz\\.tbi$",
                     "description": "Path to dbSNP VCF tabix index file.",
+                    "help_text": "Optional. Must end with `.vcf.gz.tbi`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "germline_resource": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.vcf\\.gz$",
                     "description": "Path to germline resource file.",
+                    "help_text": "Mandatory. Must end with `.vcf.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "germline_resource_tbi": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.vcf\\.gz\\.tbi$",
                     "description": "Path to germline resource tabix index file.",
+                    "help_text": "Mandatory. Must end with `.vcf.gz.tbi`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "sage_known_hotspots_somatic": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.vcf\\.gz$",
                     "description": "Path to known somatic hotspots file for SAGE.",
+                    "help_text": "Mandatory. Must end with `.vcf.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "sage_highconf_regions": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.bed(\\.gz)?$",
                     "description": "Path to high confidence regions file for SAGE.",
+                    "help_text": "Mandatory. Must end with `.bed` or `.bed.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "sage_pon": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.tsv(\\.gz)?$",
                     "description": "Path to Panel of Normals file for SAGE.",
+                    "help_text": "Mandatory. Must end with `.tsv` or `.tsv.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "ensembl_vep_cache": {
                     "type": "string",
+                    "format": "path",
+                    "exists": true,
                     "description": "Path to Ensembl VEP cache directory or a `.tar.gz` archive of it.",
+                    "help_text": "Mandatory. Can be either a directory or a `.tar.gz` archive, which is extracted at runtime.",
                     "fa_icon": "far fa-file-code"
                 },
                 "hmf_ensembl_data": {
                     "type": "string",
+                    "format": "path",
+                    "exists": true,
                     "description": "Path to HMF Ensembl data resources directory or a `.tar.gz` archive of it.",
+                    "help_text": "Mandatory. Can be either a directory or a `.tar.gz` archive, which is extracted at runtime.",
                     "fa_icon": "far fa-file-code"
                 },
                 "curation_ann": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.csv$",
                     "description": "Path to curation annotation file.",
+                    "help_text": "Mandatory. Must end with `.csv`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "gridss_index": {
                     "type": "string",
+                    "format": "path",
+                    "exists": true,
                     "description": "Path to GRIDSS genome index directory or a `.tar.gz` archive of it.",
+                    "help_text": "Mandatory. Can be either a directory or a `.tar.gz` archive, which is extracted at runtime.",
                     "fa_icon": "far fa-file-code"
                 },
                 "gridss_config": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.properties$",
                     "description": "Path to GRIDSS configuration file.",
+                    "help_text": "Optional. Must end with `.properties`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "gridss_pon_breakends": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.bed(\\.gz)?$",
                     "description": "Path to GRIDSS Panel of Normals breakends file.",
+                    "help_text": "Mandatory. Must end with `.bed` or `.bed.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "gridss_pon_breakpoints": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.bedpe(\\.gz)?$",
                     "description": "Path to GRIDSS Panel of Normals breakpoints file.",
+                    "help_text": "Mandatory. Must end with `.bedpe` or `.bedpe.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "gridss_known_fusions": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.bedpe(\\.gz)?$",
                     "description": "Path to known fusions file for GRIDSS.",
+                    "help_text": "Mandatory. Must end with `.bedpe` or `.bedpe.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "gridss_repeatmasker_annotations": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.fa(sta)?(\\.gz)?$",
                     "description": "Path to RepeatMasker annotations for GRIDSS.",
+                    "help_text": "Mandatory. Must end with `.fa`, `.fasta`, `.fa.gz` or `.fasta.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "targets_bed": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.bed(\\.gz)?$",
                     "description": "Path to the BED file containing target regions.",
+                    "help_text": "Mandatory. Must end with `.bed` or `.bed.gz`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "interval_list": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.interval_list$",
                     "description": "Path to the slopped interval list file.",
+                    "help_text": "Mandatory. Must end with `.interval_list`.",
                     "fa_icon": "far fa-file-code"
                 },
                 "jumble_ref": {
                     "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(rds|RDS)$",
                     "description": "Path to the reference RDS (R data object) for Jumble.",
+                    "help_text": "Mandatory. Must end with `.rds` or `.RDS`.",
                     "fa_icon": "far fa-file-code"
                 }
             }
