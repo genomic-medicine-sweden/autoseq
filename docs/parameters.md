@@ -22,29 +22,29 @@ Reference genome related files and options required for the workflow.
 | `genome` | Name of iGenomes reference. (accepted: `GRCh37`\|`GRCh38`) <details><summary>Help</summary><small>If using a reference genome configured in the pipeline using iGenomes, use this parameter to give the ID for the reference. This is then used to build the full paths for all required reference genome files e.g. `--genome GRCh38`. <br><br>See the [nf-core website docs](https://nf-co.re/usage/reference_genomes) for more details.</small></details>| `string` | GRCh37 |  |  |
 | `igenomes_ignore` | Do not load the iGenomes reference config. <details><summary>Help</summary><small>Do not load `igenomes.config` when running the pipeline. You may choose this option if you observe clashes between custom parameters and those supplied in `igenomes.config`.</small></details>| `boolean` | True |  | True |
 | `igenomes_base` | The base path to the igenomes reference files | `string` | s3://ngi-igenomes/igenomes/ |  | True |
-| `genome_fasta` | Path to reference genome FASTA. | `string` |  |  |  |
-| `genome_fai` | Path to reference genome FAI. | `string` |  |  |  |
-| `genome_dict` | Path to reference genome dict. | `string` |  |  |  |
-| `bwamem2_index` | Path to reference genome bwa-mem2 index. | `string` |  |  |  |
-| `dbsnp_vcf` | Path to dbSNP VCF file for variant annotation. | `string` |  |  |  |
-| `dbsnp_vcf_tbi` | Path to dbSNP VCF tabix index file. | `string` |  |  |  |
-| `germline_resource` | Path to germline resource file. | `string` |  |  |  |
-| `germline_resource_tbi` | Path to germline resource tabix index file. | `string` |  |  |  |
-| `sage_known_hotspots_somatic` | Path to known somatic hotspots file for SAGE. | `string` |  |  |  |
-| `sage_highconf_regions` | Path to high confidence regions file for SAGE. | `string` |  |  |  |
-| `sage_pon` | Path to Panel of Normals file for SAGE. | `string` |  |  |  |
-| `ensembl_vep_cache` | Path to Ensembl VEP cache directory. | `string` |  |  |  |
-| `hmf_ensembl_data` | Path to HMF Ensembl data resources directory. | `string` |  |  |  |
-| `curation_ann` | Path to curation annotation file. | `string` |  |  |  |
-| `gridss_index` | Path to GRIDSS genome index. | `string` |  |  |  |
-| `gridss_config` | Path to GRIDSS configuration file. | `string` |  |  |  |
-| `gridss_pon_breakends` | Path to GRIDSS Panel of Normals breakends file. | `string` |  |  |  |
-| `gridss_pon_breakpoints` | Path to GRIDSS Panel of Normals breakpoints file. | `string` |  |  |  |
-| `gridss_known_fusions` | Path to known fusions file for GRIDSS. | `string` |  |  |  |
-| `gridss_repeatmasker_annotations` | Path to RepeatMasker annotations for GRIDSS. | `string` |  |  |  |
-| `targets_bed` | Path to the BED file containing target regions. | `string` |  |  |  |
-| `interval_list` | Path to the slopped interval list file. | `string` |  |  |  |
-| `jumble_ref` | Path to the reference RDS (R data object) for Jumble. | `string` |  |  |  |
+| `genome_fasta` | Path to reference genome FASTA. <details><summary>Help</summary><small>Mandatory. Must end with `.fa` or `.fasta`.</small></details>| `string` |  | True |  |
+| `genome_fai` | Path to reference genome FAI. <details><summary>Help</summary><small>Mandatory. Must end with `.fai`.</small></details>| `string` |  | True |  |
+| `genome_dict` | Path to reference genome dict. <details><summary>Help</summary><small>Mandatory. Must end with `.dict`.</small></details>| `string` |  | True |  |
+| `bwamem2_index` | Path to reference genome bwa-mem2 index. <details><summary>Help</summary><small>Optional. If not provided, the bwa-mem2 index is built from `--genome_fasta`. Must be an existing directory.</small></details>| `string` |  |  |  |
+| `dbsnp_vcf` | Path to dbSNP VCF file for variant annotation. <details><summary>Help</summary><small>Optional. Must end with `.vcf.gz`.</small></details>| `string` |  |  |  |
+| `dbsnp_vcf_tbi` | Path to dbSNP VCF tabix index file. <details><summary>Help</summary><small>Optional. Must end with `.vcf.gz.tbi`.</small></details>| `string` |  |  |  |
+| `germline_resource` | Path to germline resource file. <details><summary>Help</summary><small>Mandatory. Must end with `.vcf.gz`.</small></details>| `string` |  | True |  |
+| `germline_resource_tbi` | Path to germline resource tabix index file. <details><summary>Help</summary><small>Mandatory. Must end with `.vcf.gz.tbi`.</small></details>| `string` |  | True |  |
+| `sage_known_hotspots_somatic` | Path to known somatic hotspots file for SAGE. <details><summary>Help</summary><small>Mandatory. Must end with `.vcf.gz`.</small></details>| `string` |  | True |  |
+| `sage_highconf_regions` | Path to high confidence regions file for SAGE. <details><summary>Help</summary><small>Mandatory. Must end with `.bed` or `.bed.gz`.</small></details>| `string` |  | True |  |
+| `sage_pon` | Path to Panel of Normals file for SAGE. <details><summary>Help</summary><small>Mandatory. Must end with `.tsv` or `.tsv.gz`.</small></details>| `string` |  | True |  |
+| `ensembl_vep_cache` | Path to Ensembl VEP cache directory or a `.tar.gz` archive of it. <details><summary>Help</summary><small>Mandatory. Can be either a directory or a `.tar.gz` archive, which is extracted at runtime.</small></details>| `string` |  | True |  |
+| `hmf_ensembl_data` | Path to HMF Ensembl data resources directory or a `.tar.gz` archive of it. <details><summary>Help</summary><small>Mandatory. Can be either a directory or a `.tar.gz` archive, which is extracted at runtime.</small></details>| `string` |  | True |  |
+| `curation_ann` | Path to curation annotation file. <details><summary>Help</summary><small>Mandatory. Must end with `.csv`.</small></details>| `string` |  | True |  |
+| `gridss_index` | Path to GRIDSS genome index directory or a `.tar.gz` archive of it. <details><summary>Help</summary><small>Mandatory. Can be either a directory or a `.tar.gz` archive, which is extracted at runtime.</small></details>| `string` |  | True |  |
+| `gridss_config` | Path to GRIDSS configuration file. <details><summary>Help</summary><small>Optional. Must end with `.properties`.</small></details>| `string` |  |  |  |
+| `gridss_pon_breakends` | Path to GRIDSS Panel of Normals breakends file. <details><summary>Help</summary><small>Mandatory. Must end with `.bed` or `.bed.gz`.</small></details>| `string` |  | True |  |
+| `gridss_pon_breakpoints` | Path to GRIDSS Panel of Normals breakpoints file. <details><summary>Help</summary><small>Mandatory. Must end with `.bedpe` or `.bedpe.gz`.</small></details>| `string` |  | True |  |
+| `gridss_known_fusions` | Path to known fusions file for GRIDSS. <details><summary>Help</summary><small>Mandatory. Must end with `.bedpe` or `.bedpe.gz`.</small></details>| `string` |  | True |  |
+| `gridss_repeatmasker_annotations` | Path to RepeatMasker annotations for GRIDSS. <details><summary>Help</summary><small>Mandatory. Must end with `.fa`, `.fasta`, `.fa.gz` or `.fasta.gz`.</small></details>| `string` |  | True |  |
+| `targets_bed` | Path to the BED file containing target regions. <details><summary>Help</summary><small>Mandatory. Must end with `.bed` or `.bed.gz`.</small></details>| `string` |  | True |  |
+| `interval_list` | Path to the slopped interval list file. <details><summary>Help</summary><small>Mandatory. Must end with `.interval_list`.</small></details>| `string` |  | True |  |
+| `jumble_ref` | Path to the reference RDS (R data object) for Jumble. <details><summary>Help</summary><small>Mandatory. Must end with `.rds` or `.RDS`.</small></details>| `string` |  | True |  |
 
 ## Other options
 
@@ -72,9 +72,6 @@ Other options specific to this pipeline.
 | `minpurity` | Minimum tumour purity estimate accepted by PureCN; solutions below this threshold are discarded | `number` | 0.05 |  |  |
 | `purecn_error` | Expected sequencing error rate passed to PureCN for modelling variant allele frequencies | `number` | 0.0005 |  |  |
 | `minaf` | Minimum variant allele frequency for a SNV to be considered by PureCN | `number` | 0.01 |  |  |
-| `ensembl_vep_cache_tar` | Path to Ensembl VEP cache tar archive | `string` |  |  |  |
-| `gridss_index_tar` | Path to GRIDSS index tar archive | `string` |  |  |  |
-| `hmf_ensembl_data_tar` | Path to HMF Ensembl data tar archive | `string` |  |  |  |
 
 ## Generic options
 
