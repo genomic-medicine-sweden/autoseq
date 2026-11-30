@@ -184,7 +184,7 @@ workflow AUTOSEQ {
     //
 
     // Branch samples by tumor/normal
-    ch_aligned_bam
+    ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" }
         .branch { meta, _bam, _bai ->
             tumor: meta.sample_type == "tumor"
             normal: meta.sample_type == "normal"
@@ -282,7 +282,7 @@ workflow AUTOSEQ {
     //
 
     CALL_CNVS(
-        ch_aligned_bam,
+        ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" },
         ch_curation_ann,
         ch_jumble_ref,
     )
@@ -292,7 +292,7 @@ workflow AUTOSEQ {
     //
 
     CALL_SVS(
-        ch_aligned_bam,
+        ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" },
         ch_genome_fai,
         ch_genome_fasta,
         ch_gridss_config,
