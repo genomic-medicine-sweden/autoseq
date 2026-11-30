@@ -55,7 +55,8 @@ workflow ALIGNMENT {
                 id         : meta.sample_name,
                 case_id    : meta.case_id,
                 sample_name: meta.sample_name,
-                sample_type: meta.sample_type
+                sample_type: meta.sample_type,
+                analysis_type: meta.analysis_type,
             ]
             tuple(sample_meta, bam)
         }
