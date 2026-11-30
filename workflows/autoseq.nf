@@ -290,9 +290,8 @@ workflow AUTOSEQ {
     //
     // SUBWORKFLOW: SV Calling
     //
-
     CALL_SVS(
-        ch_aligned_bam,
+        ch_aligned_bam.filter{ meta, _bam -> meta.analysis_type == "tumor_normal" },
         ch_genome_fai,
         ch_genome_fasta,
         ch_gridss_config,
