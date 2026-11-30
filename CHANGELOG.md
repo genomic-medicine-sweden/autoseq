@@ -94,6 +94,8 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #150 ](https://github.com/genomic-medicine-sweden/autoseq/pull/150) Refactored samplesheet processing logic to remove code duplication.
 - [ #152 ](https://github.com/genomic-medicine-sweden/autoseq/pull/152) Updated the nf-core `gridss/assemble`, `gridss/call`, `gridss/extractoverlappingfragments` and `gridss/preprocess` modules, which now strip JVM `Picked up ...` lines from the version capture.
 - [ #153 ](https://github.com/genomic-medicine-sweden/autoseq/pull/153) Refactored test configs to include a `test_base.config` for common test parameters and a separate config with specific inputs for each analysis type.
+- [ #139 ](https://github.com/genomic-medicine-sweden/autoseq/pull/139) Aligned the `CALL_SOMATIC_SNVS` subworkflow with the coding conventions.
+- [ #158 ](https://github.com/genomic-medicine-sweden/autoseq/pull/158) Propagate `meta.analysis_type` beyond the alignment step for non-umi analyses.
 
 ### `Fixed`
 
@@ -123,6 +125,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #124 ](https://github.com/genomic-medicine-sweden/autoseq/pull/124) Joined the `PURECN_RUN` inputs on `case_id` instead of `combine`, so tumor CNR/SEG are no longer cross-paired with other cases' Mutect2 VCFs. Added `case_id` to the `PROFILE_TUMOR_BIOMARKERS` nf-test inputs and removed the "without VCF" test.
 - [ #128 ](https://github.com/genomic-medicine-sweden/autoseq/pull/128) Skipped `FASTP` in the UMI branch so raw reads go straight to `CAT_FASTQ` and `UMI_PROCESSING`, and updated the `test_umi` snapshots.
 - [ #137 ](https://github.com/genomic-medicine-sweden/autoseq/pull/137) Added `-i 'FILTER="PASS"'` to `PASSFILTER_FOR_MUTECT2` and `PASSFILTER_FOR_SAGE` so only PASS variants are merged by `SOMATIC_VCFMERGE`.
+- [ #154 ](https://github.com/genomic-medicine-sweden/autoseq/pull/154) Patched the `vt/normalize` and `vt/decompose` containers to fix a reference mismatch error.
 
 ### `Removed`
 
