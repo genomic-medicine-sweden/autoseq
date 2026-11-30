@@ -8,7 +8,8 @@
                             "id": "TUMOR",
                             "case_id": "TEST",
                             "sample_name": "TUMOR",
-                            "sample_type": "tumor"
+                            "sample_type": "tumor",
+                            "analysis_type": "tumor_only"
                         },
                         "TUMOR_dedup.bai:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
@@ -19,7 +20,8 @@
                             "id": "TUMOR",
                             "case_id": "TEST",
                             "sample_name": "TUMOR",
-                            "sample_type": "tumor"
+                            "sample_type": "tumor",
+                            "analysis_type": "tumor_only"
                         },
                         "TUMOR_dedup.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
@@ -30,17 +32,18 @@
                             "id": "TUMOR",
                             "case_id": "TEST",
                             "sample_name": "TUMOR",
-                            "sample_type": "tumor"
+                            "sample_type": "tumor",
+                            "analysis_type": "tumor_only"
                         },
                         "TUMOR_dedup.bam.metrics:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-09-15T16:03:07.660613661",
+        "timestamp": "2026-11-30T16:09:47.623569",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     },
     "multi-lane tumor sample": {
@@ -51,7 +54,8 @@
                         "id": "TUMOR",
                         "case_id": "TEST",
                         "sample_name": "TUMOR",
-                        "sample_type": "tumor"
+                        "sample_type": "tumor",
+                        "analysis_type": "tumor_only"
                     },
                     "f61b9fbc22ec519ac91385ef25f7f51b"
                 ]
@@ -62,7 +66,8 @@
                         "id": "TUMOR",
                         "case_id": "TEST",
                         "sample_name": "TUMOR",
-                        "sample_type": "tumor"
+                        "sample_type": "tumor",
+                        "analysis_type": "tumor_only"
                     },
                     "TUMOR_dedup.bai"
                 ]
@@ -73,16 +78,17 @@
                         "id": "TUMOR",
                         "case_id": "TEST",
                         "sample_name": "TUMOR",
-                        "sample_type": "tumor"
+                        "sample_type": "tumor",
+                        "analysis_type": "tumor_only"
                     },
                     "TUMOR_dedup.bam.metrics"
                 ]
             ]
         ],
-        "timestamp": "2026-09-15T16:02:54.508835561",
+        "timestamp": "2026-11-30T16:09:29.508908",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     }
 }
