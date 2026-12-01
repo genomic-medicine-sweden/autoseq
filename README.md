@@ -28,7 +28,7 @@
 6. Somatic Variant Calling ([`GATK Mutect2`](https://gatk.broadinstitute.org/hc/en-us/articles/30332058799003-Mutect2), [`SAGE`](https://github.com/hartwigmedical/hmftools/tree/master/sage))
 7. Germline Variant Calling ([`GATK HaplotypeCaller`](https://gatk.broadinstitute.org/hc/en-us/articles/30332006386459-HaplotypeCaller), )
 8. Structural Variant Calling and Filtering ([`GRIDSS`](https://github.com/PapenfussLab/gridss), [`GRIPSS`](https://github.com/hartwigmedical/hmftools/tree/gripss-v2.4/gripss))
-9. Copy Number Variant Calling ([`Jumble`](https://github.com/ClinSeq/jumble))
+9. Copy Number Variant Calling ([`Jumble`](https://github.com/ClinSeq/jumble_scripts))
 10. Annotation of variants ([`VEP`](https://www.ensembl.org/info/docs/tools/vep/index.html))
 11. PureCN for CNV annotation and purity/ploidy estimation ([`PureCN`](https://github.com/lima1/PureCN))
 12. MSIsensor2 for MSI status estimation ([`MSIsensor2`](https://github.com/niu-lab/msisensor2))
