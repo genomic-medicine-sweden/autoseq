@@ -1,0 +1,66 @@
+nextflow_process {
+
+    name "Test Process CLASSIFY_TUMOR_ONLY_VARIANTS"
+    script "../main.nf"
+    process "CLASSIFY_TUMOR_ONLY_VARIANTS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "classify_tumor_only_variants"
+
+    test("mutect2 tumor-only vep vcf") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', analysis_type:'tumor_only' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_ONLY_mutect2_filtered.vep.vcf.gz', checkIfExists: true)
+                ])
+                input[1] = 0.01
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                // fixture: 9 records -> 4 likely_germline, 3 somatic, 2 dropped (see test-datasets scripts/make_mock_tumor_only_vep_vcf.py)
+                { assert path(process.out.likely_germline_vcf[0][1]).vcf.variants.size() == 4 },
+                { assert path(process.out.somatic_vcf[0][1]).vcf.variants.size() == 3 },
+                { assert snapshot(
+                    process.out.likely_germline_vcf.collect { meta, vcf -> [meta, "${file(vcf).name}:${path(vcf).vcf.variantsMD5}"] },
+                    process.out.likely_germline_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
+                    process.out.somatic_vcf.collect { meta, vcf -> [meta, "${file(vcf).name}:${path(vcf).vcf.variantsMD5}"] },
+                    process.out.somatic_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
+                    process.out.versions
+                ).match() }
+            )
+        }
+    }
+
+    test("mutect2 tumor-only vep vcf - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', analysis_type:'tumor_only' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_ONLY_mutect2_filtered.vep.vcf.gz', checkIfExists: true)
+                ])
+                input[1] = 0.01
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+    }
+
+}
