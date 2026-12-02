@@ -1,0 +1,111 @@
+{
+    "Tumor Only analysis with '-profile test_tumor_only'": {
+        "content": [
+            13,
+            {
+                "BWAMEM2_INDEX": {
+                    "bwamem2": "2.2.1"
+                },
+                "BWAMEM2_MEM": {
+                    "bwamem2": "2.2.1",
+                    "samtools": "1.22.1"
+                },
+                "FASTP": {
+                    "fastp": "1.3.6"
+                },
+                "FASTQC": {
+                    "fastqc": "0.12.1"
+                },
+                "MARKDUPLICATES": {
+                    "gatk4": "4.7.0.0",
+                    "samtools": 1.21
+                },
+                "UNTAR_GRIDSS_INDEX": {
+                    "untar": 1.34
+                },
+                "UNTAR_HMF_ENSEMBL_DATA": {
+                    "untar": 1.34
+                },
+                "UNTAR_MSISENSOR2_MODELS": {
+                    "untar": 1.34
+                },
+                "UNTAR_VEP_CACHE": {
+                    "untar": 1.34
+                },
+                "Workflow": {
+                    "genomic-medicine-sweden/autoseq": "v1.0.0dev"
+                }
+            },
+            [
+                "multiqc",
+                "multiqc/multiqc_report.html",
+                "pipeline_info",
+                "pipeline_info/autoseq_software_mqc_versions.yml"
+            ],
+            [
+                
+            ],
+            [
+                
+            ],
+            [
+                
+            ]
+        ],
+        "timestamp": "2026-12-02T13:27:33.894128",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "Tumor Only analysis with '-profile test_tumor_only' - stub": {
+        "content": [
+            13,
+            {
+                "BWAMEM2_INDEX": {
+                    "bwamem2": "2.2.1"
+                },
+                "BWAMEM2_MEM": {
+                    "bwamem2": "2.2.1",
+                    "samtools": "1.22.1"
+                },
+                "FASTP": {
+                    "fastp": "1.3.6"
+                },
+                "FASTQC": {
+                    "fastqc": "0.12.1"
+                },
+                "MARKDUPLICATES": {
+                    "gatk4": "4.7.0.0",
+                    "samtools": 1.21
+                },
+                "UNTAR_GRIDSS_INDEX": {
+                    "untar": 1.34
+                },
+                "UNTAR_HMF_ENSEMBL_DATA": {
+                    "untar": 1.34
+                },
+                "UNTAR_MSISENSOR2_MODELS": {
+                    "untar": 1.34
+                },
+                "UNTAR_VEP_CACHE": {
+                    "untar": 1.34
+                },
+                "Workflow": {
+                    "genomic-medicine-sweden/autoseq": "v1.0.0dev"
+                }
+            },
+            [
+                "multiqc",
+                "multiqc/multiqc_report.html",
+                "pipeline_info",
+                "pipeline_info/autoseq_software_mqc_versions.yml"
+            ]
+        ],
+        "timestamp": "2026-12-02T13:28:09.276624",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    }
+}
