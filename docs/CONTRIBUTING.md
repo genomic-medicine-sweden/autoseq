@@ -156,7 +156,7 @@ You can also run `nf-test test <path> (...)` or `nf-test test --tag <tag> (...)`
 >
 > - `nextflow run . -profile test` for a default test run of a Tumor Normal analysis.
 > - `nextflow run . -profile test_tumor_normal_umi` for a test run of a Tumor Normal UMI analysis.
-> - `nextflow run . -profile test_tumor_only` for a test run of a Tumor Only analysis.
+> - `nextflow run . -profile test_tumor_only_umi` for a test run of a Tumor Only UMI analysis.
 >
 > When running nf-test with the command mentioned above, the correct test profile will be automatically applied for each test.
 
