@@ -166,6 +166,7 @@ workflow AUTOSEQ {
         ch_multiqc_files = ch_multiqc_files.mix(ALIGNMENT.out.dedup_metrics.collect{it -> it[1]}.ifEmpty([]))
         ch_aligned_bam = ALIGNMENT.out.dedup_bam
             .join(ALIGNMENT.out.dedup_bai)
+            .filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" } // Disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS for Tumor Only analyses until support is implemented.
     }
 
     //
@@ -186,7 +187,6 @@ workflow AUTOSEQ {
 
     // Branch samples by tumor/normal
     ch_aligned_bam
-        .filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" } // Disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS for Tumor Only analyses until support is implemented.
         .branch { meta, _bam, _bai ->
             tumor: meta.sample_type == "tumor"
             normal: meta.sample_type == "normal"
