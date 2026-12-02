@@ -186,7 +186,7 @@ workflow AUTOSEQ {
 
     // Branch samples by tumor/normal
     ch_aligned_bam
-        .filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" } // Disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS until Tumor Only support is implemented.
+        .filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" } // Disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS for Tumor Only analyses until support is implemented.
         .branch { meta, _bam, _bai ->
             tumor: meta.sample_type == "tumor"
             normal: meta.sample_type == "normal"
@@ -284,7 +284,7 @@ workflow AUTOSEQ {
     //
 
     CALL_CNVS(
-        ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" }, // Filter to disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS until Tumor Only support is implemented.
+        ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" }, // Filter to disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS for Tumor Only analyses until support is implemented.
         ch_curation_ann,
         ch_jumble_ref,
     )
@@ -294,7 +294,7 @@ workflow AUTOSEQ {
     //
 
     CALL_SVS(
-        ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" }, // Filter to disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS until Tumor Only support is implemented.
+        ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" }, // Filter to disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS for Tumor Only analyses until support is implemented.
         ch_genome_fai,
         ch_genome_fasta,
         ch_gridss_config,
