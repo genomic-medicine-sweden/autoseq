@@ -95,12 +95,14 @@ workflow BAM_TUMOR_NORMAL_SOMATIC_VARIANT_CALLING_GATK {
         .join(ch_orientation, failOnDuplicate: true, failOnMismatch: true)
         .join(ch_segment, failOnDuplicate: true, failOnMismatch: true)
         .join(ch_contamination, failOnDuplicate: true, failOnMismatch: true)
+    
+    ch_filtermutect_in_reference = ch_fasta
+        .join(ch_fai.map { meta, fai, _gzi -> [meta, fai] }, failOnDuplicate: true, failOnMismatch: true)
+        .join(ch_dict, failOnDuplicate: true, failOnMismatch: true)
 
     GATK4_FILTERMUTECTCALLS(
         ch_filtermutect_in,
-        ch_fasta,
-        ch_fai.map { meta, fai, _gzi -> [meta, fai] },
-        ch_dict,
+        ch_filtermutect_in_reference,
     )
 
     emit:
