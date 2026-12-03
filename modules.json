@@ -213,7 +213,7 @@
                 "nf-core": {
                     "bam_somatic_variant_calling_gatk": {
                         "branch": "master",
-                        "git_sha": "f0ddcc9f94a38e883b449b2019d095f36a05d7e7",
+                        "git_sha": "366f90abc7a065f1cdb72fdac467f3b51408741f",
                         "installed_by": ["subworkflows"]
                     },
                     "fastq_create_umi_consensus_fgbio": {
