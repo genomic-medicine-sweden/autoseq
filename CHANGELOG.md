@@ -45,6 +45,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #146 ](https://github.com/genomic-medicine-sweden/autoseq/pull/146) Added MSIsensor2 MSI detection on tumor BAMs to the `PROFILE_TUMOR_BIOMARKERS` subworkflow, publishing the results to `msi/`.
 - [ #146 ](https://github.com/genomic-medicine-sweden/autoseq/pull/146) Added the required `--msisensor2_models` input parameter, accepting the MSIsensor2 models directory or a `.tar.gz` archive of it, enforced by schema validation.
 - [ #157 ](https://github.com/genomic-medicine-sweden/autoseq/pull/157) Added test config, profile and pipeline test for Tumor Only analyses.
+- [ #162 ](https://github.com/genomic-medicine-sweden/autoseq/pull/162) Added test config, profile and pipeline test for Tumor Only UMI analyses.
 
 ### `Changed`
 
