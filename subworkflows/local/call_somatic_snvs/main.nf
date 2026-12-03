@@ -14,7 +14,7 @@ include { VT_NORMALIZE                                          } from '../../..
 
 workflow CALL_SOMATIC_SNVS {
     take:
-    ch_bam_bai                     // channel: [mandatory] [ val(meta), [ path(tumor_bam), path(normal_bam) ], [ path(tumor_bai), path(normal_bai) ], path(intervals) ]
+    ch_bam_bai                     // channel: [mandatory] [ val(meta), path(tumor_bam), path(tumor_bai), path(normal_bam), path(normal_bai)]
     ch_ensembl_data_resources      // channel: [mandatory] [ val(meta), path(dir) ]
     ch_ensembl_vep_cache           // channel: [mandatory] [ val(meta), path(cache) ]
     ch_fai                         // channel: [mandatory] [ val(meta), path(fai) ]
@@ -81,8 +81,13 @@ workflow CALL_SOMATIC_SNVS {
         .join(INDEX_VCF.out.tbi)
 
     // Call somatic SNVs using SAGE in tumor-normal mode
+    ch_sage_somatic_in = ch_bam_bai.map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
+        [meta, [tumor_input, normal_input], [tumor_input_index, normal_input_index]]
+        }
+        .combine(ch_interval_file)
+
     SAGE_SOMATIC(
-        ch_bam_bai,
+        ch_sage_somatic_in,
         ch_fasta,
         ch_fai,
         ch_genome_dict,

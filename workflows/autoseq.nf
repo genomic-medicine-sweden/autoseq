@@ -208,8 +208,7 @@ workflow AUTOSEQ {
     // Join tumor and normal by case_id and create somatic calling format
     ch_input_paired = tumor_ch
         .join(normal_ch, by: 0)
-        .combine(ch_interval_list)
-        .map { case_id, tumor_meta, tumor_bam, tumor_bai, normal_meta, normal_bam, normal_bai, _meta_intervals, intervals_file ->
+        .map { case_id, tumor_meta, tumor_bam, tumor_bai, normal_meta, normal_bam, normal_bai ->
             // Create comprehensive meta map
             def meta = [
                 id: case_id,
@@ -220,8 +219,8 @@ workflow AUTOSEQ {
                 normal_sample: normal_meta.sample_name
             ]
 
-            // Return in desired format: [meta, [tumor.bam, normal.bam], [tumor.bai, normal.bai], intervals]
-            [meta, [tumor_bam, normal_bam], [tumor_bai, normal_bai], intervals_file]
+            // Return in desired format
+            [meta, tumor_bam, tumor_bai, normal_bam, normal_bai]
         }
 
     // genome version for sage and gripss
