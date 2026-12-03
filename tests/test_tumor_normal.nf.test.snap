@@ -41,10 +41,7 @@
                 "GATK4_GENOTYPEGVCFS": {
                     "gatk4": "4.7.0.0"
                 },
-                "GATK4_GETPILEUPSUMMARIES_NORMAL": {
-                    "gatk4": "4.7.0.0"
-                },
-                "GATK4_GETPILEUPSUMMARIES_TUMOR": {
+                "GATK4_GETPILEUPSUMMARIES": {
                     "gatk4": "4.7.0.0"
                 },
                 "GATK4_HAPLOTYPECALLER": {
@@ -363,10 +360,7 @@
                 "GATK4_GENOTYPEGVCFS": {
                     "gatk4": "4.7.0.0"
                 },
-                "GATK4_GETPILEUPSUMMARIES_NORMAL": {
-                    "gatk4": "4.7.0.0"
-                },
-                "GATK4_GETPILEUPSUMMARIES_TUMOR": {
+                "GATK4_GETPILEUPSUMMARIES": {
                     "gatk4": "4.7.0.0"
                 },
                 "GATK4_HAPLOTYPECALLER": {

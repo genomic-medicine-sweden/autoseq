@@ -2,19 +2,19 @@
 // Subworkflow for somatic SNV calling
 //
 
-include { BAM_TUMOR_NORMAL_SOMATIC_VARIANT_CALLING_GATK as CALL_GATK_MUTECT2 } from '../../../subworkflows/nf-core/bam_tumor_normal_somatic_variant_calling_gatk/main'
-include { BCFTOOLS_FILTER as PASSFILTER_FOR_MUTECT2                         } from '../../../modules/nf-core/bcftools/filter/main'
-include { BCFTOOLS_FILTER as PASSFILTER_FOR_SAGE                            } from '../../../modules/nf-core/bcftools/filter/main'
-include { ENSEMBLVEP_VEP as ANNOTATE_VEP                                    } from '../../../modules/nf-core/ensemblvep/vep/main'
-include { SAGE_SOMATIC                                                      } from '../../../modules/local/sage/somatic/main'
-include { SOMATIC_VCFMERGE                                                  } from '../../../modules/local/vcfmerge/main'
-include { TABIX_TABIX as INDEX_VCF                                          } from '../../../modules/nf-core/tabix/tabix/main'
-include { VT_DECOMPOSE                                                      } from '../../../modules/nf-core/vt/decompose/main'
-include { VT_NORMALIZE                                                      } from '../../../modules/nf-core/vt/normalize/main'
+include { BAM_SOMATIC_VARIANT_CALLING_GATK as CALL_GATK_MUTECT2 } from '../../../subworkflows/nf-core/bam_somatic_variant_calling_gatk/main'
+include { BCFTOOLS_FILTER as PASSFILTER_FOR_MUTECT2             } from '../../../modules/nf-core/bcftools/filter/main'
+include { BCFTOOLS_FILTER as PASSFILTER_FOR_SAGE                } from '../../../modules/nf-core/bcftools/filter/main'
+include { ENSEMBLVEP_VEP as ANNOTATE_VEP                        } from '../../../modules/nf-core/ensemblvep/vep/main'
+include { SAGE_SOMATIC                                          } from '../../../modules/local/sage/somatic/main'
+include { SOMATIC_VCFMERGE                                      } from '../../../modules/local/vcfmerge/main'
+include { TABIX_TABIX as INDEX_VCF                              } from '../../../modules/nf-core/tabix/tabix/main'
+include { VT_DECOMPOSE                                          } from '../../../modules/nf-core/vt/decompose/main'
+include { VT_NORMALIZE                                          } from '../../../modules/nf-core/vt/normalize/main'
 
 workflow CALL_SOMATIC_SNVS {
     take:
-    ch_bam_bai                     // channel: [mandatory] [ val(meta), [ path(tumor_bam), path(normal_bam) ], [ path(tumor_bai), path(normal_bai) ], path(intervals) ]
+    ch_bam_bai                     // channel: [mandatory] [ val(meta), path(tumor_bam), path(tumor_bai), path(normal_bam), path(normal_bai)]
     ch_ensembl_data_resources      // channel: [mandatory] [ val(meta), path(dir) ]
     ch_ensembl_vep_cache           // channel: [mandatory] [ val(meta), path(cache) ]
     ch_fai                         // channel: [mandatory] [ val(meta), path(fai) ]
@@ -47,7 +47,7 @@ workflow CALL_SOMATIC_SNVS {
         return tuple(meta, fai, [])
     }
 
-    // Call somatic SNVs using GATK Mutect2 in tumor-normal mode
+    // Call somatic SNVs using GATK Mutect2
     CALL_GATK_MUTECT2(
         ch_bam_bai,
         ch_fasta,
@@ -81,8 +81,13 @@ workflow CALL_SOMATIC_SNVS {
         .join(INDEX_VCF.out.tbi)
 
     // Call somatic SNVs using SAGE in tumor-normal mode
+    ch_sage_somatic_in = ch_bam_bai.map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
+        [meta, [tumor_input, normal_input], [tumor_input_index, normal_input_index]]
+        }
+        .combine(ch_interval_file)
+
     SAGE_SOMATIC(
-        ch_bam_bai,
+        ch_sage_somatic_in,
         ch_fasta,
         ch_fai,
         ch_genome_dict,
@@ -139,8 +144,7 @@ workflow CALL_SOMATIC_SNVS {
     mutect2_stats          = CALL_GATK_MUTECT2.out.filtered_stats      // channel: [ val(meta), path(stats) ]
     mutect2_unfiltered_tbi = CALL_GATK_MUTECT2.out.mutect2_tbi         // channel: [ val(meta), path(tbi) ]
     mutect2_unfiltered_vcf = CALL_GATK_MUTECT2.out.mutect2_vcf         // channel: [ val(meta), path(vcf) ]
-    pileup_table_normal    = CALL_GATK_MUTECT2.out.pileup_table_normal // channel: [ val(meta), path(table) ]
-    pileup_table_tumor     = CALL_GATK_MUTECT2.out.pileup_table_tumor  // channel: [ val(meta), path(table) ]
+    pileup_table           = CALL_GATK_MUTECT2.out.pileup_table        // channel: [ val(meta), path(table) ]
     sage_tbi               = SAGE_SOMATIC.out.tbi                      // channel: [ val(meta), path(tbi) ]
     sage_vcf               = SAGE_SOMATIC.out.vcf                      // channel: [ val(meta), path(vcf) ]
     somatic_tbi            = SOMATIC_VCFMERGE.out.tbi                  // channel: [ val(meta), path(tbi) ]
