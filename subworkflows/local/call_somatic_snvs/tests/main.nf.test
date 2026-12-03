@@ -65,15 +65,15 @@ nextflow_workflow {
                 input[1] = UNTAR_ENSEMBL_DATA.out.untar.collect()
                 input[2] = UNTAR_VEP_CACHE.out.untar.collect()
                 input[3] = channel.value([
-                    [ id:'genome_fai' ],
+                    [ id:'reference' ],
                     file(params.pipelines_testdata_base_path + 'reference/GRCh37/genome/human_g1k_v37_decoy.fasta.fai', checkIfExists: true)
                 ])
                 input[4] = channel.value([
-                    [ id:'genome' ],
+                    [ id:'reference' ],
                     file(params.pipelines_testdata_base_path + 'reference/GRCh37/genome/human_g1k_v37_decoy.fasta', checkIfExists: true)
                 ])
                 input[5] = channel.value([
-                    [ id:'genome_dict' ],
+                    [ id:'reference' ],
                     file(params.pipelines_testdata_base_path + 'reference/GRCh37/genome/human_g1k_v37_decoy.dict', checkIfExists: true)
                 ])
                 input[6] = channel.value(file(params.pipelines_testdata_base_path + 'reference/GRCh37/annotations/af-only-gnomad.raw.sites.vcf.gz', checkIfExists: true))
@@ -143,28 +143,23 @@ nextflow_workflow {
                 """
                 input[0] = channel.of([
                     [ id:'TEST', case_id:'TEST', tumor_id:'TUMOR', normal_id:'NORMAL', tumor_sample:'TUMOR', normal_sample:'NORMAL' ],
-                    [
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bam', checkIfExists: true),
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bam', checkIfExists: true)
-                    ],
-                    [
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bai', checkIfExists: true),
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bai', checkIfExists: true)
-                    ],
-                    file(params.pipelines_testdata_base_path + 'reference/GRCh37/targets/test_panel.targets.slopped20.interval_list', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bam', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bai', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bam', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bai', checkIfExists: true)
                 ])
                 input[1] = UNTAR_ENSEMBL_DATA.out.untar.collect()
                 input[2] = UNTAR_VEP_CACHE.out.untar.collect()
                 input[3] = channel.value([
-                    [ id:'genome_fai' ],
+                    [ id:'reference' ],
                     file(params.pipelines_testdata_base_path + 'reference/GRCh37/genome/human_g1k_v37_decoy.fasta.fai', checkIfExists: true)
                 ])
                 input[4] = channel.value([
-                    [ id:'genome' ],
+                    [ id:'reference' ],
                     file(params.pipelines_testdata_base_path + 'reference/GRCh37/genome/human_g1k_v37_decoy.fasta', checkIfExists: true)
                 ])
                 input[5] = channel.value([
-                    [ id:'genome_dict' ],
+                    [ id:'reference' ],
                     file(params.pipelines_testdata_base_path + 'reference/GRCh37/genome/human_g1k_v37_decoy.dict', checkIfExists: true)
                 ])
                 input[6] = channel.value(file(params.pipelines_testdata_base_path + 'reference/GRCh37/annotations/af-only-gnomad.raw.sites.vcf.gz', checkIfExists: true))

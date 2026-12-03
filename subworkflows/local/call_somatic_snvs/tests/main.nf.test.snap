@@ -144,32 +144,8 @@
                     "TUMOR_NORMAL.contamination.table:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
             ],
-            [
-                [
-                    {
-                        "id": "TEST",
-                        "case_id": "TEST",
-                        "tumor_id": "TUMOR",
-                        "normal_id": "NORMAL",
-                        "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
-                    },
-                    "TEST_TUMOR.pileups.table:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ]
-            ],
-            [
-                [
-                    {
-                        "id": "TEST",
-                        "case_id": "TEST",
-                        "tumor_id": "TUMOR",
-                        "normal_id": "NORMAL",
-                        "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
-                    },
-                    "TEST_NORMAL.pileups.table:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ]
-            ],
+            null,
+            null,
             [
                 [
                     {
@@ -187,10 +163,10 @@
                 "versions.yml:md5,770bc1ffe972799e73555b39bcfb7ed8"
             ]
         ],
-        "timestamp": "2026-10-12T12:50:47.800895622",
+        "timestamp": "2026-12-03T14:10:25.159588",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     },
     "paired tumor and normal samples": {
