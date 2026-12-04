@@ -35,6 +35,7 @@ nextflow_process {
                 { assert process.success },
                 { assert snapshot(
                     process.out.html.collect { meta, html -> [meta, file(html).name] },
+                    process.out.png.collect { meta, png -> [meta, file(png).name] },
                     process.out.versions_jumble
                 ).match() }
             )
@@ -67,6 +68,7 @@ nextflow_process {
                 { assert process.success },
                 { assert snapshot(
                     process.out.html.collect { meta, html -> [meta, file(html).name] },
+                    process.out.png.collect { meta, png -> [meta, file(png).name] },
                     process.out.versions_jumble
                 ).match() }
             )
