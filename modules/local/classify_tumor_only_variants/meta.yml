@@ -10,8 +10,7 @@ description: |
     - likely_germline: FILTER contains germline (Mutect2)
     - likely_germline: CSQ gnomADg_AF > gnomad_af_threshold (strictly greater)
     - somatic: everything else; missing gnomADg_AF counts as no gnomAD evidence
-  Likely germline records carry INFO/GERMLINE_EVIDENCE listing every matched rule
-  (panel_of_normals, mutect2_germline, gnomad_af). The FILTER column is unchanged.
+  Records are written unchanged (INFO and FILTER columns as in the input).
 keywords:
   - germline
   - gnomad
@@ -53,7 +52,7 @@ output:
             e.g. `[ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', analysis_type:'tumor_only' ]`
       - "*.likely_germline.vcf.gz":
           type: file
-          description: Bgzipped VCF with likely germline records, annotated with INFO/GERMLINE_EVIDENCE
+          description: Bgzipped VCF with likely germline records
           pattern: "*.likely_germline.vcf.gz"
           ontologies:
             - edam: "http://edamontology.org/format_3016" # VCF

@@ -5,21 +5,17 @@ Split a VEP-annotated Mutect2 tumor-only VCF into somatic and likely germline VC
 
 Record selection:
     - Keep a record only if every FILTER tag is in KEEP_FILTERS (PASS, panel_of_normals, germline).
-    - Drop all other records, including mixed tags (e.g. germline;strand_bias) and FILTER '.'.
+    - Drop all other records, including mixed tags (e.g. germline;strand_bias)
 
 Classification of kept records:
     - likely_germline: FILTER contains panel_of_normals.
     - likely_germline: FILTER contains germline (Mutect2).
     - likely_germline: CSQ gnomADg_AF > --gnomad-af-threshold (strictly greater).
-    - somatic: everything else.
-    - Missing/empty gnomADg_AF counts as no gnomAD evidence.
-    - Multiple CSQ entries or '&'-joined values: the maximum gnomADg_AF is used.
+    - somatic: FILTER is PASS.
 
 Output:
     - <output>.somatic.vcf.gz + .tbi
     - <output>.likely_germline.vcf.gz + .tbi
-    - INFO/GERMLINE_EVIDENCE on likely_germline records: panel_of_normals, mutect2_germline,
-      gnomad_af (comma separated, every matching rule).
     - FILTER column unchanged.
 
 Usage example:
@@ -44,11 +40,6 @@ CSQ_FIELD = "CSQ"
 GERMLINE_FILTER = "germline"
 PON_FILTER = "panel_of_normals"
 KEEP_FILTERS = {"PASS", PON_FILTER, GERMLINE_FILTER}
-
-EVIDENCE_TAG = "GERMLINE_EVIDENCE"
-EVIDENCE_GNOMAD = "gnomad_af"
-EVIDENCE_GERMLINE = "mutect2_germline"
-EVIDENCE_PON = "panel_of_normals"
 
 
 def csq_field_index(header: VariantHeader, field: str) -> int:
@@ -84,34 +75,18 @@ def is_kept(filters: list[str]) -> bool:
     return bool(filters) and set(filters) <= KEEP_FILTERS
 
 
-def germline_evidence(filters: list[str], gnomad_af: float | None, threshold: float) -> list[str]:
-    """Germline rules matched by a kept record; empty list means somatic."""
-    evidence = []
-    if PON_FILTER in filters:
-        evidence.append(EVIDENCE_PON)
-    if GERMLINE_FILTER in filters:
-        evidence.append(EVIDENCE_GERMLINE)
-    if gnomad_af is not None and gnomad_af > threshold:
-        evidence.append(EVIDENCE_GNOMAD)
-    return evidence
-
-
-def build_output_header(template: VariantHeader, threshold: float) -> VariantHeader:
-    """Input header plus the GERMLINE_EVIDENCE INFO definition."""
-    header = template.copy()
-    header.add_meta(
-        "INFO",
-        items=[
-            ("ID", EVIDENCE_TAG),
-            ("Number", "."),
-            ("Type", "String"),
-            (
-                "Description",
-                "Likely germline evidence: panel_of_normals (FILTER), mutect2_germline (FILTER), "
-                f"gnomad_af ({AF_FIELD} > {threshold})",
-            ),
-        ],
+def is_likely_germline(filters: list[str], gnomad_af: float | None, threshold: float) -> bool:
+    """True when a kept record matches any germline rule; False means somatic."""
+    return (
+        PON_FILTER in filters
+        or GERMLINE_FILTER in filters
+        or (gnomad_af is not None and gnomad_af > threshold)
     )
+
+
+def build_output_header(template: VariantHeader) -> VariantHeader:
+    """Input header plus the script version."""
+    header = template.copy()
     header.add_meta("classify_tumor_only_variants_version", __version__)
     return header
 
@@ -124,7 +99,7 @@ def classify(input_path: str, output_prefix: str, threshold: float) -> dict[str,
 
     with VariantFile(input_path) as in_vcf:
         af_index = csq_field_index(in_vcf.header, AF_FIELD)
-        header = build_output_header(in_vcf.header, threshold)
+        header = build_output_header(in_vcf.header)
         with (
             VariantFile(somatic_path, "wz", header=header) as somatic_vcf,
             VariantFile(germline_path, "wz", header=header) as germline_vcf,
@@ -136,9 +111,7 @@ def classify(input_path: str, output_prefix: str, threshold: float) -> dict[str,
                     counts["dropped"] += 1
                     continue
                 record.translate(header)
-                evidence = germline_evidence(filters, max_gnomad_af(record, af_index), threshold)
-                if evidence:
-                    record.info[EVIDENCE_TAG] = evidence
+                if is_likely_germline(filters, max_gnomad_af(record, af_index), threshold):
                     germline_vcf.write(record)
                     counts["likely_germline"] += 1
                 else:
