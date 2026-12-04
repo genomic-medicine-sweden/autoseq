@@ -51,9 +51,9 @@
             ],
             [
                 [
-                    "CLASSIFY_TUMOR_ONLY_VARIANTS",
-                    "classify_tumor_only_variants",
-                    "classify_tumor_only_variants.py 1.0.0"
+                    "CLASSIFY_TUMOR_ONLY_SNVS",
+                    "classify_tumor_only_snvs",
+                    "classify_tumor_only_snvs.py 1.0.0"
                 ]
             ]
         ],
@@ -116,9 +116,9 @@
                 ],
                 "versions": [
                     [
-                        "CLASSIFY_TUMOR_ONLY_VARIANTS",
-                        "classify_tumor_only_variants",
-                        "classify_tumor_only_variants.py 1.0.0"
+                        "CLASSIFY_TUMOR_ONLY_SNVS",
+                        "classify_tumor_only_snvs",
+                        "classify_tumor_only_snvs.py 1.0.0"
                     ]
                 ]
             }

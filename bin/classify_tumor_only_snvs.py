@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""classify_tumor_only_variants.py
+"""classify_tumor_only_snvs.py
 
 Split a VEP-annotated Mutect2 tumor-only VCF into somatic and likely germline VCFs.
 
@@ -11,7 +11,7 @@ Classification of kept records:
     - likely_germline: FILTER contains panel_of_normals.
     - likely_germline: FILTER contains germline (Mutect2).
     - likely_germline: CSQ gnomADg_AF > --gnomad-af-threshold (strictly greater).
-    - somatic: FILTER is PASS.
+    - somatic: remaining PASS records.
 
 Output:
     - <output>.somatic.vcf.gz + .tbi
@@ -19,7 +19,7 @@ Output:
     - FILTER column unchanged.
 
 Usage example:
-    classify_tumor_only_variants.py --input TUMOR.vep.vcf.gz --output TUMOR \\
+    classify_tumor_only_snvs.py --input TUMOR.vep.vcf.gz --output TUMOR \\
         --gnomad-af-threshold 0.01
 """
 
@@ -33,7 +33,7 @@ from pysam import VariantFile, VariantHeader, VariantRecord
 
 __version__ = "1.0.0"
 
-logger = logging.getLogger("classify_tumor_only_variants")
+logger = logging.getLogger("classify_tumor_only_snvs")
 
 AF_FIELD = "gnomADg_AF"
 CSQ_FIELD = "CSQ"
@@ -87,7 +87,7 @@ def is_likely_germline(filters: list[str], gnomad_af: float | None, threshold: f
 def build_output_header(template: VariantHeader) -> VariantHeader:
     """Input header plus the script version."""
     header = template.copy()
-    header.add_meta("classify_tumor_only_variants_version", __version__)
+    header.add_meta("classify_tumor_only_snvs_version", __version__)
     return header
 
 

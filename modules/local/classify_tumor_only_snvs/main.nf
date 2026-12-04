@@ -1,4 +1,4 @@
-process CLASSIFY_TUMOR_ONLY_VARIANTS {
+process CLASSIFY_TUMOR_ONLY_SNVS {
     tag "${meta.id}"
     label 'process_single'
 
@@ -16,7 +16,7 @@ process CLASSIFY_TUMOR_ONLY_VARIANTS {
     tuple val(meta), path("*.likely_germline.vcf.gz.tbi"), emit: likely_germline_tbi
     tuple val(meta), path("*.somatic.vcf.gz")            , emit: somatic_vcf
     tuple val(meta), path("*.somatic.vcf.gz.tbi")        , emit: somatic_tbi
-    tuple val("${task.process}"), val('classify_tumor_only_variants'), eval("classify_tumor_only_variants.py --version"), topic: versions, emit: versions
+    tuple val("${task.process}"), val('classify_tumor_only_snvs'), eval("classify_tumor_only_snvs.py --version"), topic: versions, emit: versions
 
     when:
     task.ext.when == null || task.ext.when
@@ -26,7 +26,7 @@ process CLASSIFY_TUMOR_ONLY_VARIANTS {
     def prefix = task.ext.prefix ?: "${meta.id}"
 
     """
-    classify_tumor_only_variants.py \\
+    classify_tumor_only_snvs.py \\
         --input ${vcf} \\
         --output ${prefix} \\
         --gnomad-af-threshold ${gnomad_af_threshold} \\

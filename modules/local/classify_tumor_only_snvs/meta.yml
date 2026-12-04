@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-name: "classify_tumor_only_variants"
+name: "classify_tumor_only_snvs"
 description: |
   Splits a VEP-annotated Mutect2 tumor-only VCF into somatic and likely germline VCFs.
   Record selection:
@@ -19,7 +19,7 @@ keywords:
   - tumor-only
   - vcf
 tools:
-  - classify_tumor_only_variants:
+  - classify_tumor_only_snvs:
       description: Standalone python script that splits a VEP-annotated Mutect2 tumor-only VCF into somatic and likely germline VCFs
       homepage: "https://www.python.org/"
       documentation: "https://docs.python.org/3/"
@@ -94,10 +94,10 @@ topics:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - classify_tumor_only_variants:
+      - classify_tumor_only_snvs:
           type: string
           description: The name of the tool
-      - classify_tumor_only_variants.py --version:
+      - classify_tumor_only_snvs.py --version:
           type: eval
           description: The expression to obtain the version of the tool
 

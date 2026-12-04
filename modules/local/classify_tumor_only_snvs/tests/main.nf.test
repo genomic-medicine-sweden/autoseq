@@ -1,12 +1,12 @@
 nextflow_process {
 
-    name "Test Process CLASSIFY_TUMOR_ONLY_VARIANTS"
+    name "Test Process CLASSIFY_TUMOR_ONLY_SNVS"
     script "../main.nf"
-    process "CLASSIFY_TUMOR_ONLY_VARIANTS"
+    process "CLASSIFY_TUMOR_ONLY_SNVS"
 
     tag "modules"
     tag "modules_local"
-    tag "classify_tumor_only_variants"
+    tag "classify_tumor_only_snvs"
 
     test("mutect2 tumor-only vep vcf") {
 
