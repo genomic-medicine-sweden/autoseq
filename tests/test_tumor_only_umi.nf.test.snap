@@ -1,7 +1,7 @@
 {
     "Tumor Only UMI analysis with '-profile test_tumor_only_umi'": {
         "content": [
-            17,
+            18,
             {
                 "BWAMEM2_INDEX": {
                     "bwamem2": "2.2.1"
@@ -102,7 +102,7 @@
     },
     "Tumor Only UMI analysis with '-profile test_tumor_only_umi' - stub": {
         "content": [
-            17,
+            18,
             {
                 "BWAMEM2_INDEX": {
                     "bwamem2": "2.2.1"
