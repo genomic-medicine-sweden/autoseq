@@ -52,15 +52,10 @@ nextflow_workflow {
                 """
                 input[0] = channel.of([
                     [ id:'TEST', case_id:'TEST', tumor_id:'TUMOR', normal_id:'NORMAL', tumor_sample:'TUMOR', normal_sample:'NORMAL' ],
-                    [
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bam', checkIfExists: true),
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bam', checkIfExists: true)
-                    ],
-                    [
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bai', checkIfExists: true),
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bai', checkIfExists: true)
-                    ],
-                    file(params.pipelines_testdata_base_path + 'reference/GRCh37/targets/test_panel.targets.slopped20.interval_list', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bam', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bai', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bam', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bai', checkIfExists: true)
                 ])
                 input[1] = UNTAR_ENSEMBL_DATA.out.untar.collect()
                 input[2] = UNTAR_VEP_CACHE.out.untar.collect()
@@ -125,8 +120,7 @@ nextflow_workflow {
                     workflow.out.somatic_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
                     workflow.out.vep_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
                     workflow.out.contamination_table,
-                    workflow.out.pileup_table_tumor,
-                    workflow.out.pileup_table_normal,
+                    workflow.out.pileup_table,
                     workflow.out.mutect2_stats,
                     workflow.out.versions
                 ).match() }
@@ -143,15 +137,10 @@ nextflow_workflow {
                 """
                 input[0] = channel.of([
                     [ id:'TEST', case_id:'TEST', tumor_id:'TUMOR', normal_id:'NORMAL', tumor_sample:'TUMOR', normal_sample:'NORMAL' ],
-                    [
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bam', checkIfExists: true),
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bam', checkIfExists: true)
-                    ],
-                    [
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bai', checkIfExists: true),
-                        file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bai', checkIfExists: true)
-                    ],
-                    file(params.pipelines_testdata_base_path + 'reference/GRCh37/targets/test_panel.targets.slopped20.interval_list', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bam', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bai', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bam', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bai', checkIfExists: true)
                 ])
                 input[1] = UNTAR_ENSEMBL_DATA.out.untar.collect()
                 input[2] = UNTAR_VEP_CACHE.out.untar.collect()
@@ -215,8 +204,7 @@ nextflow_workflow {
                     workflow.out.somatic_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
                     workflow.out.vep_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
                     workflow.out.contamination_table,
-                    workflow.out.pileup_table_tumor,
-                    workflow.out.pileup_table_normal,
+                    workflow.out.pileup_table,
                     workflow.out.mutect2_stats,
                     workflow.out.versions
                 ).match() }

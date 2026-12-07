@@ -154,10 +154,8 @@
                         "tumor_sample": "TUMOR",
                         "normal_sample": "NORMAL"
                     },
-                    "TEST_TUMOR.pileups.table:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ]
-            ],
-            [
+                    "TEST_normal.pileups.table:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
                 [
                     {
                         "id": "TEST",
@@ -167,7 +165,7 @@
                         "tumor_sample": "TUMOR",
                         "normal_sample": "NORMAL"
                     },
-                    "TEST_NORMAL.pileups.table:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "TEST_tumor.pileups.table:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
             ],
             [
@@ -187,10 +185,10 @@
                 "versions.yml:md5,770bc1ffe972799e73555b39bcfb7ed8"
             ]
         ],
-        "timestamp": "2026-10-12T12:50:47.800895622",
+        "timestamp": "2026-12-03T14:38:30.750574",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     },
     "paired tumor and normal samples": {
@@ -348,10 +346,8 @@
                         "tumor_sample": "TUMOR",
                         "normal_sample": "NORMAL"
                     },
-                    "TEST_TUMOR.pileups.table:md5,84bf40340a0433542ba926fad290c8eb"
-                ]
-            ],
-            [
+                    "TEST_normal.pileups.table:md5,24b0f7ca933ea5839821f4041b79f9b2"
+                ],
                 [
                     {
                         "id": "TEST",
@@ -361,7 +357,7 @@
                         "tumor_sample": "TUMOR",
                         "normal_sample": "NORMAL"
                     },
-                    "TEST_NORMAL.pileups.table:md5,24b0f7ca933ea5839821f4041b79f9b2"
+                    "TEST_tumor.pileups.table:md5,84bf40340a0433542ba926fad290c8eb"
                 ]
             ],
             [
@@ -381,10 +377,10 @@
                 "versions.yml:md5,770bc1ffe972799e73555b39bcfb7ed8"
             ]
         ],
-        "timestamp": "2026-10-12T12:50:26.083718511",
+        "timestamp": "2026-12-03T14:36:47.540937",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.04.0"
         }
     }
 }
