@@ -166,7 +166,7 @@ workflow AUTOSEQ {
         ch_multiqc_files = ch_multiqc_files.mix(ALIGNMENT.out.dedup_metrics.collect{it -> it[1]}.ifEmpty([]))
         ch_aligned_bam = ALIGNMENT.out.dedup_bam
             .join(ALIGNMENT.out.dedup_bai)
-            .filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" } // Disable CALL_CNVS and CALL_SVS and downstream processes for Tumor Only analyses until support is implemented.
+            // .filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" } // Disable CALL_CNVS and CALL_SVS and downstream processes for Tumor Only analyses until support is implemented.
     }
 
     //
@@ -206,28 +206,47 @@ workflow AUTOSEQ {
         }
 
     // Join tumor and normal by case_id and create somatic calling format
-    ch_input_paired = tumor_ch
-        .join(normal_ch, by: 0)
-        .map { case_id, tumor_meta, tumor_bam, tumor_bai, normal_meta, normal_bam, normal_bai ->
+    ch_call_somatic_snvs_in = ch_aligned_bam
+        .map {meta, bam, bai -> [meta.case_id, meta.sample_type, meta, bam, bai] }
+        .groupTuple() // Group by case_id
+        .dump(tag: "grouped_by_case_id")
+        .map { case_id, sample_type_list, meta_list, bam_list, bai_list ->
+
+            def tumor_index = sample_type_list.indexOf("tumor")
+            def tumor_meta = meta_list[tumor_index]
+            def tumor_bai  = bai_list[tumor_index]
+            def tumor_bam  = bam_list[tumor_index]
+
             // Create comprehensive meta map
             def meta = [
                 id: case_id,
                 case_id: case_id,
                 tumor_id: tumor_meta.id,
-                normal_id: normal_meta.id,
                 tumor_sample: tumor_meta.sample_name,
-                normal_sample: normal_meta.sample_name
+                analysis_type: tumor_meta.analysis_type,
             ]
 
-            // Return in desired format
-            [meta, tumor_bam, tumor_bai, normal_bam, normal_bai]
+            if (meta.analysis_type == "tumor_only") {
+                return [meta, tumor_bam, tumor_bai, [], []]
+            }
+            else {
+                def normal_index = sample_type_list.indexOf("normal")
+                def normal_meta = meta_list[normal_index]
+                def normal_bam = bam_list[normal_index]
+                def normal_bai = bai_list[normal_index]
+
+                meta.normal_id = normal_meta.id
+                meta.normal_sample = normal_meta.sample_name
+
+                return [meta, tumor_bam, tumor_bai, normal_bam, normal_bai]
+            }
         }
 
     // genome version for sage and gripss
     def genome_version = val_genome.equals("GRCh37") ? '37' : '38'
 
     CALL_SOMATIC_SNVS (
-        ch_input_paired,
+        ch_call_somatic_snvs_in.dump(tag: "ch_input_paired"),
         ch_hmf_ensembl_data,
         ch_ensembl_vep_cache,
         ch_genome_fai,
