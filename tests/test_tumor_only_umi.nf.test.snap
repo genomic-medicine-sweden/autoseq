@@ -20,6 +20,9 @@
                     "gatk4": "4.7.0.0",
                     "samtools": 1.21
                 },
+                "MSISENSOR2_MSI": {
+                    "msisensor2": 0.1
+                },
                 "PICARD_COLLECTHSMETRICS": {
                     "picard": "3.5.0"
                 },
@@ -55,6 +58,10 @@
                 "dpyd",
                 "dpyd/TUMOR.DPYD.csv",
                 "dpyd/TUMOR.DPYD.json",
+                "msi",
+                "msi/TUMOR_msisensor2",
+                "msi/TUMOR_msisensor2_dis",
+                "msi/TUMOR_msisensor2_somatic",
                 "multiqc",
                 "multiqc/multiqc_report.html",
                 "pipeline_info",
@@ -73,6 +80,8 @@
             [
                 "TUMOR.DPYD.csv:md5,1421172466850143df4b9eca249156dc",
                 "TUMOR.DPYD.json:md5,d2035d04b6bba7cdad1da8b35309f9bd",
+                "TUMOR_msisensor2:md5,a3290f7539dbbf83777e8590156c0e28",
+                "TUMOR_msisensor2_dis:md5,3a62613abc886884aa4b0ddcabbfed3c",
                 "TUMOR.flagstat:md5,b36d12a8315482f1eb4628fdc3f556aa"
             ],
             [
@@ -82,7 +91,7 @@
                 ]
             ],
             [
-                
+
             ]
         ],
         "timestamp": "2026-12-07T17:13:38.786195",
@@ -112,6 +121,9 @@
                     "gatk4": "4.7.0.0",
                     "samtools": 1.21
                 },
+                "MSISENSOR2_MSI": {
+                    "msisensor2": 0.1
+                },
                 "PICARD_COLLECTHSMETRICS": {
                     "picard": "3.5.0"
                 },
@@ -147,6 +159,10 @@
                 "dpyd",
                 "dpyd/TUMOR.DPYD.csv",
                 "dpyd/TUMOR.DPYD.json",
+                "msi",
+                "msi/TUMOR_msisensor2",
+                "msi/TUMOR_msisensor2_dis",
+                "msi/TUMOR_msisensor2_somatic",
                 "multiqc",
                 "multiqc/multiqc_report.html",
                 "pipeline_info",
