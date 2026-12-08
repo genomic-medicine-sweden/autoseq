@@ -14,8 +14,8 @@ process CLASSIFY_TUMOR_ONLY_SNVS {
     output:
     tuple val(meta), path("*.likely_germline.vcf.gz")    , emit: likely_germline_vcf
     tuple val(meta), path("*.likely_germline.vcf.gz.tbi"), emit: likely_germline_tbi
-    tuple val(meta), path("*.somatic.vcf.gz")            , emit: somatic_vcf
-    tuple val(meta), path("*.somatic.vcf.gz.tbi")        , emit: somatic_tbi
+    tuple val(meta), path("*.likely_somatic.vcf.gz")     , emit: likely_somatic_vcf
+    tuple val(meta), path("*.likely_somatic.vcf.gz.tbi") , emit: likely_somatic_tbi
     tuple val("${task.process}"), val('classify_tumor_only_snvs'), eval("classify_tumor_only_snvs.py --version"), topic: versions, emit: versions
 
     when:
@@ -39,7 +39,7 @@ process CLASSIFY_TUMOR_ONLY_SNVS {
     """
     echo "" | gzip > ${prefix}.likely_germline.vcf.gz
     touch ${prefix}.likely_germline.vcf.gz.tbi
-    echo "" | gzip > ${prefix}.somatic.vcf.gz
-    touch ${prefix}.somatic.vcf.gz.tbi
+    echo "" | gzip > ${prefix}.likely_somatic.vcf.gz
+    touch ${prefix}.likely_somatic.vcf.gz.tbi
     """
 }

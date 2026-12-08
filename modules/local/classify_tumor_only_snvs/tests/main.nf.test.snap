@@ -34,7 +34,7 @@
                         "sample_type": "tumor",
                         "analysis_type": "tumor_only"
                     },
-                    "TUMOR.somatic.vcf.gz:5c6a30fc9ed0dbd8713c428b7190a1e6"
+                    "TUMOR.likely_somatic.vcf.gz:5c6a30fc9ed0dbd8713c428b7190a1e6"
                 ]
             ],
             [
@@ -46,7 +46,7 @@
                         "sample_type": "tumor",
                         "analysis_type": "tumor_only"
                     },
-                    "TUMOR.somatic.vcf.gz.tbi"
+                    "TUMOR.likely_somatic.vcf.gz.tbi"
                 ]
             ],
             [
@@ -57,7 +57,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-04T09:40:05.7961843",
+        "timestamp": "2026-12-08T12:36:00.733619075",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -90,7 +90,7 @@
                         "TUMOR.likely_germline.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
-                "somatic_tbi": [
+                "likely_somatic_tbi": [
                     [
                         {
                             "id": "TUMOR",
@@ -99,10 +99,10 @@
                             "sample_type": "tumor",
                             "analysis_type": "tumor_only"
                         },
-                        "TUMOR.somatic.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "TUMOR.likely_somatic.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
-                "somatic_vcf": [
+                "likely_somatic_vcf": [
                     [
                         {
                             "id": "TUMOR",
@@ -111,7 +111,7 @@
                             "sample_type": "tumor",
                             "analysis_type": "tumor_only"
                         },
-                        "TUMOR.somatic.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                        "TUMOR.likely_somatic.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                     ]
                 ],
                 "versions": [
@@ -123,7 +123,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-01T15:48:17.518788849",
+        "timestamp": "2026-12-08T12:36:05.02242719",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

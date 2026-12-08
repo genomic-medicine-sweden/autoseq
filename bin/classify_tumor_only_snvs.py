@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """classify_tumor_only_snvs.py
 
-Split a VEP-annotated Mutect2 tumor-only VCF into somatic and likely germline VCFs.
+Split a VEP-annotated Mutect2 tumor-only VCF into likely somatic and likely germline VCFs.
 
 Record selection:
     - Keep a record only if every FILTER tag is in KEEP_FILTERS (PASS, panel_of_normals, germline).
@@ -11,10 +11,10 @@ Classification of kept records:
     - likely_germline: FILTER contains panel_of_normals.
     - likely_germline: FILTER contains germline (Mutect2).
     - likely_germline: CSQ gnomADg_AF > --gnomad-af-threshold (strictly greater).
-    - somatic: remaining PASS records.
+    - likely_somatic: remaining PASS records.
 
 Output:
-    - <output>.somatic.vcf.gz + .tbi
+    - <output>.likely_somatic.vcf.gz + .tbi
     - <output>.likely_germline.vcf.gz + .tbi
     - FILTER column unchanged.
 
@@ -76,7 +76,7 @@ def is_kept(filters: list[str]) -> bool:
 
 
 def is_likely_germline(filters: list[str], gnomad_af: float | None, threshold: float) -> bool:
-    """True when a kept record matches any germline rule; False means somatic."""
+    """True when a kept record matches any germline rule; False means likely somatic."""
     return (
         PON_FILTER in filters
         or GERMLINE_FILTER in filters
@@ -92,9 +92,9 @@ def build_output_header(template: VariantHeader) -> VariantHeader:
 
 
 def classify(input_path: str, output_prefix: str, threshold: float) -> dict[str, int]:
-    """Split the input VCF into somatic and likely germline VCFs; return record counts."""
-    counts = {"read": 0, "dropped": 0, "somatic": 0, "likely_germline": 0}
-    somatic_path = f"{output_prefix}.somatic.vcf.gz"
+    """Split the input VCF into likely somatic and likely germline VCFs; return record counts."""
+    counts = {"read": 0, "dropped": 0, "likely_somatic": 0, "likely_germline": 0}
+    somatic_path = f"{output_prefix}.likely_somatic.vcf.gz"
     germline_path = f"{output_prefix}.likely_germline.vcf.gz"
 
     with VariantFile(input_path) as in_vcf:
@@ -116,7 +116,7 @@ def classify(input_path: str, output_prefix: str, threshold: float) -> dict[str,
                     counts["likely_germline"] += 1
                 else:
                     somatic_vcf.write(record)
-                    counts["somatic"] += 1
+                    counts["likely_somatic"] += 1
 
     for path in (somatic_path, germline_path):
         pysam.tabix_index(path, preset="vcf", force=True)
@@ -135,7 +135,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Build the command line parser."""
     parser = argparse.ArgumentParser(
         description=(
-            "Split a VEP-annotated Mutect2 tumor-only VCF into somatic and likely germline "
+            "Split a VEP-annotated Mutect2 tumor-only VCF into likely somatic and likely germline "
             "VCFs (bgzipped + tabix indexed)."
         ),
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
@@ -145,7 +145,7 @@ def build_parser() -> argparse.ArgumentParser:
         "-o",
         "--output",
         required=True,
-        help="Output prefix; writes <prefix>.somatic.vcf.gz and <prefix>.likely_germline.vcf.gz",
+        help="Output prefix; writes <prefix>.likely_somatic.vcf.gz and <prefix>.likely_germline.vcf.gz",
     )
     parser.add_argument(
         "--gnomad-af-threshold",
@@ -168,10 +168,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     counts = classify(args.input, args.output, args.gnomad_af_threshold)
     logger.info(
-        "Read %d, dropped %d, somatic %d, likely_germline %d",
+        "Read %d, dropped %d, likely_somatic %d, likely_germline %d",
         counts["read"],
         counts["dropped"],
-        counts["somatic"],
+        counts["likely_somatic"],
         counts["likely_germline"],
     )
     return 0

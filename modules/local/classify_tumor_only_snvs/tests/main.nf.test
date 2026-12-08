@@ -28,8 +28,8 @@ nextflow_process {
                 { assert snapshot(
                     process.out.likely_germline_vcf.collect { meta, vcf -> [meta, "${file(vcf).name}:${path(vcf).vcf.variantsMD5}"] },
                     process.out.likely_germline_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
-                    process.out.somatic_vcf.collect { meta, vcf -> [meta, "${file(vcf).name}:${path(vcf).vcf.variantsMD5}"] },
-                    process.out.somatic_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
+                    process.out.likely_somatic_vcf.collect { meta, vcf -> [meta, "${file(vcf).name}:${path(vcf).vcf.variantsMD5}"] },
+                    process.out.likely_somatic_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
                     process.out.versions
                 ).match() }
             )
