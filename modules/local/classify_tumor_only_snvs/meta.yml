@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "classify_tumor_only_snvs"
+description: |
+  Splits a VEP-annotated Mutect2 tumor-only VCF into likely somatic and likely germline VCFs.
+  Record selection:
+    - Keep a record only if every FILTER tag is in KEEP_FILTERS (PASS, panel_of_normals, germline)
+    - drop all other records, including mixed tags (e.g. germline;strand_bias)
+  Classification of kept records:
+    - likely_germline: FILTER contains panel_of_normals
+    - likely_germline: FILTER contains germline (Mutect2)
+    - likely_germline: CSQ gnomADg_AF > gnomad_af_threshold (strictly greater)
+    - likely_somatic: everything else; missing gnomADg_AF counts as no gnomAD evidence
+  Records are written unchanged (INFO and FILTER columns as in the input).
+keywords:
+  - germline
+  - gnomad
+  - mutect2
+  - somatic
+  - tumor-only
+  - vcf
+tools:
+  - classify_tumor_only_snvs:
+      description: Standalone python script that splits a VEP-annotated Mutect2 tumor-only VCF into likely somatic and likely germline VCFs
+      homepage: "https://www.python.org/"
+      documentation: "https://docs.python.org/3/"
+  - pysam:
+      description: Python module for reading and manipulating SAM/BAM/VCF files
+      homepage: "https://pysam.readthedocs.io/en/latest/"
+      documentation: "https://pysam.readthedocs.io/en/latest/api.html"
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', analysis_type:'tumor_only' ]`
+    - vcf:
+        type: file
+        description: VEP-annotated (CSQ with gnomADg_AF) Mutect2 tumor-only VCF after FilterMutectCalls
+        pattern: "*.{vcf,vcf.gz}"
+        ontologies:
+          - edam: "http://edamontology.org/format_3016" # VCF
+  - gnomad_af_threshold:
+      type: float
+      description: Records with gnomADg_AF above this value (0-1) are classified as likely germline
+
+output:
+  likely_germline_vcf:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', analysis_type:'tumor_only' ]`
+      - "*.likely_germline.vcf.gz":
+          type: file
+          description: Bgzipped VCF with likely germline records
+          pattern: "*.likely_germline.vcf.gz"
+          ontologies:
+            - edam: "http://edamontology.org/format_3016" # VCF
+  likely_germline_tbi:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', analysis_type:'tumor_only' ]`
+      - "*.likely_germline.vcf.gz.tbi":
+          type: file
+          description: Tabix index for the likely germline VCF
+          pattern: "*.likely_germline.vcf.gz.tbi"
+  likely_somatic_vcf:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', analysis_type:'tumor_only' ]`
+      - "*.likely_somatic.vcf.gz":
+          type: file
+          description: Bgzipped VCF with likely somatic records
+          pattern: "*.likely_somatic.vcf.gz"
+          ontologies:
+            - edam: "http://edamontology.org/format_3016" # VCF
+  likely_somatic_tbi:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', analysis_type:'tumor_only' ]`
+      - "*.likely_somatic.vcf.gz.tbi":
+          type: file
+          description: Tabix index for the likely somatic VCF
+          pattern: "*.likely_somatic.vcf.gz.tbi"
+
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - classify_tumor_only_snvs:
+          type: string
+          description: The name of the tool
+      - classify_tumor_only_snvs.py --version:
+          type: eval
+          description: The expression to obtain the version of the tool
+
+authors:
+  - "@imsarath"
+maintainers:
+  - "@imsarath"
