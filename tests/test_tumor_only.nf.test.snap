@@ -1,8 +1,11 @@
 {
     "Tumor Only analysis with '-profile test_tumor_only'": {
         "content": [
-            18,
+            20,
             {
+                "ANNOTATE_CNVS": {
+                    "annotate_cnvs": "annotate_cnvs.py 1.0.0"
+                },
                 "BWAMEM2_INDEX": {
                     "bwamem2": "2.2.1"
                 },
@@ -15,6 +18,9 @@
                 },
                 "FASTQC": {
                     "fastqc": "0.12.1"
+                },
+                "JUMBLE_RUN": {
+                    "Jumble": "0.6.0"
                 },
                 "MARKDUPLICATES": {
                     "gatk4": "4.7.0.0",
@@ -55,6 +61,14 @@
                 "alignment",
                 "alignment/TUMOR_dedup.bai",
                 "alignment/TUMOR_dedup.bam",
+                "cnv",
+                "cnv/TUMOR.cnr",
+                "cnv/TUMOR.cns",
+                "cnv/TUMOR.png",
+                "cnv/TUMOR_ann.cns",
+                "cnv/TUMOR_dnacopy.seg",
+                "cnv/TUMOR_profile.bedgraph",
+                "cnv/TUMOR_segments.bedgraph",
                 "dpyd",
                 "dpyd/TUMOR.DPYD.csv",
                 "dpyd/TUMOR.DPYD.json",
@@ -78,6 +92,9 @@
                 "qc/samtools/TUMOR.flagstat"
             ],
             [
+                "TUMOR.cns:md5,e41dbdf513a19b863d6b930db5ab8646",
+                "TUMOR_ann.cns:md5,27d3bbef1a64909bb9177a7ccfec1c4b",
+                "TUMOR_segments.bedgraph:md5,9e0c544b55f85ef593dfd8d65865d583",
                 "TUMOR.DPYD.csv:md5,1421172466850143df4b9eca249156dc",
                 "TUMOR.DPYD.json:md5,d2035d04b6bba7cdad1da8b35309f9bd",
                 "TUMOR_msisensor2:md5,a3290f7539dbbf83777e8590156c0e28",
@@ -95,7 +112,7 @@
 
             ]
         ],
-        "timestamp": "2026-12-07T16:54:34.181952",
+        "timestamp": "2026-12-08T17:16:45.927015",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.0"
@@ -103,8 +120,11 @@
     },
     "Tumor Only analysis with '-profile test_tumor_only' - stub": {
         "content": [
-            18,
+            20,
             {
+                "ANNOTATE_CNVS": {
+                    "annotate_cnvs": "annotate_cnvs.py 1.0.0"
+                },
                 "BWAMEM2_INDEX": {
                     "bwamem2": "2.2.1"
                 },
@@ -117,6 +137,9 @@
                 },
                 "FASTQC": {
                     "fastqc": "0.12.1"
+                },
+                "JUMBLE_RUN": {
+                    "Jumble": "0.6.0"
                 },
                 "MARKDUPLICATES": {
                     "gatk4": "4.7.0.0",
@@ -157,6 +180,14 @@
                 "alignment",
                 "alignment/TUMOR_dedup.bai",
                 "alignment/TUMOR_dedup.bam",
+                "cnv",
+                "cnv/TUMOR.cnr",
+                "cnv/TUMOR.cns",
+                "cnv/TUMOR.png",
+                "cnv/TUMOR_ann.cns",
+                "cnv/TUMOR_dnacopy.seg",
+                "cnv/TUMOR_profile.bedgraph",
+                "cnv/TUMOR_segments.bedgraph",
                 "dpyd",
                 "dpyd/TUMOR.DPYD.csv",
                 "dpyd/TUMOR.DPYD.json",
@@ -180,11 +211,10 @@
                 "qc/samtools/TUMOR.flagstat"
             ]
         ],
-        "timestamp": "2026-12-07T16:55:27.018483",
+        "timestamp": "2026-12-08T17:17:42.706206",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.0"
         }
     }
 }
-
