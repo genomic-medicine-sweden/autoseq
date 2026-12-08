@@ -17,6 +17,7 @@ Output:
     - <output>.likely_somatic.vcf.gz + .tbi
     - <output>.likely_germline.vcf.gz + .tbi
     - FILTER column unchanged.
+    - Header adds ##classify_tumor_only_snvs_{version,command,record_selection}.
 
 Usage example:
     classify_tumor_only_snvs.py --input TUMOR.vep.vcf.gz --output TUMOR \\
@@ -84,10 +85,22 @@ def is_likely_germline(filters: list[str], gnomad_af: float | None, threshold: f
     )
 
 
-def build_output_header(template: VariantHeader) -> VariantHeader:
-    """Input header plus the script version."""
+def build_output_header(
+    template: VariantHeader, input_path: str, output_prefix: str, threshold: float
+) -> VariantHeader:
+    """Input header plus the script version, command and record selection rule."""
     header = template.copy()
+    command = (
+        f"classify_tumor_only_snvs.py --input {input_path} --output {output_prefix} "
+        f"--gnomad-af-threshold {threshold}"
+    )
+    record_selection = (
+        f'"Kept records whose FILTER tags are all in {{PASS,{PON_FILTER},{GERMLINE_FILTER}}}; '
+        'all others dropped"'
+    )
     header.add_meta("classify_tumor_only_snvs_version", __version__)
+    header.add_meta("classify_tumor_only_snvs_command", command)
+    header.add_meta("classify_tumor_only_snvs_record_selection", record_selection)
     return header
 
 
@@ -99,7 +112,7 @@ def classify(input_path: str, output_prefix: str, threshold: float) -> dict[str,
 
     with VariantFile(input_path) as in_vcf:
         af_index = csq_field_index(in_vcf.header, AF_FIELD)
-        header = build_output_header(in_vcf.header)
+        header = build_output_header(in_vcf.header, input_path, output_prefix, threshold)
         with (
             VariantFile(somatic_path, "wz", header=header) as somatic_vcf,
             VariantFile(germline_path, "wz", header=header) as germline_vcf,
