@@ -282,7 +282,7 @@ workflow AUTOSEQ {
     //
 
     CALL_CNVS(
-        ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" }, // Filter to disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS for Tumor Only analyses until support is implemented.
+        ch_aligned_bam,
         ch_curation_ann,
         ch_jumble_ref,
     )
