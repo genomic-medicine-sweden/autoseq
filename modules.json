@@ -88,12 +88,12 @@
                     "gatk4/calculatecontamination": {
                         "branch": "master",
                         "git_sha": "d5de7a949aa84689f4098c958f05733a6c3804f5",
-                        "installed_by": ["bam_tumor_normal_somatic_variant_calling_gatk"]
+                        "installed_by": ["bam_somatic_variant_calling_gatk"]
                     },
                     "gatk4/filtermutectcalls": {
                         "branch": "master",
-                        "git_sha": "d5de7a949aa84689f4098c958f05733a6c3804f5",
-                        "installed_by": ["bam_tumor_normal_somatic_variant_calling_gatk"]
+                        "git_sha": "3ecf9eb9ab27caca69736d3d411a60d53c3383e1",
+                        "installed_by": ["bam_somatic_variant_calling_gatk"]
                     },
                     "gatk4/genotypegvcfs": {
                         "branch": "master",
@@ -103,7 +103,7 @@
                     "gatk4/getpileupsummaries": {
                         "branch": "master",
                         "git_sha": "d5de7a949aa84689f4098c958f05733a6c3804f5",
-                        "installed_by": ["bam_tumor_normal_somatic_variant_calling_gatk"]
+                        "installed_by": ["bam_somatic_variant_calling_gatk"]
                     },
                     "gatk4/haplotypecaller": {
                         "branch": "master",
@@ -113,7 +113,7 @@
                     "gatk4/learnreadorientationmodel": {
                         "branch": "master",
                         "git_sha": "d5de7a949aa84689f4098c958f05733a6c3804f5",
-                        "installed_by": ["bam_tumor_normal_somatic_variant_calling_gatk"]
+                        "installed_by": ["bam_somatic_variant_calling_gatk"]
                     },
                     "gatk4/markduplicates": {
                         "branch": "master",
@@ -123,7 +123,7 @@
                     "gatk4/mutect2": {
                         "branch": "master",
                         "git_sha": "6ef220fd9252b42fb3c50348bbdbcb6246730686",
-                        "installed_by": ["bam_tumor_normal_somatic_variant_calling_gatk"]
+                        "installed_by": ["bam_somatic_variant_calling_gatk"]
                     },
                     "gridss/assemble": {
                         "branch": "master",
@@ -211,9 +211,9 @@
             },
             "subworkflows": {
                 "nf-core": {
-                    "bam_tumor_normal_somatic_variant_calling_gatk": {
+                    "bam_somatic_variant_calling_gatk": {
                         "branch": "master",
-                        "git_sha": "6ef220fd9252b42fb3c50348bbdbcb6246730686",
+                        "git_sha": "366f90abc7a065f1cdb72fdac467f3b51408741f",
                         "installed_by": ["subworkflows"]
                     },
                     "fastq_create_umi_consensus_fgbio": {
