@@ -448,6 +448,7 @@ workflow AUTOSEQ {
     dpyd_json                      = PROFILE_TUMOR_BIOMARKERS.out.dpyd_json                         // channel: [ val(meta), path(json) ]
     flagstat                       = QC_ALIGNMENT.out.flagstat                                      // channel: [ val(meta), path(flagstat) ]
     frankenplot_html               = PROFILE_TUMOR_BIOMARKERS.out.frankenplot_html                  // channel: [ val(meta), path(html) ]
+    frankenplot_png                = PROFILE_TUMOR_BIOMARKERS.out.frankenplot_png                   // channel: [ val(meta), path(png) ]
     germline_taf_tbi               = ANNOTATE_GERMLINE_TAF.out.germline_taf_tbi                     // channel: [ val(meta), path(tbi) ]
     germline_taf_vcf               = ANNOTATE_GERMLINE_TAF.out.germline_taf_vcf                     // channel: [ val(meta), path(vcf) ]
     germline_tbi                   = CALL_GERMLINE_SNVS.out.haplotypecaller_tbi                     // channel: [ val(meta), path(tbi) ]
