@@ -33,6 +33,7 @@ nextflow_process {
         then {
             assertAll(
                 { assert process.success },
+                // HTML and PNG embed a run timestamp (Sys.time() in Jumble's frankenplot template), so md5sums change every run; snapshot file names only
                 { assert snapshot(
                     process.out.html.collect { meta, html -> [meta, file(html).name] },
                     process.out.png.collect { meta, png -> [meta, file(png).name] },
@@ -66,6 +67,7 @@ nextflow_process {
         then {
             assertAll(
                 { assert process.success },
+                // HTML and PNG embed a run timestamp (Sys.time() in Jumble's frankenplot template), so md5sums change every run; snapshot file names only
                 { assert snapshot(
                     process.out.html.collect { meta, html -> [meta, file(html).name] },
                     process.out.png.collect { meta, png -> [meta, file(png).name] },

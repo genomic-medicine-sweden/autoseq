@@ -47,7 +47,8 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #146 ](https://github.com/genomic-medicine-sweden/autoseq/pull/146) Added the required `--msisensor2_models` input parameter, accepting the MSIsensor2 models directory or a `.tar.gz` archive of it, enforced by schema validation.
 - [ #157 ](https://github.com/genomic-medicine-sweden/autoseq/pull/157) Added test config, profile and pipeline test for Tumor Only analyses.
 - [ #162 ](https://github.com/genomic-medicine-sweden/autoseq/pull/162) Added test config, profile and pipeline test for Tumor Only UMI analyses.
-- [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Added the static Frankenplot tumour overview PNG as a `JUMBLE_FRANKENPLOT` output, emitted from `PROFILE_TUMOR_BIOMARKERS` and published to `frankenplot/` alongside the HTML report.
+- [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Added the static Frankenplot tumour overview PNG as a `JUMBLE_FRANKENPLOT` module output.
+- [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Emitted the Frankenplot PNG from `PROFILE_TUMOR_BIOMARKERS` and published it to `frankenplot/` alongside the HTML report.
 
 ### `Changed`
 
