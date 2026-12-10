@@ -255,7 +255,7 @@
                 },
                 "max_base_error_rate": {
                     "type": "number",
-                    "default": 0,
+                    "default": 0.0,
                     "description": "Maximum base error rate allowed",
                     "help_text": "Maximum allowable error rate for bases (0.0 = no errors allowed, 1.0 = all errors allowed)",
                     "minimum": 0,
