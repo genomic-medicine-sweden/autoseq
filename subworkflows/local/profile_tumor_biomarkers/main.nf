@@ -115,6 +115,7 @@ workflow PROFILE_TUMOR_BIOMARKERS {
     dpyd_csv            = TYPEDPYD.out.csv              // channel: [ val(meta), path(dpyd_csv) ]
     dpyd_json           = TYPEDPYD.out.json             // channel: [ val(meta), path(dpyd_json) ]
     frankenplot_html    = JUMBLE_FRANKENPLOT.out.html   // channel: [ val(meta), path(html) ]
+    frankenplot_png     = JUMBLE_FRANKENPLOT.out.png    // channel: [ val(meta), path(png) ]
     msi_distribution    = MSISENSOR2_MSI.out.distribution // channel: [ val(meta), path(dis) ]
     msi_score           = MSISENSOR2_MSI.out.msi          // channel: [ val(meta), path(msi) ]
     msi_somatic         = MSISENSOR2_MSI.out.somatic      // channel: [ val(meta), path(somatic) ]

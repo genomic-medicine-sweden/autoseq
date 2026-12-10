@@ -195,6 +195,7 @@
                 "dpyd/TEST.TUMOR.DPYD.json",
                 "frankenplot",
                 "frankenplot/TEST.frankenplot.html",
+                "frankenplot/TEST.frankenplot.png",
                 "msi",
                 "msi/TUMOR_msisensor2",
                 "msi/TUMOR_msisensor2_dis",
@@ -339,7 +340,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-16T15:15:47.977045114",
+        "timestamp": "2026-12-04T12:14:03.89058931",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -541,6 +542,7 @@
                 "dpyd/TEST.TUMOR.DPYD.json",
                 "frankenplot",
                 "frankenplot/TEST.frankenplot.html",
+                "frankenplot/TEST.frankenplot.png",
                 "msi",
                 "msi/TUMOR_msisensor2",
                 "msi/TUMOR_msisensor2_dis",
@@ -605,7 +607,7 @@
                 "svs/somatic/TEST.TUMOR.gripss.somatic.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-11-16T15:16:51.30766045",
+        "timestamp": "2026-12-04T12:15:08.436287079",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

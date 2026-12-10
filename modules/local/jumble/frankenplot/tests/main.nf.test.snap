@@ -14,13 +14,24 @@
             ],
             [
                 [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor"
+                    },
+                    "TUMOR.frankenplot.png"
+                ]
+            ],
+            [
+                [
                     "JUMBLE_FRANKENPLOT",
                     "Jumble",
                     "0.6.0"
                 ]
             ]
         ],
-        "timestamp": "2026-11-16T15:01:24.414947446",
+        "timestamp": "2026-12-04T12:07:24.341163478",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -40,6 +51,17 @@
                         "TUMOR.frankenplot.html:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "png": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR.frankenplot.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
                 "versions_jumble": [
                     [
                         "JUMBLE_FRANKENPLOT",
@@ -49,7 +71,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-16T14:32:32.794534225",
+        "timestamp": "2026-12-04T12:07:29.405252996",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -70,13 +92,24 @@
             ],
             [
                 [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor"
+                    },
+                    "TUMOR.frankenplot.png"
+                ]
+            ],
+            [
+                [
                     "JUMBLE_FRANKENPLOT",
                     "Jumble",
                     "0.6.0"
                 ]
             ]
         ],
-        "timestamp": "2026-11-16T15:01:04.257849199",
+        "timestamp": "2026-12-04T12:07:05.362989838",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
