@@ -325,6 +325,18 @@
                 "hmf_ensembl_data_tar": {
                     "type": "string",
                     "description": "Path to HMF Ensembl data tar archive"
+                },
+                "mutect2_pon_vcf": {
+                    "type": "string",
+                    "description": "Path to VCF file of Panel of Normal samples to provide for mutect2 for tumor only analyses.",
+                    "pattern": "^\\\\S+\\\\.vcf$",
+                    "format": "file-path"
+                },
+                "mutect2_pon_tbi": {
+                    "type": "string",
+                    "description": "Path to TBI file of Panel of Normal samples to provide for mutect2 for tumor only analyses.",
+                    "pattern": "^\\\\S+\\\\.tbi$",
+                    "format": "file-path"
                 }
             }
         },

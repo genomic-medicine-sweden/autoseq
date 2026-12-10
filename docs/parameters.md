@@ -76,6 +76,8 @@ Other options specific to this pipeline.
 | `ensembl_vep_cache_tar` | Path to Ensembl VEP cache tar archive | `string` |  |  |  |
 | `gridss_index_tar` | Path to GRIDSS index tar archive | `string` |  |  |  |
 | `hmf_ensembl_data_tar` | Path to HMF Ensembl data tar archive | `string` |  |  |  |
+| `mutect2_pon_vcf` | Path to VCF file of Panel of Normal samples to provide for mutect2 for tumor only analyses. | `string` |  |  |  |
+| `mutect2_pon_tbi` | Path to TBI file of Panel of Normal samples to provide for mutect2 for tumor only analyses. | `string` |  |  |  |
 
 ## Generic options
 
