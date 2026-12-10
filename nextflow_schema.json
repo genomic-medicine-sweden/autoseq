@@ -255,7 +255,7 @@
                 },
                 "max_base_error_rate": {
                     "type": "number",
-                    "default": 0.0,
+                    "default": 0,
                     "description": "Maximum base error rate allowed",
                     "help_text": "Maximum allowable error rate for bases (0.0 = no errors allowed, 1.0 = all errors allowed)",
                     "minimum": 0,
@@ -329,7 +329,7 @@
                 "mutect2_pon_vcf": {
                     "type": "string",
                     "description": "Path to VCF file of Panel of Normal samples to provide for mutect2 for tumor only analyses.",
-                    "pattern": "^\\\\S+\\\\.vcf$",
+                    "pattern": "^\\\\S+\\\\.vcf(\\\\.gz)?$",
                     "format": "file-path"
                 },
                 "mutect2_pon_tbi": {
