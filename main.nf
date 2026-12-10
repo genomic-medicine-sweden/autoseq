@@ -62,8 +62,8 @@ workflow GENOMICMEDICINESWEDEN_AUTOSEQ {
     val_multiqc_config                  // string:  [optional]  path to MultiQC config
     val_multiqc_logo                    // string:  [optional]  path to MultiQC logo
     val_multiqc_methods_description     // string:  [optional]  path to MultiQC methods description
-    val_mutect2_pon_tbi                 // string:  [optional] path to Mutect2 panel of normals TBI
-    val_mutect2_pon_vcf                 // string:  [optional] path to Mutect2 panel of normals VCF
+    val_mutect2_pon_tbi                 // string:  [optional]  path to Mutect2 panel of normals TBI
+    val_mutect2_pon_vcf                 // string:  [optional]  path to Mutect2 panel of normals VCF
     val_outdir                          // string:  [mandatory] path to output directory
     val_sage_highconf_regions           // string:  [mandatory] path to SAGE high-confidence regions
     val_sage_hotspot_tumor_qual         // integer: [mandatory] SAGE minimum tumor quality for hotspot variants
@@ -128,8 +128,8 @@ workflow GENOMICMEDICINESWEDEN_AUTOSEQ {
     ch_gridss_config                   = channelFromPathWithMeta(val_gridss_config)
 
     // Mutect2-specific channels for panel of normals
-    ch_mutect2_pon_tbi                  = channelFromPathWithMeta(val_mutect2_pon_tbi)
-    ch_mutect2_pon_vcf                  = channelFromPathWithMeta(val_mutect2_pon_vcf)
+    ch_mutect2_pon_tbi                  = val_mutect2_pon_tbi ? channelFromPathWithMeta(val_mutect2_pon_tbi) : channel.of([])
+    ch_mutect2_pon_vcf                  = val_mutect2_pon_vcf ? channelFromPathWithMeta(val_mutect2_pon_vcf) : channel.of([])
 
     //
     // WORKFLOW: Run pipeline
