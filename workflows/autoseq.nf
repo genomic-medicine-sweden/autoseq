@@ -55,6 +55,8 @@ workflow AUTOSEQ {
     ch_interval_list                   // channel: [mandatory] [ val(meta), path(interval_list) ] target regions interval list
     ch_jumble_ref                      // channel: [mandatory] [ val(meta), path(rds) ] Jumble CNV reference
     ch_msisensor2_models               // channel: [mandatory] [ val(meta), path(dir) ] MSIsensor2 models
+    ch_mutect2_pon_vcf                // channel: [optional] [ val(meta), path(vcf) ] Mutect2 panel of normals VCF
+    ch_mutect2_pon_tbi                // channel: [optional] [ val(meta), path(tbi) ] Mutect2 panel of normals TBI
     ch_sage_highconf_regions           // channel: [mandatory] [ val(meta), path(bed) ] SAGE high-confidence regions
     ch_sage_known_hotspots_somatic     // channel: [mandatory] [ val(meta), path(vcf) ] SAGE somatic hotspots
     ch_sage_pon                        // channel: [mandatory] [ val(meta), path(pon) ] SAGE panel of normals
@@ -254,8 +256,8 @@ workflow AUTOSEQ {
         ch_germline_resource.collect{it -> it[1]},
         ch_germline_resource_tbi.collect{it -> it[1]},
         ch_interval_list.collect{ it -> it[1] },
-        [], // panel_of_normals
-        [], // panel_of_normals_tbi
+        ch_mutect2_pon_vcf,
+        ch_mutect2_pon_tbi,
         ch_sage_highconf_regions,
         ch_sage_known_hotspots_somatic,
         ch_sage_pon,

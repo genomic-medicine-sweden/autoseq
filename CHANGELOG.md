@@ -49,8 +49,8 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #162 ](https://github.com/genomic-medicine-sweden/autoseq/pull/162) Added test config, profile and pipeline test for Tumor Only UMI analyses.
 - [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Added the static Frankenplot tumour overview PNG as a `JUMBLE_FRANKENPLOT` module output.
 - [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Emitted the Frankenplot PNG from `PROFILE_TUMOR_BIOMARKERS` and published it to `frankenplot/` alongside the HTML report.
-- [ #175 ](https://github.com/genomic-medicine-sweden/autoseq/pull/175) Added `mutect2_pon_vcf` and `mutect2_pon_tbi` input parameters
-- [ #176 ](https://github.com/genomic-medicine-sweden/autoseq/pull/176) Added mutect2 PON file paths for Tumor Only tests.
+- [ #175 ](https://github.com/genomic-medicine-sweden/autoseq/pull/175) Added `mutect2_pon_vcf` and `mutect2_pon_tbi` input parameters.
+- [ #176 ](https://github.com/genomic-medicine-sweden/autoseq/pull/176) Added Mutect2 PON file paths for tumor-only tests.
 
 ### `Changed`
 
@@ -107,6 +107,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #158 ](https://github.com/genomic-medicine-sweden/autoseq/pull/158) Propagate `meta.analysis_type` beyond the alignment step for non-umi analyses.
 - [ #159 ](https://github.com/genomic-medicine-sweden/autoseq/pull/159) [ #173 ](https://github.com/genomic-medicine-sweden/autoseq/pull/173) [ #174 ](https://github.com/genomic-medicine-sweden/autoseq/pull/174) Disable incompatible processes for tumor only analysis until full support is implemented.
 - [ #169 ](https://github.com/genomic-medicine-sweden/autoseq/pull/169) Replaced variant calling subworkflow (aliased to `CALL_GATK_MUTECT2`) to updated `nf-core/BAM_SOMATIC_VARIANT_CALLING_GATK` subworkflow which supports tumor only analyses.
+- [ #178 ](https://github.com/genomic-medicine-sweden/autoseq/pull/178) Wire Mutect2 PON files into the `CALL_SOMATIC_SNVS` subworkflow.
 
 ### `Fixed`
 
