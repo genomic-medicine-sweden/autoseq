@@ -61,7 +61,7 @@ Other options specific to this pipeline.
 | `duplex` | Enable duplex UMI processing <details><summary>Help</summary><small>When enabled, processes UMIs in duplex mode for improved accuracy</small></details>| `boolean` | True |  |  |
 | `min_reads` | Minimum number of reads required <details><summary>Help</summary><small>Space-separated values specifying minimum read counts for different processing stages</small></details>| `string` | 1 1 0 |  |  |
 | `min_baseq` | Minimum base quality score <details><summary>Help</summary><small>Minimum Phred quality score required for bases to be considered high quality</small></details>| `integer` | 30 |  |  |
-| `max_base_error_rate` | Maximum base error rate allowed <details><summary>Help</summary><small>Maximum allowable error rate for bases (0.0 = no errors allowed, 1.0 = all errors allowed)</small></details>| `number` | 0.0 |  |  |
+| `max_base_error_rate` | Maximum base error rate allowed <details><summary>Help</summary><small>Maximum allowable error rate for bases (0.0 = no errors allowed, 1.0 = all errors allowed)</small></details>| `number` | 0 |  |  |
 | `sage_min_tumor_vaf` |  | `number` | 0.0002 |  |  |
 | `sage_hotspot_tumor_qual` |  | `integer` | 150 |  |  |
 | `sage_min_tumor_qual` |  | `integer` | 250 |  |  |
@@ -76,6 +76,8 @@ Other options specific to this pipeline.
 | `ensembl_vep_cache_tar` | Path to Ensembl VEP cache tar archive | `string` |  |  |  |
 | `gridss_index_tar` | Path to GRIDSS index tar archive | `string` |  |  |  |
 | `hmf_ensembl_data_tar` | Path to HMF Ensembl data tar archive | `string` |  |  |  |
+| `mutect2_pon_vcf` | Path to VCF file of Panel of Normal samples to provide for mutect2 for tumor only analyses. | `string` |  |  |  |
+| `mutect2_pon_tbi` | Path to TBI file of Panel of Normal samples to provide for mutect2 for tumor only analyses. | `string` |  |  |  |
 
 ## Generic options
 
