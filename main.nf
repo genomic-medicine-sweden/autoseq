@@ -128,8 +128,8 @@ workflow GENOMICMEDICINESWEDEN_AUTOSEQ {
     ch_gridss_config                   = channelFromPathWithMeta(val_gridss_config)
 
     // Mutect2-specific channels for panel of normals
-    ch_mutect2_pon_tbi                  = val_mutect2_pon_tbi ? channelFromPathWithMeta(val_mutect2_pon_tbi) : channel.of([])
-    ch_mutect2_pon_vcf                  = val_mutect2_pon_vcf ? channelFromPathWithMeta(val_mutect2_pon_vcf) : channel.of([])
+    ch_mutect2_pon_tbi                  = val_mutect2_pon_tbi ? channelFromPathWithMeta(val_mutect2_pon_tbi) : channel.of([], [])
+    ch_mutect2_pon_vcf                  = val_mutect2_pon_vcf ? channelFromPathWithMeta(val_mutect2_pon_vcf) : channel.of([], [])
 
     //
     // WORKFLOW: Run pipeline
