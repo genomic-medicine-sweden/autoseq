@@ -144,8 +144,6 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #169 ](https://github.com/genomic-medicine-sweden/autoseq/pull/169) Removed deprecated subworkflow `nf-core/BAM_TUMOR_NORMAL_SOMATIC_VARIANT_CALLING_GATK`.
 - [ #155 ](https://github.com/genomic-medicine-sweden/autoseq/pull/155) Removed the `--ensembl_vep_cache_tar`, `--gridss_index_tar` and `--hmf_ensembl_data_tar` params.
 
-> > > > > > > dev
-
 ### `Dependencies`
 
 ### `Deprecated`
