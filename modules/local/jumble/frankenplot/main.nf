@@ -11,6 +11,7 @@ process JUMBLE_FRANKENPLOT {
 
     output:
     tuple val(meta), path("*.frankenplot.html"), emit: html
+    tuple val(meta), path("*.frankenplot.png"),  emit: png
     tuple val("${task.process}"), val('Jumble'), eval("Rscript -e 'cat(as.character(packageVersion(\"Jumble\")))'"),  topic: versions,  emit: versions_jumble
 
     when:
@@ -40,8 +41,8 @@ process JUMBLE_FRANKENPLOT {
         ${germline_arg} \\
         ${dpyd_json_arg} \\
         ${dpyd_csv_arg} \\
-        -o ${prefix}.frankenplot.html
-
+        -o ${prefix}.frankenplot.html \\
+        --output-png ${prefix}.frankenplot.png
     """
 
     stub:
@@ -49,5 +50,6 @@ process JUMBLE_FRANKENPLOT {
 
     """
     touch ${prefix}.frankenplot.html
+    touch ${prefix}.frankenplot.png
     """
 }

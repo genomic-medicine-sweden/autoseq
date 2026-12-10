@@ -43,14 +43,14 @@ nextflow_workflow {
                 ])
                 input[3] = channel.of(
                     [
-                        [ id:'TEST_TUMOR_L001', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', lane:'L001', datatype:'fastq', single_end:false ],
+                        [ id:'TEST_TUMOR_L001', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', lane:'L001', datatype:'fastq', single_end:false, analysis_type:'tumor_only' ],
                         [
                             file(params.pipelines_testdata_base_path + 'testdata/fastqs/GRCh37/tumor/tiny_t_L001_R1_xxx.fastq.gz', checkIfExists: true),
                             file(params.pipelines_testdata_base_path + 'testdata/fastqs/GRCh37/tumor/tiny_t_L001_R2_xxx.fastq.gz', checkIfExists: true)
                         ]
                     ],
                     [
-                        [ id:'TEST_TUMOR_L002', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', lane:'L002', datatype:'fastq', single_end:false ],
+                        [ id:'TEST_TUMOR_L002', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', lane:'L002', datatype:'fastq', single_end:false, analysis_type:'tumor_only' ],
                         [
                             file(params.pipelines_testdata_base_path + 'testdata/fastqs/GRCh37/tumor/tiny_t_L002_R1_xxx.fastq.gz', checkIfExists: true),
                             file(params.pipelines_testdata_base_path + 'testdata/fastqs/GRCh37/tumor/tiny_t_L002_R2_xxx.fastq.gz', checkIfExists: true)
@@ -93,14 +93,14 @@ nextflow_workflow {
                 ])
                 input[3] = channel.of(
                     [
-                        [ id:'TEST_TUMOR_L001', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', lane:'L001', datatype:'fastq', single_end:false ],
+                        [ id:'TEST_TUMOR_L001', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', lane:'L001', datatype:'fastq', single_end:false, analysis_type:'tumor_only' ],
                         [
                             file(params.pipelines_testdata_base_path + 'testdata/fastqs/GRCh37/tumor/tiny_t_L001_R1_xxx.fastq.gz', checkIfExists: true),
                             file(params.pipelines_testdata_base_path + 'testdata/fastqs/GRCh37/tumor/tiny_t_L001_R2_xxx.fastq.gz', checkIfExists: true)
                         ]
                     ],
                     [
-                        [ id:'TEST_TUMOR_L002', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', lane:'L002', datatype:'fastq', single_end:false ],
+                        [ id:'TEST_TUMOR_L002', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', lane:'L002', datatype:'fastq', single_end:false, analysis_type:'tumor_only' ],
                         [
                             file(params.pipelines_testdata_base_path + 'testdata/fastqs/GRCh37/tumor/tiny_t_L002_R1_xxx.fastq.gz', checkIfExists: true),
                             file(params.pipelines_testdata_base_path + 'testdata/fastqs/GRCh37/tumor/tiny_t_L002_R2_xxx.fastq.gz', checkIfExists: true)

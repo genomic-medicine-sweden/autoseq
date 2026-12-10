@@ -1,0 +1,220 @@
+{
+    "Tumor Only analysis with '-profile test_tumor_only'": {
+        "content": [
+            20,
+            {
+                "ANNOTATE_CNVS": {
+                    "annotate_cnvs": "annotate_cnvs.py 1.0.0"
+                },
+                "BWAMEM2_INDEX": {
+                    "bwamem2": "2.2.1"
+                },
+                "BWAMEM2_MEM": {
+                    "bwamem2": "2.2.1",
+                    "samtools": "1.22.1"
+                },
+                "FASTP": {
+                    "fastp": "1.3.6"
+                },
+                "FASTQC": {
+                    "fastqc": "0.12.1"
+                },
+                "JUMBLE_RUN": {
+                    "Jumble": "0.6.0"
+                },
+                "MARKDUPLICATES": {
+                    "gatk4": "4.7.0.0",
+                    "samtools": 1.21
+                },
+                "MSISENSOR2_MSI": {
+                    "msisensor2": 0.1
+                },
+                "PICARD_COLLECTHSMETRICS": {
+                    "picard": "3.5.0"
+                },
+                "PICARD_COLLECTMULTIPLEMETRICS": {
+                    "picard": "3.5.0"
+                },
+                "SAMTOOLS_FLAGSTAT": {
+                    "samtools": 1.24
+                },
+                "TYPEDPYD": {
+                    "typeDPYD": "0.1.0"
+                },
+                "UNTAR_GRIDSS_INDEX": {
+                    "untar": 1.34
+                },
+                "UNTAR_HMF_ENSEMBL_DATA": {
+                    "untar": 1.34
+                },
+                "UNTAR_MSISENSOR2_MODELS": {
+                    "untar": 1.34
+                },
+                "UNTAR_VEP_CACHE": {
+                    "untar": 1.34
+                },
+                "Workflow": {
+                    "genomic-medicine-sweden/autoseq": "v1.0.0dev"
+                }
+            },
+            [
+                "alignment",
+                "alignment/TUMOR_dedup.bai",
+                "alignment/TUMOR_dedup.bam",
+                "cnv",
+                "cnv/TUMOR.cnr",
+                "cnv/TUMOR.cns",
+                "cnv/TUMOR.png",
+                "cnv/TUMOR_ann.cns",
+                "cnv/TUMOR_dnacopy.seg",
+                "cnv/TUMOR_profile.bedgraph",
+                "cnv/TUMOR_segments.bedgraph",
+                "dpyd",
+                "dpyd/TUMOR.DPYD.csv",
+                "dpyd/TUMOR.DPYD.json",
+                "msi",
+                "msi/TUMOR_msisensor2",
+                "msi/TUMOR_msisensor2_dis",
+                "msi/TUMOR_msisensor2_somatic",
+                "multiqc",
+                "multiqc/multiqc_report.html",
+                "pipeline_info",
+                "pipeline_info/autoseq_software_mqc_versions.yml",
+                "qc",
+                "qc/picard",
+                "qc/picard/TUMOR.CollectHsMetrics.coverage_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.alignment_summary_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.base_distribution_by_cycle_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.insert_size_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.quality_by_cycle_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.quality_distribution_metrics",
+                "qc/samtools",
+                "qc/samtools/TUMOR.flagstat"
+            ],
+            [
+                "TUMOR.cns:md5,e41dbdf513a19b863d6b930db5ab8646",
+                "TUMOR_ann.cns:md5,27d3bbef1a64909bb9177a7ccfec1c4b",
+                "TUMOR_segments.bedgraph:md5,9e0c544b55f85ef593dfd8d65865d583",
+                "TUMOR.DPYD.csv:md5,1421172466850143df4b9eca249156dc",
+                "TUMOR.DPYD.json:md5,d2035d04b6bba7cdad1da8b35309f9bd",
+                "TUMOR_msisensor2:md5,a3290f7539dbbf83777e8590156c0e28",
+                "TUMOR_msisensor2_dis:md5,3a62613abc886884aa4b0ddcabbfed3c",
+                "TUMOR_msisensor2_somatic:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "TUMOR.flagstat:md5,9140f04f5f15fcb58cdb04c1c061c650"
+            ],
+            [
+                [
+                    "TUMOR_dedup.bam",
+                    "e94238ca6fa6435316f0d212afa0b84"
+                ]
+            ],
+            [
+
+            ]
+        ],
+        "timestamp": "2026-12-08T17:16:45.927015",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "Tumor Only analysis with '-profile test_tumor_only' - stub": {
+        "content": [
+            20,
+            {
+                "ANNOTATE_CNVS": {
+                    "annotate_cnvs": "annotate_cnvs.py 1.0.0"
+                },
+                "BWAMEM2_INDEX": {
+                    "bwamem2": "2.2.1"
+                },
+                "BWAMEM2_MEM": {
+                    "bwamem2": "2.2.1",
+                    "samtools": "1.22.1"
+                },
+                "FASTP": {
+                    "fastp": "1.3.6"
+                },
+                "FASTQC": {
+                    "fastqc": "0.12.1"
+                },
+                "JUMBLE_RUN": {
+                    "Jumble": "0.6.0"
+                },
+                "MARKDUPLICATES": {
+                    "gatk4": "4.7.0.0",
+                    "samtools": 1.21
+                },
+                "MSISENSOR2_MSI": {
+                    "msisensor2": 0.1
+                },
+                "PICARD_COLLECTHSMETRICS": {
+                    "picard": "3.5.0"
+                },
+                "PICARD_COLLECTMULTIPLEMETRICS": {
+                    "picard": "3.5.0"
+                },
+                "SAMTOOLS_FLAGSTAT": {
+                    "samtools": 1.24
+                },
+                "TYPEDPYD": {
+                    "typeDPYD": "0.1.0"
+                },
+                "UNTAR_GRIDSS_INDEX": {
+                    "untar": 1.34
+                },
+                "UNTAR_HMF_ENSEMBL_DATA": {
+                    "untar": 1.34
+                },
+                "UNTAR_MSISENSOR2_MODELS": {
+                    "untar": 1.34
+                },
+                "UNTAR_VEP_CACHE": {
+                    "untar": 1.34
+                },
+                "Workflow": {
+                    "genomic-medicine-sweden/autoseq": "v1.0.0dev"
+                }
+            },
+            [
+                "alignment",
+                "alignment/TUMOR_dedup.bai",
+                "alignment/TUMOR_dedup.bam",
+                "cnv",
+                "cnv/TUMOR.cnr",
+                "cnv/TUMOR.cns",
+                "cnv/TUMOR.png",
+                "cnv/TUMOR_ann.cns",
+                "cnv/TUMOR_dnacopy.seg",
+                "cnv/TUMOR_profile.bedgraph",
+                "cnv/TUMOR_segments.bedgraph",
+                "dpyd",
+                "dpyd/TUMOR.DPYD.csv",
+                "dpyd/TUMOR.DPYD.json",
+                "msi",
+                "msi/TUMOR_msisensor2",
+                "msi/TUMOR_msisensor2_dis",
+                "msi/TUMOR_msisensor2_somatic",
+                "multiqc",
+                "multiqc/multiqc_report.html",
+                "pipeline_info",
+                "pipeline_info/autoseq_software_mqc_versions.yml",
+                "qc",
+                "qc/picard",
+                "qc/picard/TUMOR.CollectHsMetrics.coverage_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.alignment_summary_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.base_distribution_by_cycle_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.insert_size_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.quality_by_cycle_metrics",
+                "qc/picard/TUMOR.CollectMultipleMetrics.quality_distribution_metrics",
+                "qc/samtools",
+                "qc/samtools/TUMOR.flagstat"
+            ]
+        ],
+        "timestamp": "2026-12-08T17:17:42.706206",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    }
+}

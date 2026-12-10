@@ -1,0 +1,132 @@
+{
+    "mutect2 tumor-only vep vcf": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TUMOR.likely_germline.vcf.gz:378ef525a291fe964c964d153d1d92d7"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TUMOR.likely_germline.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TUMOR.likely_somatic.vcf.gz:5c6a30fc9ed0dbd8713c428b7190a1e6"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TUMOR.likely_somatic.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    "CLASSIFY_TUMOR_ONLY_SNVS",
+                    "classify_tumor_only_snvs",
+                    "classify_tumor_only_snvs.py 1.0.0"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-08T12:36:00.733619075",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "mutect2 tumor-only vep vcf - stub": {
+        "content": [
+            {
+                "likely_germline_tbi": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor",
+                            "analysis_type": "tumor_only"
+                        },
+                        "TUMOR.likely_germline.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "likely_germline_vcf": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor",
+                            "analysis_type": "tumor_only"
+                        },
+                        "TUMOR.likely_germline.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "likely_somatic_tbi": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor",
+                            "analysis_type": "tumor_only"
+                        },
+                        "TUMOR.likely_somatic.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "likely_somatic_vcf": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor",
+                            "analysis_type": "tumor_only"
+                        },
+                        "TUMOR.likely_somatic.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "versions": [
+                    [
+                        "CLASSIFY_TUMOR_ONLY_SNVS",
+                        "classify_tumor_only_snvs",
+                        "classify_tumor_only_snvs.py 1.0.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-08T12:36:05.02242719",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}
