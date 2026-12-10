@@ -329,13 +329,13 @@
                 "mutect2_pon_vcf": {
                     "type": "string",
                     "description": "Path to VCF file of Panel of Normal samples to provide for mutect2 for tumor only analyses.",
-                    "pattern": "^\\\\S+\\\\.vcf(\\\\.gz)?$",
+                    "pattern": "^\\S+\\.vcf\\.gz\\.tbi$",
                     "format": "file-path"
                 },
                 "mutect2_pon_tbi": {
                     "type": "string",
                     "description": "Path to TBI file of Panel of Normal samples to provide for mutect2 for tumor only analyses.",
-                    "pattern": "^\\\\S+\\\\.tbi$",
+                    "pattern": "^\\S+\\.vcf\\.gz\\.tbi$",
                     "format": "file-path"
                 }
             }
