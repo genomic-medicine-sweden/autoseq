@@ -166,7 +166,6 @@ workflow AUTOSEQ {
         ch_multiqc_files = ch_multiqc_files.mix(ALIGNMENT.out.dedup_metrics.collect{it -> it[1]}.ifEmpty([]))
         ch_aligned_bam = ALIGNMENT.out.dedup_bam
             .join(ALIGNMENT.out.dedup_bai)
-            // .filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" } // Disable CALL_CNVS and CALL_SVS and downstream processes for Tumor Only analyses until support is implemented.
     }
 
     //
@@ -302,7 +301,7 @@ workflow AUTOSEQ {
     //
 
     CALL_CNVS(
-        ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" }, // Filter to disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS for Tumor Only analyses until support is implemented.
+        ch_aligned_bam,
         ch_curation_ann,
         ch_jumble_ref,
     )
@@ -468,6 +467,7 @@ workflow AUTOSEQ {
     dpyd_json                      = PROFILE_TUMOR_BIOMARKERS.out.dpyd_json                         // channel: [ val(meta), path(json) ]
     flagstat                       = QC_ALIGNMENT.out.flagstat                                      // channel: [ val(meta), path(flagstat) ]
     frankenplot_html               = PROFILE_TUMOR_BIOMARKERS.out.frankenplot_html                  // channel: [ val(meta), path(html) ]
+    frankenplot_png                = PROFILE_TUMOR_BIOMARKERS.out.frankenplot_png                   // channel: [ val(meta), path(png) ]
     germline_taf_tbi               = ANNOTATE_GERMLINE_TAF.out.germline_taf_tbi                     // channel: [ val(meta), path(tbi) ]
     germline_taf_vcf               = ANNOTATE_GERMLINE_TAF.out.germline_taf_vcf                     // channel: [ val(meta), path(vcf) ]
     germline_tbi                   = CALL_GERMLINE_SNVS.out.haplotypecaller_tbi                     // channel: [ val(meta), path(tbi) ]

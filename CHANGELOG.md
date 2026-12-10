@@ -43,9 +43,12 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #142 ](https://github.com/genomic-medicine-sweden/autoseq/pull/142) Added nf-test for the `PREPARE_REFERENCES` subworkflow covering scenario where no indexing of reference genome or untarring of reference file directories is needed.
 - [ #151 ](https://github.com/genomic-medicine-sweden/autoseq/pull/151) Added logic in samplesheet processing for determining analysis type ("tumor_only" or "tumor_normal") based on case configuration. Analysis type information is added to the meta of each sample entry.
 - [ #146 ](https://github.com/genomic-medicine-sweden/autoseq/pull/146) Added MSIsensor2 MSI detection on tumor BAMs to the `PROFILE_TUMOR_BIOMARKERS` subworkflow, publishing the results to `msi/`.
+- [ #161 ](https://github.com/genomic-medicine-sweden/autoseq/pull/161) Added the `CLASSIFY_TUMOR_ONLY_SNVS` local module to split tumor-only VCFs into likely somatic and likely germline VCFs.
 - [ #146 ](https://github.com/genomic-medicine-sweden/autoseq/pull/146) Added the required `--msisensor2_models` input parameter, accepting the MSIsensor2 models directory or a `.tar.gz` archive of it, enforced by schema validation.
 - [ #157 ](https://github.com/genomic-medicine-sweden/autoseq/pull/157) Added test config, profile and pipeline test for Tumor Only analyses.
 - [ #162 ](https://github.com/genomic-medicine-sweden/autoseq/pull/162) Added test config, profile and pipeline test for Tumor Only UMI analyses.
+- [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Added the static Frankenplot tumour overview PNG as a `JUMBLE_FRANKENPLOT` module output.
+- [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Emitted the Frankenplot PNG from `PROFILE_TUMOR_BIOMARKERS` and published it to `frankenplot/` alongside the HTML report.
 
 ### `Changed`
 
@@ -100,8 +103,8 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #153 ](https://github.com/genomic-medicine-sweden/autoseq/pull/153) Refactored test configs to include a `test_base.config` for common test parameters and a separate config with specific inputs for each analysis type.
 - [ #139 ](https://github.com/genomic-medicine-sweden/autoseq/pull/139) Aligned the `CALL_SOMATIC_SNVS` subworkflow with the coding conventions.
 - [ #158 ](https://github.com/genomic-medicine-sweden/autoseq/pull/158) Propagate `meta.analysis_type` beyond the alignment step for non-umi analyses.
-- [ #159 ](https://github.com/genomic-medicine-sweden/autoseq/pull/159) Disable incompatible processes for tumor only analysis until full support is implemented.
-- [ #169 ](https://github.com/genomic-medicine-sweden/autoseq/pull/169) Replaced variant calling subworkflow (aliased to CALL_GATK_MUTECT2) to updated nf-core/BAM_SOMATIC_VARIANT_CALLING_GATK subworkflow which supports tumor-only analyses.
+- [ #159 ](https://github.com/genomic-medicine-sweden/autoseq/pull/159) [ #173 ](https://github.com/genomic-medicine-sweden/autoseq/pull/173) [ #174 ](https://github.com/genomic-medicine-sweden/autoseq/pull/174) Disable incompatible processes for tumor only analysis until full support is implemented.
+- [ #169 ](https://github.com/genomic-medicine-sweden/autoseq/pull/169) Replaced variant calling subworkflow (aliased to `CALL_GATK_MUTECT2`) to updated `nf-core/BAM_SOMATIC_VARIANT_CALLING_GATK` subworkflow which supports tumor only analyses.
 
 ### `Fixed`
 

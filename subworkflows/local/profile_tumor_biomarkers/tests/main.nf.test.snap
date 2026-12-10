@@ -53,6 +53,17 @@
                         "TUMOR.frankenplot.html:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "frankenplot_png": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR.frankenplot.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
                 "msi_distribution": [
                     [
                         {
@@ -122,7 +133,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-10T10:49:17.204314513",
+        "timestamp": "2026-12-04T12:08:16.062398644",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -203,6 +214,17 @@
                         "sample_name": "TUMOR",
                         "sample_type": "tumor"
                     },
+                    "TUMOR.frankenplot.png"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor"
+                    },
                     "TUMOR_dis:md5,3a62613abc886884aa4b0ddcabbfed3c"
                 ]
             ],
@@ -229,7 +251,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-11-12T22:17:34.606526668",
+        "timestamp": "2026-12-04T12:08:06.078409834",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

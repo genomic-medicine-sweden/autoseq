@@ -104,8 +104,9 @@ nextflow_workflow {
                     workflow.out.purecn_genes_csv,
                     workflow.out.dpyd_csv,
                     workflow.out.dpyd_json,
-                    // The Frankenplot HTML embeds run-specific content, so only its name is asserted
+                    // The Frankenplot HTML and PNG embed run-specific content, so only their names are asserted
                     workflow.out.frankenplot_html.collect { meta, html -> [meta, file(html).name] },
+                    workflow.out.frankenplot_png.collect { meta, png -> [meta, file(png).name] },
                     workflow.out.msi_distribution,
                     workflow.out.msi_score,
                     workflow.out.msi_somatic,

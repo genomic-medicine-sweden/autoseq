@@ -180,6 +180,7 @@ workflow GENOMICMEDICINESWEDEN_AUTOSEQ {
     dpyd_json                      = AUTOSEQ.out.dpyd_json                      // channel: [ val(meta), path(json) ]
     flagstat                       = AUTOSEQ.out.flagstat                       // channel: [ val(meta), path(flagstat) ]
     frankenplot_html               = AUTOSEQ.out.frankenplot_html               // channel: [ val(meta), path(html) ]
+    frankenplot_png                = AUTOSEQ.out.frankenplot_png                // channel: [ val(meta), path(png) ]
     germline_taf_tbi               = AUTOSEQ.out.germline_taf_tbi               // channel: [ val(meta), path(tbi) ]
     germline_taf_vcf               = AUTOSEQ.out.germline_taf_vcf               // channel: [ val(meta), path(vcf) ]
     germline_tbi                   = AUTOSEQ.out.germline_tbi                   // channel: [ val(meta), path(tbi) ]
@@ -319,6 +320,11 @@ workflow {
         GENOMICMEDICINESWEDEN_AUTOSEQ.out.dpyd_json
     )
 
+    def ch_frankenplot = channel.empty().mix(
+        GENOMICMEDICINESWEDEN_AUTOSEQ.out.frankenplot_html,
+        GENOMICMEDICINESWEDEN_AUTOSEQ.out.frankenplot_png
+    )
+
     def ch_msi = channel.empty().mix(
         GENOMICMEDICINESWEDEN_AUTOSEQ.out.msi_distribution,
         GENOMICMEDICINESWEDEN_AUTOSEQ.out.msi_score,
@@ -372,7 +378,7 @@ workflow {
     alignment        = ch_alignment                                          // channel: [ val(meta), path(file) ]
     cnv              = ch_cnv                                                // channel: [ val(meta), path(file) ]
     dpyd             = ch_dpyd                                               // channel: [ val(meta), path(file) ]
-    frankenplot      = GENOMICMEDICINESWEDEN_AUTOSEQ.out.frankenplot_html    // channel: [ val(meta), path(html) ]
+    frankenplot      = ch_frankenplot                                        // channel: [ val(meta), path(file) ]
     msi              = ch_msi                                                // channel: [ val(meta), path(file) ]
     multiqc_report   = GENOMICMEDICINESWEDEN_AUTOSEQ.out.multiqc_report      // channel: /path/to/multiqc_report.html
     purecn           = ch_purecn                                             // channel: [ val(meta), path(file) ]

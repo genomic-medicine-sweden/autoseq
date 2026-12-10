@@ -100,6 +100,18 @@ output:
           description: Self-contained Frankenplot HTML genome report
           pattern: "*.frankenplot.html"
           ontologies: []
+  png:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ]`
+      - "*.frankenplot.png":
+          type: file
+          description: Static PNG of the tumor genome overview plot
+          pattern: "*.frankenplot.png"
+          ontologies:
+            - edam: "http://edamontology.org/format_3603" # PNG
   versions_jumble:
     - - ${task.process}:
           type: string

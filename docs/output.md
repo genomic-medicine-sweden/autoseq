@@ -44,6 +44,8 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
       - [typeDPYD](#typedpyd)
     - [Microsatellite Instability](#microsatellite-instability)
       - [MSIsensor2](#msisensor2)
+    - [Genome Report](#genome-report)
+      - [Frankenplot](#frankenplot)
     - [Quality Control and Reporting](#quality-control-and-reporting)
       - [FastQC](#fastqc)
       - [Picard - CollectHsMetrics, CollectMultipleMetrics](#picard---collecthsmetrics-collectmultiplemetrics)
@@ -60,6 +62,7 @@ results/
 ├── alignment
 ├── cnv
 ├── dpyd
+├── frankenplot
 ├── msi
 ├── multiqc
 ├── pipeline_info
@@ -308,6 +311,21 @@ MSIsensor2 detects microsatellite instability (MSI), a hallmark of certain cance
   - `*_msisensor2`: MSI score, with the total number of evaluated sites, the number of somatic (unstable) sites and their percentage.
   - `*_msisensor2_dis`: Read count distributions for each evaluated microsatellite site.
   - `*_msisensor2_somatic`: Microsatellite sites detected as somatic (unstable).
+
+</details>
+
+### Genome Report
+
+#### Frankenplot
+
+[Jumble](https://github.com/ClinSeq/jumble/) Frankenplot renders a per-case genome overview of the tumor from the Jumble copy number results, heterozygous SNP B-allele frequencies, somatic and germline variant overlays and the normal DPYD typing. Inputs from the normal sample are left out in tumor-only runs.
+
+<details markdown="1">
+<summary>Output files for Frankenplot:</summary>
+
+- `{outdir}/frankenplot/`
+  - `*.frankenplot.html`: self-contained interactive HTML genome report.
+  - `*.frankenplot.png`: static PNG of the tumor genome overview plot.
 
 </details>
 
