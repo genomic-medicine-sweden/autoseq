@@ -108,6 +108,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #169 ](https://github.com/genomic-medicine-sweden/autoseq/pull/169) Replaced variant calling subworkflow (aliased to `CALL_GATK_MUTECT2`) to updated `nf-core/BAM_SOMATIC_VARIANT_CALLING_GATK` subworkflow which supports tumor only analyses.
 - [ #155 ](https://github.com/genomic-medicine-sweden/autoseq/pull/155) Input params `--ensembl_vep_cache`, `--gridss_index` and `--hmf_ensembl_data` now each accept either a directory or a `.tar.gz` archive. If the path ends with `.tar.gz`, `PREPARE_REFERENCES` untars it; otherwise the directory is used as is.
 - [ #155 ](https://github.com/genomic-medicine-sweden/autoseq/pull/155) `PREPARE_REFERENCES` now builds the genome FASTA, BWA-MEM2 index, VEP cache, GRIDSS index and HMF Ensembl data channels with the `channelFromPathWithMeta` helper instead of `channel.fromPath`.
+- [ #178 ](https://github.com/genomic-medicine-sweden/autoseq/pull/178) Wire Mutect2 PON files into the `CALL_SOMATIC_SNVS` subworkflow.
 
 ### `Fixed`
 
