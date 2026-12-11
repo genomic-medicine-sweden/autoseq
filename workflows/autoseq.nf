@@ -210,7 +210,6 @@ workflow AUTOSEQ {
     ch_call_somatic_snvs_in = ch_aligned_bam
         .map {meta, bam, bai -> [meta.case_id, meta.sample_type, meta, bam, bai] }
         .groupTuple() // Group by case_id
-        .dump(tag: "grouped_by_case_id")
         .map { case_id, sample_type_list, meta_list, bam_list, bai_list ->
 
             def tumor_index = sample_type_list.indexOf("tumor")
@@ -247,7 +246,7 @@ workflow AUTOSEQ {
     def genome_version = val_genome.equals("GRCh37") ? '37' : '38'
 
     CALL_SOMATIC_SNVS (
-        ch_call_somatic_snvs_in.dump(tag: "ch_input_paired"),
+        ch_call_somatic_snvs_in,
         ch_hmf_ensembl_data,
         ch_ensembl_vep_cache,
         ch_genome_fai,
