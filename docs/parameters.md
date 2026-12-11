@@ -73,6 +73,8 @@ Other options specific to this pipeline.
 | `minpurity` | Minimum tumour purity estimate accepted by PureCN; solutions below this threshold are discarded | `number` | 0.05 |  |  |
 | `purecn_error` | Expected sequencing error rate passed to PureCN for modelling variant allele frequencies | `number` | 0.0005 |  |  |
 | `minaf` | Minimum variant allele frequency for a SNV to be considered by PureCN | `number` | 0.01 |  |  |
+| `mutect2_pon_vcf` | Path to VCF file of Panel of Normal samples to provide for mutect2 for tumor only analyses. | `string` |  |  |  |
+| `mutect2_pon_tbi` | Path to TBI file of Panel of Normal samples to provide for mutect2 for tumor only analyses. | `string` |  |  |  |
 
 ## Generic options
 
