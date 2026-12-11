@@ -106,6 +106,8 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #158 ](https://github.com/genomic-medicine-sweden/autoseq/pull/158) Propagate `meta.analysis_type` beyond the alignment step for non-umi analyses.
 - [ #159 ](https://github.com/genomic-medicine-sweden/autoseq/pull/159) [ #173 ](https://github.com/genomic-medicine-sweden/autoseq/pull/173) [ #174 ](https://github.com/genomic-medicine-sweden/autoseq/pull/174) Disable incompatible processes for tumor only analysis until full support is implemented.
 - [ #169 ](https://github.com/genomic-medicine-sweden/autoseq/pull/169) Replaced variant calling subworkflow (aliased to `CALL_GATK_MUTECT2`) to updated `nf-core/BAM_SOMATIC_VARIANT_CALLING_GATK` subworkflow which supports tumor only analyses.
+- [ #155 ](https://github.com/genomic-medicine-sweden/autoseq/pull/155) Input params `--ensembl_vep_cache`, `--gridss_index` and `--hmf_ensembl_data` now each accept either a directory or a `.tar.gz` archive. If the path ends with `.tar.gz`, `PREPARE_REFERENCES` untars it; otherwise the directory is used as is.
+- [ #155 ](https://github.com/genomic-medicine-sweden/autoseq/pull/155) `PREPARE_REFERENCES` now builds the genome FASTA, BWA-MEM2 index, VEP cache, GRIDSS index and HMF Ensembl data channels with the `channelFromPathWithMeta` helper instead of `channel.fromPath`.
 
 ### `Fixed`
 
@@ -141,6 +143,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 
 - [ #49 ](https://github.com/genomic-medicine-sweden/autoseq/pull/49) Removed `conf/reference_genomes.config`, `conf/panels_data.config`, the `ref_genomes_base` / `panel` params and the `getPanelsAttribute()` / `panelExistsError()` helpers.
 - [ #169 ](https://github.com/genomic-medicine-sweden/autoseq/pull/169) Removed deprecated subworkflow `nf-core/BAM_TUMOR_NORMAL_SOMATIC_VARIANT_CALLING_GATK`.
+- [ #155 ](https://github.com/genomic-medicine-sweden/autoseq/pull/155) Removed the `--ensembl_vep_cache_tar`, `--gridss_index_tar` and `--hmf_ensembl_data_tar` params.
 
 ### `Dependencies`
 
