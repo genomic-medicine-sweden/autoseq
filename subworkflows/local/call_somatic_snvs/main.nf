@@ -126,9 +126,11 @@ workflow CALL_SOMATIC_SNVS {
         ch_versions = ch_versions.mix(SOMATIC_VCFMERGE.out.versions)
 
         ch_filtered_vcf = SOMATIC_VCFMERGE.out.vcf
+        ch_filtered_vcf_tbi = SOMATIC_VCFMERGE.out.tbi
     }
     else {
         ch_filtered_vcf = PASSFILTER_FOR_MUTECT2.out.vcf
+        ch_filtered_vcf_tbi = PASSFILTER_FOR_MUTECT2.out.index
     }
 
     // Annotate somatic variants with Ensembl VEP
@@ -158,8 +160,8 @@ workflow CALL_SOMATIC_SNVS {
     pileup_table           = CALL_GATK_MUTECT2.out.pileup_table        // channel: [ val(meta), path(table) ]
     sage_tbi               = SAGE_SOMATIC.out.tbi                      // channel: [ val(meta), path(tbi) ]
     sage_vcf               = SAGE_SOMATIC.out.vcf                      // channel: [ val(meta), path(vcf) ]
-    somatic_tbi            = SOMATIC_VCFMERGE.out.tbi                  // channel: [ val(meta), path(tbi) ]
-    somatic_vcf            = SOMATIC_VCFMERGE.out.vcf                  // channel: [ val(meta), path(vcf) ] merged Mutect2 + SAGE calls
+    somatic_tbi            = ch_filtered_vcf_tbi                       // channel: [ val(meta), path(tbi) ]
+    somatic_vcf            = ch_filtered_vcf                           // channel: [ val(meta), path(vcf) ] call from Mutect2 (+ SAGE, for Tumor-Normal analyses)
     vep_tbi                = ANNOTATE_VEP.out.tbi                      // channel: [ val(meta), path(tbi) ]
     vep_vcf                = ANNOTATE_VEP.out.vcf                      // channel: [ val(meta), path(vcf) ]
     versions               = ch_versions                               // channel: [ path(versions.yml) ]
