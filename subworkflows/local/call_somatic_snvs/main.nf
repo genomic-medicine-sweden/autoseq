@@ -77,8 +77,15 @@ workflow CALL_SOMATIC_SNVS {
     VT_NORMALIZE(ch_vt_decompose_for_vt_normalize, ch_fasta, ch_fai)
     INDEX_VCF(VT_NORMALIZE.out.vcf)
 
+    // Keep PASS variants for the Mutect2 call set
     ch_vt_normalize_for_passfilter_for_mutect2 = VT_NORMALIZE.out.vcf
         .join(INDEX_VCF.out.tbi)
+
+    PASSFILTER_FOR_MUTECT2(ch_vt_normalize_for_passfilter_for_mutect2)
+
+
+    // SKIP for TO analysis
+
 
     // Call somatic SNVs using SAGE in tumor-normal mode
     ch_sage_somatic_in = ch_bam_bai.map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
@@ -107,17 +114,17 @@ workflow CALL_SOMATIC_SNVS {
     ch_sage_somatic_for_passfilter_for_sage = SAGE_SOMATIC.out.vcf
         .join(SAGE_SOMATIC.out.tbi)
 
-
-    // Keep PASS variants and merge the Mutect2 and SAGE call sets
-    PASSFILTER_FOR_MUTECT2(ch_vt_normalize_for_passfilter_for_mutect2)
+    // Keep PASS variants for SAGE call set
     PASSFILTER_FOR_SAGE(ch_sage_somatic_for_passfilter_for_sage)
 
+    // Merge the Mutect2 and SAGE call sets
     SOMATIC_VCFMERGE(
         PASSFILTER_FOR_MUTECT2.out.vcf.join(PASSFILTER_FOR_MUTECT2.out.index),
         PASSFILTER_FOR_SAGE.out.vcf
     )
 
     ch_versions = ch_versions.mix(SOMATIC_VCFMERGE.out.versions)
+
 
 
     // Annotate somatic variants with Ensembl VEP
