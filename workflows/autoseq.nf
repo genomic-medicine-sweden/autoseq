@@ -207,7 +207,7 @@ workflow AUTOSEQ {
         }
 
     // Join tumor and normal by case_id and create somatic calling format
-    ch_call_somatic_snvs_in = ch_aligned_bam
+    ch_aligned_bam_per_case = ch_aligned_bam
         .map {meta, bam, bai -> [meta.case_id, meta.sample_type, meta, bam, bai] }
         .groupTuple() // Group by case_id
         .map { case_id, sample_type_list, meta_list, bam_list, bai_list ->
@@ -242,11 +242,21 @@ workflow AUTOSEQ {
             }
         }
 
+    ch_call_somatic_snvs_in = ch_aligned_bam_per_case
+        .combine(ch_mutect2_pon_vcf.map{ it -> it[1] }).dump(tag: 'ch_call_somatic_snvs_in')
+        .combine(ch_mutect2_pon_tbi.map{ it -> it[1] })
+        .multiMap{ meta, tumor_bam, tumor_bai, normal_bam, normal_bai, pon_vcf, pon_tbi ->
+            is_tumor_only: meta.analysis_type == "tumor_only"
+            bam_bai: [meta, tumor_bam, tumor_bai, normal_bam, normal_bai]
+            pon_vcf: pon_vcf
+            pon_tbi: pon_tbi
+        }
+
     // genome version for sage and gripss
     def genome_version = val_genome.equals("GRCh37") ? '37' : '38'
 
     CALL_SOMATIC_SNVS (
-        ch_call_somatic_snvs_in,
+        ch_aligned_bam_per_case,
         ch_hmf_ensembl_data,
         ch_ensembl_vep_cache,
         ch_genome_fai,
