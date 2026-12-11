@@ -31,7 +31,7 @@ workflow CALL_SOMATIC_SNVS {
     val_ensemblvep_version         // string:  [mandatory] Ensembl VEP cache version
     val_genome                     // string:  [mandatory] genome assembly (e.g. "GRCh37")
     val_genome_version             // string:  [mandatory] numeric genome version for SAGE ("37" or "38")
-    val_is_tumor_only              // boolean: [mandatory] indicates if the analysis is tumor-only
+    val_is_tumor_normal            // boolean: [mandatory] true if the analysis is tumor-normal
     val_min_baseq                  // integer: [mandatory] minimum average base quality for SAGE
     val_sage_hotspot_tumor_qual    // integer: [mandatory] SAGE minimum tumor quality for hotspot variants
     val_sage_min_map_quality       // integer: [mandatory] SAGE minimum mapping quality
@@ -78,8 +78,14 @@ workflow CALL_SOMATIC_SNVS {
     VT_NORMALIZE(ch_vt_decompose_for_vt_normalize, ch_fasta, ch_fai)
     INDEX_VCF(VT_NORMALIZE.out.vcf)
 
+    // Keep PASS variants for the Mutect2 call set
     ch_vt_normalize_for_passfilter_for_mutect2 = VT_NORMALIZE.out.vcf
         .join(INDEX_VCF.out.tbi)
+
+    PASSFILTER_FOR_MUTECT2(ch_vt_normalize_for_passfilter_for_mutect2)
+
+
+
 
     // Call somatic SNVs using SAGE in tumor-normal mode
     ch_sage_somatic_in = ch_bam_bai.map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
@@ -110,7 +116,6 @@ workflow CALL_SOMATIC_SNVS {
 
 
     // Keep PASS variants and merge the Mutect2 and SAGE call sets
-    PASSFILTER_FOR_MUTECT2(ch_vt_normalize_for_passfilter_for_mutect2)
     PASSFILTER_FOR_SAGE(ch_sage_somatic_for_passfilter_for_sage)
 
     SOMATIC_VCFMERGE(
