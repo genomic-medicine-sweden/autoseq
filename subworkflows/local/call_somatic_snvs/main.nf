@@ -31,6 +31,7 @@ workflow CALL_SOMATIC_SNVS {
     val_ensemblvep_version         // string:  [mandatory] Ensembl VEP cache version
     val_genome                     // string:  [mandatory] genome assembly (e.g. "GRCh37")
     val_genome_version             // string:  [mandatory] numeric genome version for SAGE ("37" or "38")
+    val_is_tumor_only              // boolean: [mandatory] indicates if the analysis is tumor-only
     val_min_baseq                  // integer: [mandatory] minimum average base quality for SAGE
     val_sage_hotspot_tumor_qual    // integer: [mandatory] SAGE minimum tumor quality for hotspot variants
     val_sage_min_map_quality       // integer: [mandatory] SAGE minimum mapping quality
