@@ -50,6 +50,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Added the static Frankenplot tumour overview PNG as a `JUMBLE_FRANKENPLOT` module output.
 - [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Emitted the Frankenplot PNG from `PROFILE_TUMOR_BIOMARKERS` and published it to `frankenplot/` alongside the HTML report.
 - [ #175 ](https://github.com/genomic-medicine-sweden/autoseq/pull/175) Added `mutect2_pon_vcf` and `mutect2_pon_tbi` input parameters.
+- [ #176 ](https://github.com/genomic-medicine-sweden/autoseq/pull/176) Added Mutect2 PON file paths for tumor-only tests.
 
 ### `Changed`
 
