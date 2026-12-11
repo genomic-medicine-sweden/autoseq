@@ -245,6 +245,7 @@ workflow AUTOSEQ {
         val_ensemblvep_version,
         val_genome,
         genome_version,
+        true, // val_is_tumor_only
         val_min_baseq,
         val_sage_hotspot_tumor_qual,
         val_sage_min_map_quality,
