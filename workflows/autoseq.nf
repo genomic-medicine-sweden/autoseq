@@ -207,7 +207,7 @@ workflow AUTOSEQ {
         }
 
     // Join tumor and normal by case_id and create somatic calling format
-    ch_input_paired = tumor_ch
+    ch_aligned_bam_per_case = tumor_ch
         .join(normal_ch, by: 0)
         .map { case_id, tumor_meta, tumor_bam, tumor_bai, normal_meta, normal_bam, normal_bai ->
             // Create comprehensive meta map
@@ -217,18 +217,25 @@ workflow AUTOSEQ {
                 tumor_id: tumor_meta.id,
                 normal_id: normal_meta.id,
                 tumor_sample: tumor_meta.sample_name,
-                normal_sample: normal_meta.sample_name
+                normal_sample: normal_meta.sample_name,
+                analysis_type: tumor_meta.analysis_type,
             ]
 
             // Return in desired format
             [meta, tumor_bam, tumor_bai, normal_bam, normal_bai]
         }
 
+    ch_call_somatic_snvs_in = ch_aligned_bam_per_case
+        .multiMap{ meta, tumor_bam, tumor_bai, normal_bam, normal_bai ->
+            is_tumor_normal: meta.analysis_type == "tumor_normal"
+            bam_bai: [meta, tumor_bam, tumor_bai, normal_bam, normal_bai]
+        }
+
     // genome version for sage and gripss
     def genome_version = val_genome.equals("GRCh37") ? '37' : '38'
 
     CALL_SOMATIC_SNVS (
-        ch_input_paired,
+        ch_call_somatic_snvs_in.bam_bai,
         ch_hmf_ensembl_data,
         ch_ensembl_vep_cache,
         ch_genome_fai,
@@ -245,7 +252,7 @@ workflow AUTOSEQ {
         val_ensemblvep_version,
         val_genome,
         genome_version,
-        true, // val_is_tumor_normal
+        ch_call_somatic_snvs_in.is_tumor_normal,
         val_min_baseq,
         val_sage_hotspot_tumor_qual,
         val_sage_min_map_quality,
