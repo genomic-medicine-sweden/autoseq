@@ -84,47 +84,48 @@ workflow CALL_SOMATIC_SNVS {
     PASSFILTER_FOR_MUTECT2(ch_vt_normalize_for_passfilter_for_mutect2)
 
 
+    // Call somatic SNVs using SAGE only for tumor-normal analyses
+    ch_sage_somatic_in = ch_bam_bai
+        .filter{ meta, _tumor_input, _tumor_input_index, _normal_input, _normal_input_index -> meta.analysis_type == "tumor_normal" } // Ensure SAGE is only run for tumor-normal analyses
+        .map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
+        [meta, [tumor_input, normal_input], [tumor_input_index, normal_input_index]]
+        }
+        .combine(ch_interval_file)
 
-        // Call somatic SNVs using SAGE in tumor-normal mode
-        ch_sage_somatic_in = ch_bam_bai.map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
-            [meta, [tumor_input, normal_input], [tumor_input_index, normal_input_index]]
-            }
-            .combine(ch_interval_file)
+    SAGE_SOMATIC(
+        ch_sage_somatic_in,
+        ch_fasta,
+        ch_fai,
+        ch_genome_dict,
+        val_genome_version,
+        ch_sage_pon.collect{ it -> it[1] },
+        ch_sage_known_hotspots_somatic.collect{ it -> it[1] },
+        ch_sage_highconf_regions.collect{ it -> it[1] },
+        ch_ensembl_data_resources.collect{ it -> it[1] },
+        true, // targeted_mode
+        val_sage_min_tumor_vaf,
+        val_sage_min_tumor_qual,
+        val_sage_min_map_quality,
+        val_sage_hotspot_tumor_qual,
+        val_min_baseq
+    )
 
-        SAGE_SOMATIC(
-            ch_sage_somatic_in,
-            ch_fasta,
-            ch_fai,
-            ch_genome_dict,
-            val_genome_version,
-            ch_sage_pon.collect{ it -> it[1] },
-            ch_sage_known_hotspots_somatic.collect{ it -> it[1] },
-            ch_sage_highconf_regions.collect{ it -> it[1] },
-            ch_ensembl_data_resources.collect{ it -> it[1] },
-            true, // targeted_mode
-            val_sage_min_tumor_vaf,
-            val_sage_min_tumor_qual,
-            val_sage_min_map_quality,
-            val_sage_hotspot_tumor_qual,
-            val_min_baseq
-        )
-
-        ch_sage_somatic_for_passfilter_for_sage = SAGE_SOMATIC.out.vcf
-            .join(SAGE_SOMATIC.out.tbi)
+    ch_sage_somatic_for_passfilter_for_sage = SAGE_SOMATIC.out.vcf
+        .join(SAGE_SOMATIC.out.tbi)
 
 
-        // Keep PASS variants and merge the Mutect2 and SAGE call sets
-        PASSFILTER_FOR_SAGE(ch_sage_somatic_for_passfilter_for_sage)
+    // Keep PASS variants and merge the Mutect2 and SAGE call sets
+    PASSFILTER_FOR_SAGE(ch_sage_somatic_for_passfilter_for_sage)
 
-        SOMATIC_VCFMERGE(
-            PASSFILTER_FOR_MUTECT2.out.vcf.join(PASSFILTER_FOR_MUTECT2.out.index),
-            PASSFILTER_FOR_SAGE.out.vcf
-        )
+    SOMATIC_VCFMERGE(
+        PASSFILTER_FOR_MUTECT2.out.vcf.join(PASSFILTER_FOR_MUTECT2.out.index),
+        PASSFILTER_FOR_SAGE.out.vcf
+    )
 
-        ch_versions = ch_versions.mix(SOMATIC_VCFMERGE.out.versions)
+    ch_versions = ch_versions.mix(SOMATIC_VCFMERGE.out.versions)
 
-        ch_filtered_vcf = SOMATIC_VCFMERGE.out.vcf
-        ch_filtered_vcf_tbi = SOMATIC_VCFMERGE.out.tbi
+    ch_filtered_vcf = SOMATIC_VCFMERGE.out.vcf
+    ch_filtered_vcf_tbi = SOMATIC_VCFMERGE.out.tbi
 
     // else {
     //     ch_filtered_vcf = PASSFILTER_FOR_MUTECT2.out.vcf
