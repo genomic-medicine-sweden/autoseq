@@ -81,15 +81,15 @@ workflow CALL_SOMATIC_SNVS {
     ch_vt_normalize_for_passfilter_for_mutect2 = VT_NORMALIZE.out.vcf
         .join(INDEX_VCF.out.tbi)
 
-    PASSFILTER_FOR_MUTECT2(ch_vt_normalize_for_passfilter_for_mutect2)
-
-
-    // SKIP for TO analysis
-
-
-    // Call somatic SNVs using SAGE in tumor-normal mode
-    ch_sage_somatic_in = ch_bam_bai.map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
-        [meta, [tumor_input, normal_input], [tumor_input_index, normal_input_index]]
+    // Call somatic SNVs using SAGE only for tumor-normal analyses
+    ch_sage_somatic_in = ch_bam_bai
+        .map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
+            if (meta.analysis_type == "tumor_only") {
+                return null // Ensure SAGE is only run for tumor-normal analyses
+            }
+            else {
+                return [meta, [tumor_input, normal_input], [tumor_input_index, normal_input_index]]
+            }
         }
         .combine(ch_interval_file)
 

@@ -130,12 +130,12 @@
                 },
                 "ensembl_vep_cache": {
                     "type": "string",
-                    "description": "Path to Ensembl VEP cache directory.",
+                    "description": "Path to Ensembl VEP cache directory or a `.tar.gz` archive of it.",
                     "fa_icon": "far fa-file-code"
                 },
                 "hmf_ensembl_data": {
                     "type": "string",
-                    "description": "Path to HMF Ensembl data resources directory.",
+                    "description": "Path to HMF Ensembl data resources directory or a `.tar.gz` archive of it.",
                     "fa_icon": "far fa-file-code"
                 },
                 "curation_ann": {
@@ -145,7 +145,7 @@
                 },
                 "gridss_index": {
                     "type": "string",
-                    "description": "Path to GRIDSS genome index.",
+                    "description": "Path to GRIDSS genome index directory or a `.tar.gz` archive of it.",
                     "fa_icon": "far fa-file-code"
                 },
                 "gridss_config": {
@@ -314,18 +314,6 @@
                     "default": 0.01,
                     "description": "Minimum variant allele frequency for a SNV to be considered by PureCN"
                 },
-                "ensembl_vep_cache_tar": {
-                    "type": "string",
-                    "description": "Path to Ensembl VEP cache tar archive"
-                },
-                "gridss_index_tar": {
-                    "type": "string",
-                    "description": "Path to GRIDSS index tar archive"
-                },
-                "hmf_ensembl_data_tar": {
-                    "type": "string",
-                    "description": "Path to HMF Ensembl data tar archive"
-                },
                 "mutect2_pon_vcf": {
                     "type": "string",
                     "description": "Path to VCF file of Panel of Normal samples to provide for mutect2 for tumor only analyses.",
@@ -334,9 +322,11 @@
                 },
                 "mutect2_pon_tbi": {
                     "type": "string",
-                    "description": "Path to TBI file of Panel of Normal samples to provide for mutect2 for tumor only analyses.",
-                    "pattern": "^\\S+\\.vcf\\.gz\\.tbi$",
-                    "format": "file-path"
+                    "description": "Path to GRIDSS index tar archive"
+                },
+                "hmf_ensembl_data_tar": {
+                    "type": "string",
+                    "description": "Path to HMF Ensembl data tar archive"
                 }
             }
         },
