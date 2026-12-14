@@ -322,11 +322,9 @@
                 },
                 "mutect2_pon_tbi": {
                     "type": "string",
-                    "description": "Path to GRIDSS index tar archive"
-                },
-                "hmf_ensembl_data_tar": {
-                    "type": "string",
-                    "description": "Path to HMF Ensembl data tar archive"
+                    "description": "Path to TBI file of Panel of Normal samples to provide for mutect2 for tumor only analyses.",
+                    "pattern": "^\\S+\\.vcf\\.gz\\.tbi$",
+                    "format": "file-path"
                 }
             }
         },
