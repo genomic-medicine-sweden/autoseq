@@ -31,7 +31,6 @@ workflow CALL_SOMATIC_SNVS {
     val_ensemblvep_version         // string:  [mandatory] Ensembl VEP cache version
     val_genome                     // string:  [mandatory] genome assembly (e.g. "GRCh37")
     val_genome_version             // string:  [mandatory] numeric genome version for SAGE ("37" or "38")
-    val_is_tumor_normal            // boolean: [mandatory] true if the analysis is tumor-normal
     val_min_baseq                  // integer: [mandatory] minimum average base quality for SAGE
     val_sage_hotspot_tumor_qual    // integer: [mandatory] SAGE minimum tumor quality for hotspot variants
     val_sage_min_map_quality       // integer: [mandatory] SAGE minimum mapping quality
@@ -85,7 +84,6 @@ workflow CALL_SOMATIC_SNVS {
     PASSFILTER_FOR_MUTECT2(ch_vt_normalize_for_passfilter_for_mutect2)
 
 
-    if (val_is_tumor_normal) {
 
         // Call somatic SNVs using SAGE in tumor-normal mode
         ch_sage_somatic_in = ch_bam_bai.map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
@@ -127,11 +125,11 @@ workflow CALL_SOMATIC_SNVS {
 
         ch_filtered_vcf = SOMATIC_VCFMERGE.out.vcf
         ch_filtered_vcf_tbi = SOMATIC_VCFMERGE.out.tbi
-    }
-    else {
-        ch_filtered_vcf = PASSFILTER_FOR_MUTECT2.out.vcf
-        ch_filtered_vcf_tbi = PASSFILTER_FOR_MUTECT2.out.index
-    }
+
+    // else {
+    //     ch_filtered_vcf = PASSFILTER_FOR_MUTECT2.out.vcf
+    //     ch_filtered_vcf_tbi = PASSFILTER_FOR_MUTECT2.out.index
+    // }
 
     // Annotate somatic variants with Ensembl VEP
     ch_somatic_vcfmerge_for_annotate_vep = ch_filtered_vcf
