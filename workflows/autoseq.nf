@@ -57,8 +57,6 @@ workflow AUTOSEQ {
     ch_msisensor2_models               // channel: [mandatory] [ val(meta), path(dir) ] MSIsensor2 models
     ch_mutect2_pon_tbi                 // channel: [optional] [ val(meta), path(tbi) ] Mutect2 panel of normals TBI
     ch_mutect2_pon_vcf                 // channel: [optional] [ val(meta), path(vcf) ] Mutect2 panel of normals VCF
-    ch_mutect2_pon_tbi                 // channel: [optional] [ val(meta), path(tbi) ] Mutect2 panel of normals TBI
-    ch_mutect2_pon_vcf                 // channel: [optional] [ val(meta), path(vcf) ] Mutect2 panel of normals VCF
     ch_sage_highconf_regions           // channel: [mandatory] [ val(meta), path(bed) ] SAGE high-confidence regions
     ch_sage_known_hotspots_somatic     // channel: [mandatory] [ val(meta), path(vcf) ] SAGE somatic hotspots
     ch_sage_pon                        // channel: [mandatory] [ val(meta), path(pon) ] SAGE panel of normals
