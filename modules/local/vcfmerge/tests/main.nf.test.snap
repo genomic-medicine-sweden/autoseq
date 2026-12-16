@@ -64,5 +64,37 @@
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
         }
+    },
+    "only mutect2 vcf": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "TUMOR_NORMAL",
+                        "tumor_id": "TUMOR",
+                        "normal_id": "NORMAL"
+                    },
+                    "TUMOR_NORMAL-all.somatic.vcf.gz:md5,663d505252518f98a665dcf20841dc23"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR_NORMAL",
+                        "tumor_id": "TUMOR",
+                        "normal_id": "NORMAL"
+                    },
+                    "TUMOR_NORMAL-all.somatic.vcf.gz.tbi"
+                ]
+            ],
+            [
+
+            ]
+        ],
+        "timestamp": "2026-12-15T16:55:54.768584",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
     }
 }
