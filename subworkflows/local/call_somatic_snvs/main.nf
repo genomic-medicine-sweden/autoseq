@@ -119,7 +119,7 @@ workflow CALL_SOMATIC_SNVS {
     PASSFILTER_FOR_SAGE(ch_sage_somatic_for_passfilter_for_sage)
 
     SOMATIC_VCFMERGE(
-        PASSFILTER_FOR_MUTECT2.out.vcf.join(PASSFILTER_FOR_MUTECT2.out.index).collect(), // collect necessary since ch_sage_vcf can be empty for tumor-only analyses
+        PASSFILTER_FOR_MUTECT2.out.vcf.join(PASSFILTER_FOR_MUTECT2.out.index),
         PASSFILTER_FOR_SAGE.out.vcf.ifEmpty([[], []]) // Fallback empty input for TO analyses when SAGE is skipped
     )
 
