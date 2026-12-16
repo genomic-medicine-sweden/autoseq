@@ -118,9 +118,8 @@ workflow CALL_SOMATIC_SNVS {
     PASSFILTER_FOR_MUTECT2(ch_vt_normalize_for_passfilter_for_mutect2)
     PASSFILTER_FOR_SAGE(ch_sage_somatic_for_passfilter_for_sage)
 
-    ch_sage_vcf = channel.empty()
-        .mix(PASSFILTER_FOR_SAGE.out.vcf)
-        // .ifEmpty([[], []])
+    ch_sage_vcf = channel.of([[], []]) // Empty input for TO analyses when SAGE is skipped
+        .mix(PASSFILTER_FOR_SAGE.out.vcf) // Mix the filtered SAGE vcf if existing
 
     SOMATIC_VCFMERGE(
         PASSFILTER_FOR_MUTECT2.out.vcf.join(PASSFILTER_FOR_MUTECT2.out.index),
