@@ -207,7 +207,7 @@ workflow AUTOSEQ {
         }
 
     // Join tumor and normal by case_id and create somatic calling format
-    ch_call_somatic_snvs_in = tumor_ch
+    ch_input_paired = tumor_ch
         .join(normal_ch, by: 0)
         .map { case_id, tumor_meta, tumor_bam, tumor_bai, normal_meta, normal_bam, normal_bai ->
             // Create comprehensive meta map
@@ -229,7 +229,7 @@ workflow AUTOSEQ {
     def genome_version = val_genome.equals("GRCh37") ? '37' : '38'
 
     CALL_SOMATIC_SNVS (
-        ch_call_somatic_snvs_in,
+        ch_input_paired,
         ch_hmf_ensembl_data,
         ch_ensembl_vep_cache,
         ch_genome_fai,
