@@ -207,39 +207,22 @@ workflow AUTOSEQ {
         }
 
     // Join tumor and normal by case_id and create somatic calling format
-    ch_call_somatic_snvs_in = ch_aligned_bam
-        .map {meta, bam, bai -> [meta.case_id, meta.sample_type, meta, bam, bai] }
-        .groupTuple() // Group by case_id
-        .map { case_id, sample_type_list, meta_list, bam_list, bai_list ->
-
-            def tumor_index = sample_type_list.indexOf("tumor")
-            def tumor_meta = meta_list[tumor_index]
-            def tumor_bai  = bai_list[tumor_index]
-            def tumor_bam  = bam_list[tumor_index]
-
+    ch_call_somatic_snvs_in = tumor_ch
+        .join(normal_ch, by: 0)
+        .map { case_id, tumor_meta, tumor_bam, tumor_bai, normal_meta, normal_bam, normal_bai ->
             // Create comprehensive meta map
             def meta = [
                 id: case_id,
                 case_id: case_id,
                 tumor_id: tumor_meta.id,
+                normal_id: normal_meta.id,
                 tumor_sample: tumor_meta.sample_name,
+                normal_sample: normal_meta.sample_name,
                 analysis_type: tumor_meta.analysis_type,
             ]
 
-            if (meta.analysis_type == "tumor_only") {
-                return [meta, tumor_bam, tumor_bai, [], []]
-            }
-            else {
-                def normal_index = sample_type_list.indexOf("normal")
-                def normal_meta = meta_list[normal_index]
-                def normal_bam = bam_list[normal_index]
-                def normal_bai = bai_list[normal_index]
-
-                meta.normal_id = normal_meta.id
-                meta.normal_sample = normal_meta.sample_name
-
-                return [meta, tumor_bam, tumor_bai, normal_bam, normal_bai]
-            }
+            // Return in desired format
+            [meta, tumor_bam, tumor_bai, normal_bam, normal_bai]
         }
 
     // genome version for sage and gripss
