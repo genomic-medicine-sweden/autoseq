@@ -113,14 +113,16 @@ workflow CALL_SOMATIC_SNVS {
     ch_sage_somatic_for_passfilter_for_sage = SAGE_SOMATIC.out.vcf
         .join(SAGE_SOMATIC.out.tbi)
 
-
     // Keep PASS variants and merge the Mutect2 and SAGE call sets
     PASSFILTER_FOR_MUTECT2(ch_vt_normalize_for_passfilter_for_mutect2)
     PASSFILTER_FOR_SAGE(ch_sage_somatic_for_passfilter_for_sage)
 
+    ch_sage_vcf = mix(PASSFILTER_FOR_SAGE.out.vcf)
+        .ifEmpty([[], []])
+
     SOMATIC_VCFMERGE(
         PASSFILTER_FOR_MUTECT2.out.vcf.join(PASSFILTER_FOR_MUTECT2.out.index),
-        PASSFILTER_FOR_SAGE.out.vcf
+        ch_sage_vcf
     )
 
     ch_versions = ch_versions.mix(SOMATIC_VCFMERGE.out.versions)
