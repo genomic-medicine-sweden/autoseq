@@ -1,7 +1,7 @@
 {
     "Tumor Only analysis with '-profile test_tumor_only'": {
         "content": [
-            30,
+            33,
             {
                 "ANNOTATE_CNVS": {
                     "annotate_cnvs": "annotate_cnvs.py 1.0.0"
@@ -39,12 +39,18 @@
                 "GATK4_MUTECT2": {
                     "gatk4": "4.7.0.0"
                 },
+                "JUMBLE_FRANKENPLOT": {
+                    "Jumble": "0.6.0"
+                },
                 "JUMBLE_RUN": {
                     "Jumble": "0.6.0"
                 },
                 "MARKDUPLICATES": {
                     "gatk4": "4.7.0.0",
                     "samtools": 1.21
+                },
+                "MSISENSOR2_MSI": {
+                    "msisensor2": 0.1
                 },
                 "PASSFILTER_FOR_MUTECT2": {
                     "bcftools": "1.23.1"
@@ -54,6 +60,9 @@
                 },
                 "PICARD_COLLECTMULTIPLEMETRICS": {
                     "picard": "3.5.0"
+                },
+                "PURECN_RUN": {
+                    "PureCN": "2.12.0"
                 },
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.24
@@ -98,6 +107,9 @@
                 "dpyd",
                 "dpyd/TUMOR.DPYD.csv",
                 "dpyd/TUMOR.DPYD.json",
+                "frankenplot",
+                "frankenplot/TEST.frankenplot.html",
+                "frankenplot/TEST.frankenplot.png",
                 "msi",
                 "msi/TUMOR_msisensor2",
                 "msi/TUMOR_msisensor2_dis",
@@ -106,6 +118,11 @@
                 "multiqc/multiqc_report.html",
                 "pipeline_info",
                 "pipeline_info/autoseq_software_mqc_versions.yml",
+                "purecn",
+                "purecn/TUMOR_purecn.csv",
+                "purecn/TUMOR_purecn.pdf",
+                "purecn/TUMOR_purecn_local_optima.pdf",
+                "purecn/TUMOR_purecn_segmentation.pdf",
                 "qc",
                 "qc/contamination",
                 "qc/contamination/TEST.contamination.table",
@@ -132,12 +149,12 @@
                 "TUMOR.cns:md5,e41dbdf513a19b863d6b930db5ab8646",
                 "TUMOR_ann.cns:md5,27d3bbef1a64909bb9177a7ccfec1c4b",
                 "TUMOR_segments.bedgraph:md5,9e0c544b55f85ef593dfd8d65865d583",
-                "TEST.contamination.table:md5,a47aaa6933a5cfd12bcba937d74c0991",
                 "TUMOR.DPYD.csv:md5,1421172466850143df4b9eca249156dc",
                 "TUMOR.DPYD.json:md5,d2035d04b6bba7cdad1da8b35309f9bd",
                 "TUMOR_msisensor2:md5,a3290f7539dbbf83777e8590156c0e28",
                 "TUMOR_msisensor2_dis:md5,3a62613abc886884aa4b0ddcabbfed3c",
                 "TUMOR_msisensor2_somatic:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "TEST.contamination.table:md5,a47aaa6933a5cfd12bcba937d74c0991",
                 "TUMOR.flagstat:md5,9140f04f5f15fcb58cdb04c1c061c650",
                 "TEST_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,63b2aba1294917fe23939a1559a37a7b"
             ],
@@ -170,7 +187,7 @@
     },
     "Tumor Only analysis with '-profile test_tumor_only' - stub": {
         "content": [
-            30,
+            33,
             {
                 "ANNOTATE_CNVS": {
                     "annotate_cnvs": "annotate_cnvs.py 1.0.0"
@@ -208,6 +225,9 @@
                 "GATK4_MUTECT2": {
                     "gatk4": "4.7.0.0"
                 },
+                "JUMBLE_FRANKENPLOT": {
+                    "Jumble": "0.6.0"
+                },
                 "JUMBLE_RUN": {
                     "Jumble": "0.6.0"
                 },
@@ -226,6 +246,9 @@
                 },
                 "PICARD_COLLECTMULTIPLEMETRICS": {
                     "picard": "3.5.0"
+                },
+                "PURECN_RUN": {
+                    "PureCN": "2.12.0"
                 },
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.24
@@ -274,6 +297,9 @@
                 "dpyd",
                 "dpyd/TUMOR.DPYD.csv",
                 "dpyd/TUMOR.DPYD.json",
+                "frankenplot",
+                "frankenplot/TEST.frankenplot.html",
+                "frankenplot/TEST.frankenplot.png",
                 "msi",
                 "msi/TUMOR_msisensor2",
                 "msi/TUMOR_msisensor2_dis",
@@ -282,6 +308,10 @@
                 "multiqc/multiqc_report.html",
                 "pipeline_info",
                 "pipeline_info/autoseq_software_mqc_versions.yml",
+                "purecn",
+                "purecn/TUMOR_purecn.csv",
+                "purecn/TUMOR_purecn.pdf",
+                "purecn/TUMOR_purecn_local_optima.pdf",
                 "qc",
                 "qc/contamination",
                 "qc/contamination/TEST.contamination.table",
