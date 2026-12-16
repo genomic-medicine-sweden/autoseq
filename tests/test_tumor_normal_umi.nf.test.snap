@@ -607,7 +607,7 @@
                 "svs/somatic/TEST.TUMOR.gripss.somatic.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-12-04T12:15:08.436287079",
+        "timestamp": "2026-12-16T15:37:44.669037",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
