@@ -51,6 +51,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #172 ](https://github.com/genomic-medicine-sweden/autoseq/pull/172) Emitted the Frankenplot PNG from `PROFILE_TUMOR_BIOMARKERS` and published it to `frankenplot/` alongside the HTML report.
 - [ #175 ](https://github.com/genomic-medicine-sweden/autoseq/pull/175) Added `mutect2_pon_vcf` and `mutect2_pon_tbi` input parameters.
 - [ #176 ](https://github.com/genomic-medicine-sweden/autoseq/pull/176) Added Mutect2 PON file paths for tumor-only tests.
+- [ #180 ](https://github.com/genomic-medicine-sweden/autoseq/pull/180) Added logic to skip `SAGE_SOMATIC` in `CALL_SOMATIC_SNVS` for tumor-only analyses.
 
 ### `Changed`
 
@@ -110,6 +111,8 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #155 ](https://github.com/genomic-medicine-sweden/autoseq/pull/155) Input params `--ensembl_vep_cache`, `--gridss_index` and `--hmf_ensembl_data` now each accept either a directory or a `.tar.gz` archive. If the path ends with `.tar.gz`, `PREPARE_REFERENCES` untars it; otherwise the directory is used as is.
 - [ #155 ](https://github.com/genomic-medicine-sweden/autoseq/pull/155) `PREPARE_REFERENCES` now builds the genome FASTA, BWA-MEM2 index, VEP cache, GRIDSS index and HMF Ensembl data channels with the `channelFromPathWithMeta` helper instead of `channel.fromPath`.
 - [ #178 ](https://github.com/genomic-medicine-sweden/autoseq/pull/178) Wire Mutect2 PON files into the `CALL_SOMATIC_SNVS` subworkflow.
+- [ #180 ](https://github.com/genomic-medicine-sweden/autoseq/pull/180) `SOMATIC_VCFMERGE` module to return `MUTECT2` vcf file when there is no `SAGE` vcf in tumor only analyses.
+- [ #183 ](https://github.com/genomic-medicine-sweden/autoseq/pull/183) `CALL_SOMATIC_SNVS` config file to support tumor-only analysis.
 
 ### `Fixed`
 

@@ -72,14 +72,24 @@ process SOMATIC_VCFMERGE {
     stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
 
-    """
-    echo "" | gzip > ${prefix}-all.somatic.vcf.gz
-    touch ${prefix}-all.somatic.vcf.gz.tbi
+    if ( sage_vcf ) {
 
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        bcftools: \$( bcftools --version 2>&1 | head -n 1 || echo "unknown" )
-        tabix:  \$( tabix --version 2>&1 | head -n 1 || echo "unknown" )
-    END_VERSIONS
-    """
+        """
+        echo "" | gzip > ${prefix}-all.somatic.vcf.gz
+        touch ${prefix}-all.somatic.vcf.gz.tbi
+
+        cat <<-END_VERSIONS > versions.yml
+        "${task.process}":
+            bcftools: \$( bcftools --version 2>&1 | head -n 1 || echo "unknown" )
+            tabix:  \$( tabix --version 2>&1 | head -n 1 || echo "unknown" )
+        END_VERSIONS
+        """
+    }
+    else {
+        // If sage VCF is not provided, simply move the Mutect2 VCF and its index to the expected output names
+        """
+        mv ${mutect_vcf} ${prefix}-all.somatic.vcf.gz
+        mv ${mutect_tbi} ${prefix}-all.somatic.vcf.gz.tbi
+        """
+    }
 }
