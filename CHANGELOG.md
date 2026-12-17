@@ -112,6 +112,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #155 ](https://github.com/genomic-medicine-sweden/autoseq/pull/155) `PREPARE_REFERENCES` now builds the genome FASTA, BWA-MEM2 index, VEP cache, GRIDSS index and HMF Ensembl data channels with the `channelFromPathWithMeta` helper instead of `channel.fromPath`.
 - [ #178 ](https://github.com/genomic-medicine-sweden/autoseq/pull/178) Wire Mutect2 PON files into the `CALL_SOMATIC_SNVS` subworkflow.
 - [ #180 ](https://github.com/genomic-medicine-sweden/autoseq/pull/180) `SOMATIC_VCFMERGE` module to return `MUTECT2` vcf file when there is no `SAGE` vcf in tumor only analyses.
+- [ #183 ](https://github.com/genomic-medicine-sweden/autoseq/pull/183) `CALL_SOMATIC_SNVS` config file to support tumor-only analysis.
 
 ### `Fixed`
 
