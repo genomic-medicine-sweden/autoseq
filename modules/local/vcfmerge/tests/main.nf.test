@@ -94,4 +94,27 @@ nextflow_process {
             )
         }
     }
+
+    test("only mutect2 vcf - stub") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'TUMOR_NORMAL', tumor_id:'TUMOR', normal_id:'NORMAL' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_NORMAL_mutect2_pass_only.vcf.gz', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_NORMAL_mutect2_pass_only.vcf.gz.tbi', checkIfExists: true)
+                ])
+                input[1] = channel.of([[], []])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(sanitizeOutput(process.out)).match() }
+            )
+        }
+    }
 }
