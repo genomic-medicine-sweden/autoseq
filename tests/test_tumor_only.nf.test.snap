@@ -253,10 +253,6 @@
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.24
                 },
-                "SOMATIC_VCFMERGE": {
-                    "bcftools": "bcftools 1.22",
-                    "tabix": "tabix (htslib) 1.22.1"
-                },
                 "TYPEDPYD": {
                     "typeDPYD": "0.1.0"
                 },
