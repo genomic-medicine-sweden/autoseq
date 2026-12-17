@@ -9,7 +9,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TEST.vcf.gz"
                 ]
@@ -22,7 +23,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL_mutect2_filtered.vcf.gz"
                 ]
@@ -35,7 +37,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR.sage.somatic.vcf.gz"
                 ]
@@ -48,7 +51,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL-all.somatic.vcf.gz"
                 ]
@@ -61,7 +65,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL-all.somatic.vep.vcf.gz"
                 ]
@@ -74,7 +79,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TEST.vcf.gz.tbi"
                 ]
@@ -87,7 +93,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL_mutect2_filtered.vcf.gz.tbi"
                 ]
@@ -100,7 +107,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR.sage.somatic.vcf.gz.tbi"
                 ]
@@ -113,7 +121,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL-all.somatic.vcf.gz.tbi"
                 ]
@@ -126,7 +135,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL-all.somatic.vep.vcf.gz.tbi"
                 ]
@@ -139,7 +149,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL.contamination.table:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
@@ -152,7 +163,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TEST_normal.pileups.table:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
@@ -163,7 +175,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TEST_tumor.pileups.table:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
@@ -176,7 +189,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
@@ -201,7 +215,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TEST.vcf.gz:md5,79a9e8d4fa57fabf3fd82051c03488c7"
                 ]
@@ -214,7 +229,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL_mutect2_filtered.vcf.gz:md5,673d3ee2ad91e129bf8137aeeba1cd04"
                 ]
@@ -227,7 +243,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR.sage.somatic.vcf.gz:md5,b2181f9945a8d84ed2a8e40b94a9d675"
                 ]
@@ -240,7 +257,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL-all.somatic.vcf.gz:md5,c17d2b6276b5f7b40b2afb3f25f055b3"
                 ]
@@ -253,7 +271,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL-all.somatic.vep.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
@@ -266,7 +285,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TEST.vcf.gz.tbi"
                 ]
@@ -279,7 +299,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL_mutect2_filtered.vcf.gz.tbi"
                 ]
@@ -292,7 +313,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR.sage.somatic.vcf.gz.tbi"
                 ]
@@ -305,7 +327,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL-all.somatic.vcf.gz.tbi"
                 ]
@@ -318,7 +341,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL-all.somatic.vep.vcf.gz.tbi"
                 ]
@@ -331,7 +355,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL.contamination.table:md5,a47aaa6933a5cfd12bcba937d74c0991"
                 ]
@@ -344,7 +369,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TEST_normal.pileups.table:md5,24b0f7ca933ea5839821f4041b79f9b2"
                 ],
@@ -355,7 +381,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TEST_tumor.pileups.table:md5,84bf40340a0433542ba926fad290c8eb"
                 ]
@@ -368,7 +395,8 @@
                         "tumor_id": "TUMOR",
                         "normal_id": "NORMAL",
                         "tumor_sample": "TUMOR",
-                        "normal_sample": "NORMAL"
+                        "normal_sample": "NORMAL",
+                        "analysis_type": "tumor_normal"
                     },
                     "TUMOR_NORMAL_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,eb61b96f3d2566a2c05aaf68f08a584d"
                 ]
@@ -377,10 +405,10 @@
                 "versions.yml:md5,770bc1ffe972799e73555b39bcfb7ed8"
             ]
         ],
-        "timestamp": "2026-12-03T14:36:47.540937",
+        "timestamp": "2026-12-17T12:03:38.199279",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.04.6"
         }
     }
 }
