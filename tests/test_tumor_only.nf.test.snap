@@ -137,13 +137,13 @@
                 "qc/samtools/TUMOR.flagstat",
                 "snvs",
                 "snvs/somatic",
-                "snvs/somatic/TEST-all.somatic.vcf.gz",
-                "snvs/somatic/TEST-all.somatic.vcf.gz.tbi",
                 "snvs/somatic/TEST-all.somatic.vep.vcf.gz",
                 "snvs/somatic/TEST-all.somatic.vep.vcf.gz.tbi",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.filteringStats.tsv",
-                "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi"
+                "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi",
+                "snvs/somatic/TEST_mutect2_pass_only.vcf.gz",
+                "snvs/somatic/TEST_mutect2_pass_only.vcf.gz.tbi"
             ],
             [
                 "TUMOR.cns:md5,e41dbdf513a19b863d6b930db5ab8646",
@@ -166,20 +166,20 @@
             ],
             [
                 [
-                    "TEST-all.somatic.vcf.gz",
-                    "7ce00feddbd986999b3ca4d31c38035d"
-                ],
-                [
                     "TEST-all.somatic.vep.vcf.gz",
                     "d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 [
                     "TEST_mutect2_filtered.vcf.gz",
                     "4edb0f14cc23c36ec999904d34fe3242"
+                ],
+                [
+                    "TEST_mutect2_pass_only.vcf.gz",
+                    "7ce00feddbd986999b3ca4d31c38035d"
                 ]
             ]
         ],
-        "timestamp": "2026-12-16T17:04:18.407959",
+        "timestamp": "2026-12-18T16:06:10.06821",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -322,16 +322,16 @@
                 "qc/samtools/TUMOR.flagstat",
                 "snvs",
                 "snvs/somatic",
-                "snvs/somatic/TEST-all.somatic.vcf.gz",
-                "snvs/somatic/TEST-all.somatic.vcf.gz.tbi",
                 "snvs/somatic/TEST-all.somatic.vep.vcf.gz",
                 "snvs/somatic/TEST-all.somatic.vep.vcf.gz.tbi",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.filteringStats.tsv",
-                "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi"
+                "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi",
+                "snvs/somatic/TEST_mutect2_pass_only.vcf.gz",
+                "snvs/somatic/TEST_mutect2_pass_only.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-12-16T17:06:26.407009",
+        "timestamp": "2026-12-18T16:08:32.306678",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
