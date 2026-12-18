@@ -269,25 +269,26 @@ nextflow_workflow {
         }
 
         then {
+            def vcfVariantsMd5 = { ch -> ch.collect { meta, vcf -> [meta, "${file(vcf).name}:md5,${path(vcf).vcf.variantsMD5}"] } }
+
             assertAll(
                 { assert workflow.success },
                 { assert snapshot(
                     // GATK, SAGE, bcftools and VEP all write the tool version and the full
                     // command line into the VCF header, so only the variant records are hashed
-                    // vcfVariantsMd5(workflow.out.mutect2_unfiltered_vcf),
-                    // vcfVariantsMd5(workflow.out.mutect2_filtered_vcf),
-                    // vcfVariantsMd5(workflow.out.somatic_vcf),
-                    // vcfVariantsMd5(workflow.out.vep_vcf),
-                    // workflow.out.mutect2_unfiltered_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
-                    // workflow.out.mutect2_filtered_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
-                    // workflow.out.sage_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
-                    // workflow.out.somatic_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
-                    // workflow.out.vep_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
-                    // workflow.out.contamination_table,
-                    // workflow.out.pileup_table,
-                    // workflow.out.mutect2_stats,
-                    // workflow.out.versions
-                    workflow.out
+                    vcfVariantsMd5(workflow.out.mutect2_unfiltered_vcf),
+                    vcfVariantsMd5(workflow.out.mutect2_filtered_vcf),
+                    vcfVariantsMd5(workflow.out.somatic_vcf),
+                    vcfVariantsMd5(workflow.out.vep_vcf),
+                    workflow.out.mutect2_unfiltered_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
+                    workflow.out.mutect2_filtered_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
+                    workflow.out.sage_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
+                    workflow.out.somatic_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
+                    workflow.out.vep_tbi.collect { meta, tbi -> [meta, file(tbi).name] },
+                    workflow.out.contamination_table,
+                    workflow.out.pileup_table,
+                    workflow.out.mutect2_stats,
+                    workflow.out.versions
                 ).match() }
             )
         }
