@@ -37,21 +37,19 @@
                 "tbi": [
                     [
                         {
-                            "id": "TUMOR_NORMAL",
-                            "tumor_id": "TUMOR",
-                            "normal_id": "NORMAL"
+                            "id": "TUMOR_ONLY",
+                            "tumor_id": "TUMOR"
                         },
-                        "TUMOR_NORMAL-all.somatic.vcf.gz.tbi:md5,719279e2c66ddce8a21d1271607cdb73"
+                        "TUMOR_ONLY-all.somatic.vcf.gz.tbi:md5,719279e2c66ddce8a21d1271607cdb73"
                     ]
                 ],
                 "vcf": [
                     [
                         {
-                            "id": "TUMOR_NORMAL",
-                            "tumor_id": "TUMOR",
-                            "normal_id": "NORMAL"
+                            "id": "TUMOR_ONLY",
+                            "tumor_id": "TUMOR"
                         },
-                        "TUMOR_NORMAL-all.somatic.vcf.gz:md5,3622465b95d6f4132aa6ad6145de3dc9"
+                        "TUMOR_ONLY-all.somatic.vcf.gz:md5,3622465b95d6f4132aa6ad6145de3dc9"
                     ]
                 ],
                 "versions": [
@@ -59,7 +57,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-17T10:01:42.340418",
+        "timestamp": "2026-12-18T11:13:24.826353",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -104,31 +102,29 @@
             [
                 [
                     {
-                        "id": "TUMOR_NORMAL",
-                        "tumor_id": "TUMOR",
-                        "normal_id": "NORMAL"
+                        "id": "TUMOR_ONLY",
+                        "tumor_id": "TUMOR"
                     },
-                    "TUMOR_NORMAL-all.somatic.vcf.gz:md5,663d505252518f98a665dcf20841dc23"
+                    "TUMOR_ONLY-all.somatic.vcf.gz:md5,663d505252518f98a665dcf20841dc23"
                 ]
             ],
             [
                 [
                     {
-                        "id": "TUMOR_NORMAL",
-                        "tumor_id": "TUMOR",
-                        "normal_id": "NORMAL"
+                        "id": "TUMOR_ONLY",
+                        "tumor_id": "TUMOR"
                     },
-                    "TUMOR_NORMAL-all.somatic.vcf.gz.tbi"
+                    "TUMOR_ONLY-all.somatic.vcf.gz.tbi"
                 ]
             ],
             [
                 
             ]
         ],
-        "timestamp": "2026-12-15T16:55:54.768584",
+        "timestamp": "2026-12-18T11:13:19.297727",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.04.6"
         }
     }
 }

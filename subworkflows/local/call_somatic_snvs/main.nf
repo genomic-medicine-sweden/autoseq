@@ -86,7 +86,7 @@ workflow CALL_SOMATIC_SNVS {
             meta, _tumor_input, _tumor_input_index, _normal_input, _normal_input_index ->
             meta.analysis_type == "tumor_normal"
         }
-        .map{ meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
+        .map { meta, tumor_input, tumor_input_index, normal_input, normal_input_index ->
             return [meta, [tumor_input, normal_input], [tumor_input_index, normal_input_index]]
         }
         .combine(ch_interval_file)

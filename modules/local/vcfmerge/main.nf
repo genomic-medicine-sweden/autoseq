@@ -62,10 +62,10 @@ process SOMATIC_VCFMERGE {
         """
     }
     else {
-        // If sage VCF is not provided, simply move the Mutect2 VCF and its index to the expected output names
+        // If sage VCF is not provided, simply copy the Mutect2 VCF and its index to the expected output files
         """
-        mv ${mutect_vcf} ${prefix}-all.somatic.vcf.gz
-        mv ${mutect_tbi} ${prefix}-all.somatic.vcf.gz.tbi
+        cp ${mutect_vcf} ${prefix}-all.somatic.vcf.gz
+        cp ${mutect_tbi} ${prefix}-all.somatic.vcf.gz.tbi
         """
     }
 
@@ -86,10 +86,10 @@ process SOMATIC_VCFMERGE {
         """
     }
     else {
-        // If sage VCF is not provided, simply move the Mutect2 VCF and its index to the expected output names
+        // If sage VCF is not provided, simply copy the Mutect2 VCF and its index to the expected output files
         """
-        mv ${mutect_vcf} ${prefix}-all.somatic.vcf.gz
-        mv ${mutect_tbi} ${prefix}-all.somatic.vcf.gz.tbi
+        cp ${mutect_vcf} ${prefix}-all.somatic.vcf.gz
+        cp ${mutect_tbi} ${prefix}-all.somatic.vcf.gz.tbi
         """
     }
 }
