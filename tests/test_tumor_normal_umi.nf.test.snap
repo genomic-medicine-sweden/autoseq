@@ -211,7 +211,7 @@
                 "purecn/TEST.TUMOR_purecn_segmentation.pdf",
                 "qc",
                 "qc/contamination",
-                "qc/contamination/TEST.TUMOR_TEST.NORMAL.contamination.table",
+                "qc/contamination/TEST.contamination.table",
                 "qc/picard",
                 "qc/picard/NORMAL.CollectHsMetrics.coverage_metrics",
                 "qc/picard/NORMAL.CollectMultipleMetrics.alignment_summary_metrics",
@@ -239,15 +239,15 @@
                 "snvs/germline/TUMOR.hetsnps.vcf.gz",
                 "snvs/germline/TUMOR.hetsnps.vcf.gz.tbi",
                 "snvs/somatic",
+                "snvs/somatic/TEST-all.somatic.vcf.gz",
+                "snvs/somatic/TEST-all.somatic.vcf.gz.tbi",
+                "snvs/somatic/TEST-all.somatic.vep.vcf.gz",
+                "snvs/somatic/TEST-all.somatic.vep.vcf.gz.tbi",
                 "snvs/somatic/TEST.TUMOR.sage.somatic.vcf.gz",
                 "snvs/somatic/TEST.TUMOR.sage.somatic.vcf.gz.tbi",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL-all.somatic.vcf.gz",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL-all.somatic.vcf.gz.tbi",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL-all.somatic.vep.vcf.gz",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL-all.somatic.vep.vcf.gz.tbi",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL_mutect2_filtered.vcf.gz",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL_mutect2_filtered.vcf.gz.filteringStats.tsv",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL_mutect2_filtered.vcf.gz.tbi",
+                "snvs/somatic/TEST_mutect2_filtered.vcf.gz",
+                "snvs/somatic/TEST_mutect2_filtered.vcf.gz.filteringStats.tsv",
+                "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi",
                 "svs",
                 "svs/germline",
                 "svs/germline/TEST.TUMOR.gripss.filtered.germline.vcf.gz",
@@ -274,10 +274,10 @@
                 "TUMOR_msisensor2:md5,a3290f7539dbbf83777e8590156c0e28",
                 "TUMOR_msisensor2_dis:md5,3a62613abc886884aa4b0ddcabbfed3c",
                 "TUMOR_msisensor2_somatic:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "TEST.TUMOR_TEST.NORMAL.contamination.table:md5,ff6e287b8fa6621479797a04907bcab9",
+                "TEST.contamination.table:md5,ff6e287b8fa6621479797a04907bcab9",
                 "NORMAL.flagstat:md5,15eaa053933a7b566eb94ce166bd9fb0",
                 "TUMOR.flagstat:md5,256095c6b50d717efd482584a55b2e94",
-                "TEST.TUMOR_TEST.NORMAL_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,f691a3ac02b19c099af363639a784f37"
+                "TEST_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,f691a3ac02b19c099af363639a784f37"
             ],
             [
                 [
@@ -307,19 +307,19 @@
                     "2f0b81e018ed1fdee0c40e81ddc8b605"
                 ],
                 [
+                    "TEST-all.somatic.vcf.gz",
+                    "ca0b203537e32e390d333a3ca00c126d"
+                ],
+                [
+                    "TEST-all.somatic.vep.vcf.gz",
+                    "d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                [
                     "TEST.TUMOR.sage.somatic.vcf.gz",
                     "44bb748424ab22a40e86851ddd29a8b8"
                 ],
                 [
-                    "TEST.TUMOR_TEST.NORMAL-all.somatic.vcf.gz",
-                    "ca0b203537e32e390d333a3ca00c126d"
-                ],
-                [
-                    "TEST.TUMOR_TEST.NORMAL-all.somatic.vep.vcf.gz",
-                    "d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                [
-                    "TEST.TUMOR_TEST.NORMAL_mutect2_filtered.vcf.gz",
+                    "TEST_mutect2_filtered.vcf.gz",
                     "fb103e4e03aa3923730617c98b166343"
                 ],
                 [
@@ -340,7 +340,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-04T12:14:03.89058931",
+        "timestamp": "2026-12-16T15:37:44.669037",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -557,7 +557,7 @@
                 "purecn/TEST.TUMOR_purecn_local_optima.pdf",
                 "qc",
                 "qc/contamination",
-                "qc/contamination/TEST.TUMOR_TEST.NORMAL.contamination.table",
+                "qc/contamination/TEST.contamination.table",
                 "qc/picard",
                 "qc/picard/NORMAL.CollectHsMetrics.coverage_metrics",
                 "qc/picard/NORMAL.CollectMultipleMetrics.alignment_summary_metrics",
@@ -585,15 +585,15 @@
                 "snvs/germline/TUMOR.hetsnps.vcf.gz",
                 "snvs/germline/TUMOR.hetsnps.vcf.gz.tbi",
                 "snvs/somatic",
+                "snvs/somatic/TEST-all.somatic.vcf.gz",
+                "snvs/somatic/TEST-all.somatic.vcf.gz.tbi",
+                "snvs/somatic/TEST-all.somatic.vep.vcf.gz",
+                "snvs/somatic/TEST-all.somatic.vep.vcf.gz.tbi",
                 "snvs/somatic/TEST.TUMOR.sage.somatic.vcf.gz",
                 "snvs/somatic/TEST.TUMOR.sage.somatic.vcf.gz.tbi",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL-all.somatic.vcf.gz",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL-all.somatic.vcf.gz.tbi",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL-all.somatic.vep.vcf.gz",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL-all.somatic.vep.vcf.gz.tbi",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL_mutect2_filtered.vcf.gz",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL_mutect2_filtered.vcf.gz.filteringStats.tsv",
-                "snvs/somatic/TEST.TUMOR_TEST.NORMAL_mutect2_filtered.vcf.gz.tbi",
+                "snvs/somatic/TEST_mutect2_filtered.vcf.gz",
+                "snvs/somatic/TEST_mutect2_filtered.vcf.gz.filteringStats.tsv",
+                "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi",
                 "svs",
                 "svs/germline",
                 "svs/germline/TEST.TUMOR.gripss.filtered.germline.vcf.gz",
@@ -607,7 +607,7 @@
                 "svs/somatic/TEST.TUMOR.gripss.somatic.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-12-04T12:15:08.436287079",
+        "timestamp": "2026-12-16T15:37:44.669037",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
