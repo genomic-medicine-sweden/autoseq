@@ -1,7 +1,7 @@
 {
     "Tumor Only analysis with '-profile test_tumor_only'": {
         "content": [
-            33,
+            32,
             {
                 "ANNOTATE_CNVS": {
                     "annotate_cnvs": "annotate_cnvs.py 1.0.0"
@@ -187,7 +187,7 @@
     },
     "Tumor Only analysis with '-profile test_tumor_only' - stub": {
         "content": [
-            33,
+            32,
             {
                 "ANNOTATE_CNVS": {
                     "annotate_cnvs": "annotate_cnvs.py 1.0.0"
