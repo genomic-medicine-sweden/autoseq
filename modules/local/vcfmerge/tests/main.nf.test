@@ -73,7 +73,7 @@ nextflow_process {
             process {
                 """
                 input[0] = channel.of([
-                    [ id:'TUMOR_NORMAL', tumor_id:'TUMOR', normal_id:'NORMAL' ],
+                    [ id:'TUMOR_ONLY', tumor_id:'TUMOR'],
                     file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_NORMAL_mutect2_pass_only.vcf.gz', checkIfExists: true),
                     file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_NORMAL_mutect2_pass_only.vcf.gz.tbi', checkIfExists: true)
                 ])
@@ -97,11 +97,13 @@ nextflow_process {
 
     test("only mutect2 vcf - stub") {
 
+        options "-stub"
+
         when {
             process {
                 """
                 input[0] = channel.of([
-                    [ id:'TUMOR_NORMAL', tumor_id:'TUMOR', normal_id:'NORMAL' ],
+                    [ id:'TUMOR_ONLY', tumor_id:'TUMOR'],
                     file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_NORMAL_mutect2_pass_only.vcf.gz', checkIfExists: true),
                     file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_NORMAL_mutect2_pass_only.vcf.gz.tbi', checkIfExists: true)
                 ])
