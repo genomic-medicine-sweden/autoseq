@@ -217,7 +217,8 @@ workflow AUTOSEQ {
                 tumor_id: tumor_meta.id,
                 normal_id: normal_meta.id,
                 tumor_sample: tumor_meta.sample_name,
-                normal_sample: normal_meta.sample_name
+                normal_sample: normal_meta.sample_name,
+                analysis_type: tumor_meta.analysis_type,
             ]
 
             // Return in desired format
