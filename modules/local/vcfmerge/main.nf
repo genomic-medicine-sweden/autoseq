@@ -15,17 +15,14 @@ process SOMATIC_VCFMERGE {
     output:
     tuple val(meta), path("*-all.somatic.vcf.gz")    , emit: vcf
     tuple val(meta), path("*-all.somatic.vcf.gz.tbi"), emit: tbi, optional:true
-    path  "versions.yml"                             , emit: versions, optional:true
+    path  "versions.yml"                                 , emit: versions
 
     script:
     def prefix = task.ext.prefix ?: "${meta.id}"
 
     /*
     This module provides a series of bcftools commands to combine VCF files generated
-    by two different somatic variant callers, if both types of VCF files are available.
-    Otherwise, the process will simply return the Mutect2 VCF and index file as the output.
-
-    For the former case, the process consists of the following steps:
+    by two different somatic variant callers. The process consists of the following steps:
 
         1. Reorder the sample names in SAGE VCF file to ensure consistency. This step is
         necessary because bcftools requires the sample names to be in the same order across
@@ -42,54 +39,34 @@ process SOMATIC_VCFMERGE {
     TODO: The current implementation has certain limitation. Need better solution.
     */
 
-    if ( sage_vcf ) {
+    """
+    # Re-order the sample names in SAGE vcf file
+    bcftools query -l ${sage_vcf} | sort > sample_names.txt
+    bcftools view -Oz -S sample_names.txt ${sage_vcf} -o ${prefix}_ordered.vcf.gz
+    tabix -p vcf ${prefix}_ordered.vcf.gz
 
-        """
-        # Re-order the sample names in SAGE vcf file
-        bcftools query -l ${sage_vcf} | sort > sample_names.txt
-        bcftools view -Oz -S sample_names.txt ${sage_vcf} -o ${prefix}_ordered.vcf.gz
-        tabix -p vcf ${prefix}_ordered.vcf.gz
+    # VCF concatenation
+    bcftools concat -a -D -Oz -o ${prefix}-all.somatic.vcf.gz ${mutect_vcf} ${prefix}_ordered.vcf.gz
+    tabix -p vcf ${prefix}-all.somatic.vcf.gz
 
-        # VCF concatenation
-        bcftools concat -a -D -Oz -o ${prefix}-all.somatic.vcf.gz ${mutect_vcf} ${prefix}_ordered.vcf.gz
-        tabix -p vcf ${prefix}-all.somatic.vcf.gz
-
-        cat <<-END_VERSIONS > versions.yml
-        "${task.process}":
-            bcftools: \$( bcftools --version 2>&1 | head -n 1 || echo "unknown" )
-            tabix:  \$( tabix --version 2>&1 | head -n 1 || echo "unknown" )
-        END_VERSIONS
-        """
-    }
-    else {
-        // If sage VCF is not provided, simply copy the Mutect2 VCF and its index to the expected output files
-        """
-        cp ${mutect_vcf} ${prefix}-all.somatic.vcf.gz
-        cp ${mutect_tbi} ${prefix}-all.somatic.vcf.gz.tbi
-        """
-    }
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}":
+        bcftools: \$( bcftools --version 2>&1 | head -n 1 || echo "unknown" )
+        tabix:  \$( tabix --version 2>&1 | head -n 1 || echo "unknown" )
+    END_VERSIONS
+    """
 
     stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
 
-    if ( sage_vcf ) {
+    """
+    echo "" | gzip > ${prefix}-all.somatic.vcf.gz
+    touch ${prefix}-all.somatic.vcf.gz.tbi
 
-        """
-        echo "" | gzip > ${prefix}-all.somatic.vcf.gz
-        touch ${prefix}-all.somatic.vcf.gz.tbi
-
-        cat <<-END_VERSIONS > versions.yml
-        "${task.process}":
-            bcftools: \$( bcftools --version 2>&1 | head -n 1 || echo "unknown" )
-            tabix:  \$( tabix --version 2>&1 | head -n 1 || echo "unknown" )
-        END_VERSIONS
-        """
-    }
-    else {
-        // If sage VCF is not provided, simply copy the Mutect2 VCF and its index to the expected output files
-        """
-        cp ${mutect_vcf} ${prefix}-all.somatic.vcf.gz
-        cp ${mutect_tbi} ${prefix}-all.somatic.vcf.gz.tbi
-        """
-    }
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}":
+        bcftools: \$( bcftools --version 2>&1 | head -n 1 || echo "unknown" )
+        tabix:  \$( tabix --version 2>&1 | head -n 1 || echo "unknown" )
+    END_VERSIONS
+    """
 }
