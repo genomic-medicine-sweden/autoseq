@@ -132,7 +132,7 @@ workflow CALL_SOMATIC_SNVS {
 
     // SOMATIC_VCFMERGE is only run for tumor normal analyses since for tumor only analyses the tumor_normal branch is empty
     SOMATIC_VCFMERGE(
-        ch_somatic_vcfmerge_in.tumor_normal.map { meta, mutect2_vcf, mutect2_tbi, _s -> [meta, mutect2_vcf, mutect2_tbi] },
+        ch_somatic_vcfmerge_in.tumor_normal.map { meta, mutect2_vcf, mutect2_tbi, _sage_vcf -> [meta, mutect2_vcf, mutect2_tbi] },
         ch_somatic_vcfmerge_in.tumor_normal.map { meta, _mutect2_vcf, _mutect2_tbi, sage_vcf -> [meta, sage_vcf] }
     )
 
