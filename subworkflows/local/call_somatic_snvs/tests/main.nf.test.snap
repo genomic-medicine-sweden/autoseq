@@ -26,7 +26,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL_mutect2_filtered.vcf.gz"
+                    "TEST_mutect2_filtered.vcf.gz"
                 ]
             ],
             [
@@ -54,7 +54,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL-all.somatic.vcf.gz"
+                    "TEST-all.somatic.vcf.gz"
                 ]
             ],
             [
@@ -68,7 +68,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL-all.somatic.vep.vcf.gz"
+                    "TEST-all.somatic.vep.vcf.gz"
                 ]
             ],
             [
@@ -96,7 +96,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL_mutect2_filtered.vcf.gz.tbi"
+                    "TEST_mutect2_filtered.vcf.gz.tbi"
                 ]
             ],
             [
@@ -124,7 +124,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL-all.somatic.vcf.gz.tbi"
+                    "TEST-all.somatic.vcf.gz.tbi"
                 ]
             ],
             [
@@ -138,7 +138,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL-all.somatic.vep.vcf.gz.tbi"
+                    "TEST-all.somatic.vep.vcf.gz.tbi"
                 ]
             ],
             [
@@ -152,7 +152,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL.contamination.table:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "TEST.contamination.table:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
             ],
             [
@@ -192,17 +192,164 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "TEST_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
             ],
             [
                 "versions.yml:md5,770bc1ffe972799e73555b39bcfb7ed8"
             ]
         ],
-        "timestamp": "2026-12-03T14:38:30.750574",
+        "timestamp": "2026-12-18T15:01:19.115809",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.04.6"
+        }
+    },
+    "tumor only sample and PON": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST.vcf.gz:md5,925db84caddc6f1e1735cdc50485bdba"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_filtered.vcf.gz:md5,4edb0f14cc23c36ec999904d34fe3242"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_pass_only.vcf.gz:md5,7ce00feddbd986999b3ca4d31c38035d"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST-all.somatic.vep.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_filtered.vcf.gz.tbi"
+                ]
+            ],
+            [
+                
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_pass_only.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST-all.somatic.vep.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST.contamination.table:md5,a47aaa6933a5cfd12bcba937d74c0991"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_tumor.pileups.table:md5,84bf40340a0433542ba926fad290c8eb"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,63b2aba1294917fe23939a1559a37a7b"
+                ]
+            ],
+            [
+                
+            ]
+        ],
+        "timestamp": "2026-12-18T15:42:45.545187",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
         }
     },
     "paired tumor and normal samples": {
@@ -232,7 +379,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL_mutect2_filtered.vcf.gz:md5,673d3ee2ad91e129bf8137aeeba1cd04"
+                    "TEST_mutect2_filtered.vcf.gz:md5,673d3ee2ad91e129bf8137aeeba1cd04"
                 ]
             ],
             [
@@ -260,7 +407,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL-all.somatic.vcf.gz:md5,c17d2b6276b5f7b40b2afb3f25f055b3"
+                    "TEST-all.somatic.vcf.gz:md5,c17d2b6276b5f7b40b2afb3f25f055b3"
                 ]
             ],
             [
@@ -274,7 +421,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL-all.somatic.vep.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    "TEST-all.somatic.vep.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ]
             ],
             [
@@ -302,7 +449,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL_mutect2_filtered.vcf.gz.tbi"
+                    "TEST_mutect2_filtered.vcf.gz.tbi"
                 ]
             ],
             [
@@ -330,7 +477,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL-all.somatic.vcf.gz.tbi"
+                    "TEST-all.somatic.vcf.gz.tbi"
                 ]
             ],
             [
@@ -344,7 +491,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL-all.somatic.vep.vcf.gz.tbi"
+                    "TEST-all.somatic.vep.vcf.gz.tbi"
                 ]
             ],
             [
@@ -358,7 +505,7 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL.contamination.table:md5,a47aaa6933a5cfd12bcba937d74c0991"
+                    "TEST.contamination.table:md5,a47aaa6933a5cfd12bcba937d74c0991"
                 ]
             ],
             [
@@ -398,14 +545,164 @@
                         "normal_sample": "NORMAL",
                         "analysis_type": "tumor_normal"
                     },
-                    "TUMOR_NORMAL_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,eb61b96f3d2566a2c05aaf68f08a584d"
+                    "TEST_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,eb61b96f3d2566a2c05aaf68f08a584d"
                 ]
             ],
             [
                 "versions.yml:md5,770bc1ffe972799e73555b39bcfb7ed8"
             ]
         ],
-        "timestamp": "2026-12-17T12:03:38.199279",
+        "timestamp": "2026-12-18T14:57:07.856757",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "tumor only sample and PON - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST.vcf.gz"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_filtered.vcf.gz"
+                ]
+            ],
+            [
+                
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_pass_only.vcf.gz"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST-all.somatic.vep.vcf.gz"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_filtered.vcf.gz.tbi"
+                ]
+            ],
+            [
+                
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_pass_only.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST-all.somatic.vep.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST.contamination.table:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_tumor.pileups.table:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "tumor_sample": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                
+            ]
+        ],
+        "timestamp": "2026-12-18T15:18:37.213699",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
