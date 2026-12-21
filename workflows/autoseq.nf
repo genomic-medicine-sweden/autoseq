@@ -312,7 +312,7 @@ workflow AUTOSEQ {
     //
 
     CALL_SVS(
-        ch_aligned_bam.filter{ meta, _bam, _bai -> meta.analysis_type == "tumor_normal" }, // Filter to disable CALL_SOMATIC_SNVS and CALL_GERMLINE_SNVS for Tumor Only analyses until support is implemented.
+        ch_aligned_bam,
         ch_genome_fai,
         ch_genome_fasta,
         ch_gridss_config,
@@ -381,16 +381,16 @@ workflow AUTOSEQ {
         .filter { meta, _seg -> meta.sample_type == "tumor" }
 
     PROFILE_TUMOR_BIOMARKERS(
-        ch_tumor_cnr,
-        ch_tumor_seg,
-        CALL_SOMATIC_SNVS.out.mutect2_unfiltered_vcf,
-        ch_aligned_bam,
-        ANNOTATE_GERMLINE_TAF.out.germline_taf_vcf,
-        PREPARE_HETSNPS_FOR_FRANKENPLOT.out.vcf,
-        CALL_CNVS.out.jumble_cns,
-        CALL_CNVS.out.bins_csv,
-        ch_msisensor2_models,
-        CALL_SOMATIC_SNVS.out.vep_vcf,
+        channel.empty(),
+        channel.empty(),
+        channel.empty(),
+        channel.empty(),
+        channel.empty(),
+        channel.empty(),
+        channel.empty(),
+        channel.empty(),
+        channel.empty(),
+        channel.empty(),
     )
 
     //
