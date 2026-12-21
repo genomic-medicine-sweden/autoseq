@@ -29,6 +29,7 @@ process GRIPSS_SOMATIC {
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.tumor_id}"
     def target_regions_bed_arg = target_region_bed ? "-target_regions_bed ${target_region_bed}" : ''
+    def reference_arg = meta.normal_id ? "-reference ${meta.normal_id}": ''
 
 
     """
@@ -36,7 +37,7 @@ process GRIPSS_SOMATIC {
         -Xmx${Math.round(task.memory.bytes * 0.95)} \\
         ${args} \\
         -sample ${prefix} \\
-        -reference ${meta.normal_id} \\
+        ${reference_arg} \\
         -vcf ${gridss_vcf} \\
         -ref_genome ${genome_fasta} \\
         -ref_genome_version ${genome_version} \\
