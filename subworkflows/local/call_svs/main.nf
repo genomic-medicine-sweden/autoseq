@@ -42,7 +42,7 @@ workflow CALL_SVS {
     //
 
     GRIDSS_EXTRACTOVERLAPPINGFRAGMENTS(
-        ch_bam_bai.dump(tag: "ch_bam_bai"),
+        ch_bam_bai,
         ch_target_region_bed,
     )
 
@@ -109,7 +109,7 @@ workflow CALL_SVS {
         }
 
     GRIDSS_ASSEMBLE(
-        ch_gridss_preprocess_for_gridss_assemble.dump(tag: "ch_gridss_preprocess_for_gridss_assemble"),
+        ch_gridss_preprocess_for_gridss_assemble,
         ch_fasta_fai_gridss_index,
         ch_gridss_config,
     )
