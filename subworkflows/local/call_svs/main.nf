@@ -84,7 +84,6 @@ workflow CALL_SVS {
             def tumor_bam  = bam_list[tumor_index]
             def tumor_preprocess_dir = preprocess_dir_list[tumor_index]
 
-            // Create comprehensive meta map
             def meta = [
                 id: case_id,
                 case_id: case_id,
