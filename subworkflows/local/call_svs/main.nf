@@ -145,10 +145,17 @@ workflow CALL_SVS {
 
     //
     // MODULE: GRIPSS germline SV filtering
+    //         Only run for tumor-normal analyses.
     //
 
+    ch_gripss_germline_in = GRIDSS_CALL.out.vcf
+        .filter { // Ensure only tumor-normal analyses are included
+            meta, _vcf ->
+            meta.analysis_type == "tumor_normal"
+        }
+
     GRIPSS_GERMLINE(
-        GRIDSS_CALL.out.vcf,
+        ch_gripss_germline_in,
         ch_genome_fasta,
         ch_genome_fai,
         ch_pon_breakends,
