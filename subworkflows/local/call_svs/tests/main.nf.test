@@ -33,12 +33,12 @@ nextflow_workflow {
                 """
                 input[0] = channel.of(
                     [
-                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', "analysis_type": 'tumor_normal' ],
                         file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bam', checkIfExists: true),
                         file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bai', checkIfExists: true)
                     ],
                     [
-                        [ id:'NORMAL', case_id:'TEST', sample_name:'NORMAL', sample_type:'normal' ],
+                        [ id:'NORMAL', case_id:'TEST', sample_name:'NORMAL', sample_type:'normal', "analysis_type": 'tumor_normal' ],
                         file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bam', checkIfExists: true),
                         file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bai', checkIfExists: true)
                     ]
@@ -106,12 +106,12 @@ nextflow_workflow {
                 """
                 input[0] = channel.of(
                     [
-                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor', "analysis_type": 'tumor_normal' ],
                         file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bam', checkIfExists: true),
                         file(params.pipelines_testdata_base_path + 'testdata/bam/TUMOR_dedup.bai', checkIfExists: true)
                     ],
                     [
-                        [ id:'NORMAL', case_id:'TEST', sample_name:'NORMAL', sample_type:'normal' ],
+                        [ id:'NORMAL', case_id:'TEST', sample_name:'NORMAL', sample_type:'normal', "analysis_type": 'tumor_normal' ],
                         file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bam', checkIfExists: true),
                         file(params.pipelines_testdata_base_path + 'testdata/bam/NORMAL_dedup.bai', checkIfExists: true)
                     ]
