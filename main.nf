@@ -70,6 +70,7 @@ workflow GENOMICMEDICINESWEDEN_AUTOSEQ {
     val_sage_min_tumor_vaf              // float:   [mandatory] SAGE minimum tumor VAF
     val_sage_pon                        // string:  [mandatory] path to SAGE panel of normals
     val_targets_bed                     // string:  [mandatory] path to target regions BED
+    val_tumor_only_gnomad_af_threshold  // float:   [optional]  gnomad AF threshold for likely germline SNVs for tumor-only analyses
     val_vep_species                     // string:  [mandatory] Ensembl VEP species (e.g. "homo_sapiens")
 
     main:
@@ -167,6 +168,7 @@ workflow GENOMICMEDICINESWEDEN_AUTOSEQ {
         val_sage_min_map_quality,
         val_sage_min_tumor_qual,
         val_sage_min_tumor_vaf,
+        val_tumor_only_gnomad_af_threshold,
         val_vep_species,
     )
 
@@ -283,6 +285,7 @@ workflow {
         params.sage_min_tumor_vaf,
         params.sage_pon,
         params.targets_bed,
+        params.tumor_only_gnomad_af_threshold,
         params.vep_species,
     )
     //

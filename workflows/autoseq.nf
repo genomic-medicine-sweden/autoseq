@@ -73,6 +73,7 @@ workflow AUTOSEQ {
     val_sage_min_map_quality           // integer: [mandatory] SAGE minimum mapping quality
     val_sage_min_tumor_qual            // integer: [mandatory] SAGE minimum tumor quality for panel variants
     val_sage_min_tumor_vaf             // float:   [mandatory] SAGE minimum tumor VAF
+    val_tumor_only_gnomad_af_threshold // float:   [optional]  gnomad AF threshold for likely germline SNVs for tumor-only analyses
     val_vep_species                    // string:  [mandatory] Ensembl VEP species (e.g. "homo_sapiens")
 
     main:

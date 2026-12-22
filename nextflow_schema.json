@@ -325,6 +325,11 @@
                     "description": "Path to TBI file of Panel of Normal samples to provide for mutect2 for tumor only analyses.",
                     "pattern": "^\\S+\\.vcf\\.gz\\.tbi$",
                     "format": "file-path"
+                },
+                "tumor_only_gnomad_af_threshold": {
+                    "type": "number",
+                    "default": 0.01,
+                    "description": "Threshold for allele frequency in gnomad above which an SNV is classified as likely germline. Only applicable for tumor-only analyses."
                 }
             }
         },

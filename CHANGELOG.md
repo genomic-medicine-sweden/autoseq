@@ -55,6 +55,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #181 ](https://github.com/genomic-medicine-sweden/autoseq/pull/181) Enable tumor only support for `CALL_SOMATIC_SNVS`.
 - [ #190 ](https://github.com/genomic-medicine-sweden/autoseq/pull/190) Add tumor-only support to `GRIPSS_SOMATIC`.
 - [ #192 ](https://github.com/genomic-medicine-sweden/autoseq/pull/192) Added tumor-only `CALL_SVS` subworkflow test.
+- [ #194 ](https://github.com/genomic-medicine-sweden/autoseq/pull/194) Added `tumor_only_gnomad_af_threshold` input parameter.
 
 ### `Changed`
 
