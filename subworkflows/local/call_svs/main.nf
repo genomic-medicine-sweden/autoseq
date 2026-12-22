@@ -67,31 +67,44 @@ workflow CALL_SVS {
     )
 
     //
-    // MODULE: GRIDSS assemble, tumor and normal samples are paired on `case_id`
+    // MODULE: GRIDSS assemble
     //
 
     def ch_gridss_preprocess_for_gridss_assemble = ch_samtools_index_for_gridss_preprocess
         .join(GRIDSS_PREPROCESS.out.preprocess_dir)
         .map { meta, bam, bai, preprocess_dir ->
-            [meta.case_id, [meta, bam, bai, preprocess_dir]]
+            [meta.case_id, meta.sample_type, meta, bam, bai, preprocess_dir]
         }
-        .groupTuple()
-        .map { case_id, samples ->
-            def normal_sample = samples.find { sample -> sample[0].sample_type == 'normal' }
-            def tumor_sample  = samples.find { sample -> sample[0].sample_type == 'tumor' }
+        .groupTuple() // Group by case_id
+        .map { case_id, sample_type_list, meta_list, bam_list, bai_list, preprocess_dir_list ->
+
+            def tumor_index = sample_type_list.indexOf("tumor")
+            def tumor_meta = meta_list[tumor_index]
+            def tumor_bai  = bai_list[tumor_index]
+            def tumor_bam  = bam_list[tumor_index]
+            def tumor_preprocess_dir = preprocess_dir_list[tumor_index]
 
             def meta = [
                 id: case_id,
-                normal_id: normal_sample[0].id,
-                tumor_id: tumor_sample[0].id,
+                case_id: case_id,
+                tumor_id: tumor_meta.id,
+                analysis_type: tumor_meta.analysis_type,
             ]
 
-            [
-                meta,
-                [normal_sample[1], tumor_sample[1]], // bam
-                [normal_sample[2], tumor_sample[2]], // bai
-                [normal_sample[3], tumor_sample[3]], // preprocess_dir
-            ]
+            if (meta.analysis_type == "tumor_only") {
+                return [meta, tumor_bam, tumor_bai, tumor_preprocess_dir]
+            }
+            else {
+                def normal_index = sample_type_list.indexOf("normal")
+                def normal_meta = meta_list[normal_index]
+                def normal_bam = bam_list[normal_index]
+                def normal_bai = bai_list[normal_index]
+                def normal_preprocess_dir = preprocess_dir_list[normal_index]
+
+                meta.normal_id = normal_meta.id
+
+                return [meta, [tumor_bam, normal_bam], [tumor_bai, normal_bai], [tumor_preprocess_dir, normal_preprocess_dir]]
+            }
         }
 
     GRIDSS_ASSEMBLE(

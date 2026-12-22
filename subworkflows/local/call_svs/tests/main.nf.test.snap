@@ -5,8 +5,10 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "TEST.sv.gridss.vcf.gz"
                 ]
@@ -15,8 +17,10 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "TUMOR.gripss.filtered.somatic.vcf.gz",
                     "TUMOR.gripss.filtered.somatic.vcf.gz.tbi"
@@ -26,8 +30,10 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "TUMOR.gripss.somatic.vcf.gz",
                     "TUMOR.gripss.somatic.vcf.gz.tbi"
@@ -37,8 +43,10 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "TUMOR.gripss.filtered.germline.vcf.gz",
                     "TUMOR.gripss.filtered.germline.vcf.gz.tbi"
@@ -48,17 +56,19 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "TUMOR.gripss.germline.vcf.gz",
                     "TUMOR.gripss.germline.vcf.gz.tbi"
                 ]
             ]
         ],
-        "timestamp": "2026-08-10T14:32:14.993362626",
+        "timestamp": "2026-12-22T10:35:54.47375",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.04.6"
         }
     },
@@ -68,8 +78,10 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "d41d8cd98f00b204e9800998ecf8427e"
                 ]
@@ -78,8 +90,10 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "TUMOR.gripss.filtered.somatic.vcf.gz:d41d8cd98f00b204e9800998ecf8427e",
                     "TUMOR.gripss.filtered.somatic.vcf.gz.tbi"
@@ -89,8 +103,10 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "TUMOR.gripss.somatic.vcf.gz:d41d8cd98f00b204e9800998ecf8427e",
                     "TUMOR.gripss.somatic.vcf.gz.tbi"
@@ -100,8 +116,10 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "TUMOR.gripss.filtered.germline.vcf.gz:d41d8cd98f00b204e9800998ecf8427e",
                     "TUMOR.gripss.filtered.germline.vcf.gz.tbi"
@@ -111,17 +129,19 @@
                 [
                     {
                         "id": "TEST",
-                        "normal_id": "NORMAL",
-                        "tumor_id": "TUMOR"
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_normal",
+                        "normal_id": "NORMAL"
                     },
                     "TUMOR.gripss.germline.vcf.gz:d41d8cd98f00b204e9800998ecf8427e",
                     "TUMOR.gripss.germline.vcf.gz.tbi"
                 ]
             ]
         ],
-        "timestamp": "2026-08-13T14:50:27.587352",
+        "timestamp": "2026-12-22T10:34:35.294169",
         "meta": {
-            "nf-test": "0.9.4",
+            "nf-test": "0.9.5",
             "nextflow": "26.04.6"
         }
     }
