@@ -57,7 +57,7 @@ workflow PROFILE_TUMOR_BIOMARKERS {
     def ch_tumor_bam_bai = ch_bam_bai.filter { meta, _bam, _bai -> meta.sample_type == "tumor" }
 
     MSISENSOR2_MSI(
-        channel.empty(),
+        ch_tumor_bam_bai,
         ch_msisensor2_models.collect()
     )
 
