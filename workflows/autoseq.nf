@@ -342,6 +342,7 @@ workflow AUTOSEQ {
 
     //
     // SUBWORKFLOW: Annotate Germline Variants with Tumor AF
+    //              Only run for tumor-normal analyses.
     //
 
     // The germline VCFs carry the normal meta, so they are re-keyed on `case_id`
