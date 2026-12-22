@@ -198,6 +198,8 @@ workflow GENOMICMEDICINESWEDEN_AUTOSEQ {
     hetsnps_vcf                    = AUTOSEQ.out.hetsnps_vcf                    // channel: [ val(meta), path(vcf) ]
     hs_metrics                     = AUTOSEQ.out.hs_metrics                     // channel: [ val(meta), path(metrics) ]
     jumble_cns                     = AUTOSEQ.out.jumble_cns                     // channel: [ val(meta), path(cns) ]
+    likely_germline_tbi            = AUTOSEQ.out.likely_germline_tbi            // channel: [ val(meta), path(tbi) ]
+    likely_germline_vcf            = AUTOSEQ.out.likely_germline_vcf            // channel: [ val(meta), path(vcf) ]
     msi_distribution               = AUTOSEQ.out.msi_distribution               // channel: [ val(meta), path(dis) ]
     msi_score                      = AUTOSEQ.out.msi_score                      // channel: [ val(meta), path(msi) ]
     msi_somatic                    = AUTOSEQ.out.msi_somatic                    // channel: [ val(meta), path(somatic) ]
@@ -352,7 +354,9 @@ workflow {
         GENOMICMEDICINESWEDEN_AUTOSEQ.out.germline_vep_tbi,
         GENOMICMEDICINESWEDEN_AUTOSEQ.out.germline_vep_vcf,
         GENOMICMEDICINESWEDEN_AUTOSEQ.out.hetsnps_tbi,
-        GENOMICMEDICINESWEDEN_AUTOSEQ.out.hetsnps_vcf
+        GENOMICMEDICINESWEDEN_AUTOSEQ.out.hetsnps_vcf,
+        GENOMICMEDICINESWEDEN_AUTOSEQ.out.likely_germline_tbi,
+        GENOMICMEDICINESWEDEN_AUTOSEQ.out.likely_germline_vcf,
     )
 
     def ch_snvs_somatic = channel.empty().mix(
