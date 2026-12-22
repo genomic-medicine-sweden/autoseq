@@ -72,6 +72,106 @@
             "nextflow": "26.04.6"
         }
     },
+    "tumor only sample - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TEST.sv.gridss.vcf.gz"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TUMOR.gripss.filtered.somatic.vcf.gz",
+                    "TUMOR.gripss.filtered.somatic.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TUMOR.gripss.somatic.vcf.gz",
+                    "TUMOR.gripss.somatic.vcf.gz.tbi"
+                ]
+            ],
+            [
+                
+            ],
+            [
+                
+            ]
+        ],
+        "timestamp": "2026-12-22T10:26:47.152566",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "tumor only sample": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TUMOR.gripss.filtered.somatic.vcf.gz:d41d8cd98f00b204e9800998ecf8427e",
+                    "TUMOR.gripss.filtered.somatic.vcf.gz.tbi"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TEST",
+                        "case_id": "TEST",
+                        "tumor_id": "TUMOR",
+                        "analysis_type": "tumor_only"
+                    },
+                    "TUMOR.gripss.somatic.vcf.gz:d41d8cd98f00b204e9800998ecf8427e",
+                    "TUMOR.gripss.somatic.vcf.gz.tbi"
+                ]
+            ],
+            [
+                
+            ],
+            [
+                
+            ]
+        ],
+        "timestamp": "2026-12-22T10:25:52.074481",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
     "paired tumor and normal samples": {
         "content": [
             [
