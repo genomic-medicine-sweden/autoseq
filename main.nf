@@ -200,6 +200,8 @@ workflow GENOMICMEDICINESWEDEN_AUTOSEQ {
     jumble_cns                     = AUTOSEQ.out.jumble_cns                     // channel: [ val(meta), path(cns) ]
     likely_germline_tbi            = AUTOSEQ.out.likely_germline_tbi            // channel: [ val(meta), path(tbi) ]
     likely_germline_vcf            = AUTOSEQ.out.likely_germline_vcf            // channel: [ val(meta), path(vcf) ]
+    likely_somatic_tbi             = AUTOSEQ.out.likely_somatic_tbi             // channel: [ val(meta), path(tbi) ]
+    likely_somatic_vcf             = AUTOSEQ.out.likely_somatic_vcf             // channel: [ val(meta), path(vcf) ]
     msi_distribution               = AUTOSEQ.out.msi_distribution               // channel: [ val(meta), path(dis) ]
     msi_score                      = AUTOSEQ.out.msi_score                      // channel: [ val(meta), path(msi) ]
     msi_somatic                    = AUTOSEQ.out.msi_somatic                    // channel: [ val(meta), path(somatic) ]
