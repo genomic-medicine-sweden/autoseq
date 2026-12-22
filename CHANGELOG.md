@@ -53,6 +53,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #176 ](https://github.com/genomic-medicine-sweden/autoseq/pull/176) Added Mutect2 PON file paths for tumor-only tests.
 - [ #180 ](https://github.com/genomic-medicine-sweden/autoseq/pull/180) Added logic to skip `SAGE_SOMATIC` in `CALL_SOMATIC_SNVS` for tumor-only analyses.
 - [ #181 ](https://github.com/genomic-medicine-sweden/autoseq/pull/181) Enable tumor only support for `CALL_SOMATIC_SNVS`.
+- [ #190 ](https://github.com/genomic-medicine-sweden/autoseq/pull/190) Add tumor-only support to `GRIPSS_SOMATIC`.
 
 ### `Changed`
 
