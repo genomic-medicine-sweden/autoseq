@@ -118,6 +118,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #183 ](https://github.com/genomic-medicine-sweden/autoseq/pull/183) `CALL_SOMATIC_SNVS` config file to support tumor-only analysis.
 - [ #188 ](https://github.com/genomic-medicine-sweden/autoseq/pull/188) Added support for running `GRIDSS_ASSEMBLE/CALL` for tumor-only analysis.
 - [ #189 ](https://github.com/genomic-medicine-sweden/autoseq/pull/189) Add logic to ensure `GRIPSS_GERMLINE` only runs for tumor-normal analyses.
+- [ #191 ](https://github.com/genomic-medicine-sweden/autoseq/pull/191) Enable `CALL_SVS` for tumor-only analyses.
 
 ### `Fixed`
 

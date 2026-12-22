@@ -1,7 +1,7 @@
 {
     "Tumor Only analysis with '-profile test_tumor_only'": {
         "content": [
-            32,
+            38,
             {
                 "ANNOTATE_CNVS": {
                     "annotate_cnvs": "annotate_cnvs.py 1.0.0"
@@ -39,6 +39,21 @@
                 "GATK4_MUTECT2": {
                     "gatk4": "4.7.0.0"
                 },
+                "GRIDSS_ASSEMBLE": {
+                    "gridss": "2.13.2"
+                },
+                "GRIDSS_CALL": {
+                    "gridss": "2.13.2"
+                },
+                "GRIDSS_EXTRACTOVERLAPPINGFRAGMENTS": {
+                    "gridss": "2.13.2"
+                },
+                "GRIDSS_PREPROCESS": {
+                    "gridss": "2.13.2"
+                },
+                "GRIPSS_SOMATIC": {
+                    "gripss": 2.4
+                },
                 "JUMBLE_FRANKENPLOT": {
                     "Jumble": "0.6.0"
                 },
@@ -65,6 +80,9 @@
                     "PureCN": "2.12.0"
                 },
                 "SAMTOOLS_FLAGSTAT": {
+                    "samtools": 1.24
+                },
+                "SAMTOOLS_INDEX": {
                     "samtools": 1.24
                 },
                 "TYPEDPYD": {
@@ -143,7 +161,13 @@
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.filteringStats.tsv",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi",
                 "snvs/somatic/TEST_mutect2_pass_only.vcf.gz",
-                "snvs/somatic/TEST_mutect2_pass_only.vcf.gz.tbi"
+                "snvs/somatic/TEST_mutect2_pass_only.vcf.gz.tbi",
+                "svs",
+                "svs/somatic",
+                "svs/somatic/TUMOR.gripss.filtered.somatic.vcf.gz",
+                "svs/somatic/TUMOR.gripss.filtered.somatic.vcf.gz.tbi",
+                "svs/somatic/TUMOR.gripss.somatic.vcf.gz",
+                "svs/somatic/TUMOR.gripss.somatic.vcf.gz.tbi"
             ],
             [
                 "TUMOR.cns:md5,e41dbdf513a19b863d6b930db5ab8646",
@@ -176,10 +200,18 @@
                 [
                     "TEST_mutect2_pass_only.vcf.gz",
                     "7ce00feddbd986999b3ca4d31c38035d"
+                ],
+                [
+                    "TUMOR.gripss.filtered.somatic.vcf.gz",
+                    "d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                [
+                    "TUMOR.gripss.somatic.vcf.gz",
+                    "d41d8cd98f00b204e9800998ecf8427e"
                 ]
             ]
         ],
-        "timestamp": "2026-12-18T16:06:10.06821",
+        "timestamp": "2026-12-21T13:43:06.64194",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -187,7 +219,7 @@
     },
     "Tumor Only analysis with '-profile test_tumor_only' - stub": {
         "content": [
-            32,
+            38,
             {
                 "ANNOTATE_CNVS": {
                     "annotate_cnvs": "annotate_cnvs.py 1.0.0"
@@ -225,6 +257,21 @@
                 "GATK4_MUTECT2": {
                     "gatk4": "4.7.0.0"
                 },
+                "GRIDSS_ASSEMBLE": {
+                    "gridss": "2.13.2"
+                },
+                "GRIDSS_CALL": {
+                    "gridss": "2.13.2"
+                },
+                "GRIDSS_EXTRACTOVERLAPPINGFRAGMENTS": {
+                    "gridss": "2.13.2"
+                },
+                "GRIDSS_PREPROCESS": {
+                    "gridss": "2.13.2"
+                },
+                "GRIPSS_SOMATIC": {
+                    "gripss": 2.4
+                },
                 "JUMBLE_FRANKENPLOT": {
                     "Jumble": "0.6.0"
                 },
@@ -251,6 +298,9 @@
                     "PureCN": "2.12.0"
                 },
                 "SAMTOOLS_FLAGSTAT": {
+                    "samtools": 1.24
+                },
+                "SAMTOOLS_INDEX": {
                     "samtools": 1.24
                 },
                 "TYPEDPYD": {
@@ -328,10 +378,16 @@
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.filteringStats.tsv",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi",
                 "snvs/somatic/TEST_mutect2_pass_only.vcf.gz",
-                "snvs/somatic/TEST_mutect2_pass_only.vcf.gz.tbi"
+                "snvs/somatic/TEST_mutect2_pass_only.vcf.gz.tbi",
+                "svs",
+                "svs/somatic",
+                "svs/somatic/TUMOR.gripss.filtered.somatic.vcf.gz",
+                "svs/somatic/TUMOR.gripss.filtered.somatic.vcf.gz.tbi",
+                "svs/somatic/TUMOR.gripss.somatic.vcf.gz",
+                "svs/somatic/TUMOR.gripss.somatic.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-12-18T16:08:32.306678",
+        "timestamp": "2026-12-21T13:45:50.898797",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
