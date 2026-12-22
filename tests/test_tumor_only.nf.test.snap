@@ -182,6 +182,7 @@
                 "TUMOR_ann.cns:md5,27d3bbef1a64909bb9177a7ccfec1c4b",
                 "TUMOR_segments.bedgraph:md5,9e0c544b55f85ef593dfd8d65865d583",
                 "TUMOR.DPYD.csv:md5,1421172466850143df4b9eca249156dc",
+                "TUMOR.DPYD.json:md5,d2035d04b6bba7cdad1da8b35309f9bd",
                 "TUMOR_msisensor2:md5,a3290f7539dbbf83777e8590156c0e28",
                 "TUMOR_msisensor2_dis:md5,3a62613abc886884aa4b0ddcabbfed3c",
                 "TUMOR_msisensor2_somatic:md5,d41d8cd98f00b204e9800998ecf8427e",
