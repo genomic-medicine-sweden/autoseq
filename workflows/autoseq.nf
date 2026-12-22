@@ -506,6 +506,8 @@ workflow AUTOSEQ {
     gripss_germline_unfiltered_vcf = CALL_SVS.out.gripss_germline_unfiltered_vcf                    // channel: [ val(meta), path(vcf), path(tbi) ]
     gripss_somatic_filtered_vcf    = CALL_SVS.out.gripss_somatic_filtered_vcf                       // channel: [ val(meta), path(vcf), path(tbi) ]
     gripss_somatic_unfiltered_vcf  = CALL_SVS.out.gripss_somatic_unfiltered_vcf                     // channel: [ val(meta), path(vcf), path(tbi) ]
+    likely_germline_tbi            = CLASSIFY_TUMOR_ONLY_SNVS.out.likely_germline_tbi               // channel: [ val(meta), path(tbi) ]
+    likely_germline_vcf            = CLASSIFY_TUMOR_ONLY_SNVS.out.likely_germline_vcf               // channel: [ val(meta), path(vcf) ]
     hetsnps_tbi                    = PREPARE_HETSNPS_FOR_FRANKENPLOT.out.tbi                        // channel: [ val(meta), path(tbi) ]
     hetsnps_vcf                    = PREPARE_HETSNPS_FOR_FRANKENPLOT.out.vcf                        // channel: [ val(meta), path(vcf) ]
     hs_metrics                     = QC_ALIGNMENT.out.hs_metrics                                    // channel: [ val(meta), path(metrics) ]
