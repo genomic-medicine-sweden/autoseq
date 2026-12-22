@@ -160,11 +160,11 @@
                 "snvs/germline",
                 "snvs/germline/TEST.likely_germline.vcf.gz",
                 "snvs/germline/TEST.likely_germline.vcf.gz.tbi",
-                "snvs/germline/TEST.likely_somatic.vcf.gz",
-                "snvs/germline/TEST.likely_somatic.vcf.gz.tbi",
                 "snvs/somatic",
                 "snvs/somatic/TEST-all.somatic.vep.vcf.gz",
                 "snvs/somatic/TEST-all.somatic.vep.vcf.gz.tbi",
+                "snvs/somatic/TEST.likely_somatic.vcf.gz",
+                "snvs/somatic/TEST.likely_somatic.vcf.gz.tbi",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.filteringStats.tsv",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi",
@@ -183,9 +183,6 @@
                 "TUMOR_segments.bedgraph:md5,9e0c544b55f85ef593dfd8d65865d583",
                 "TUMOR.DPYD.csv:md5,1421172466850143df4b9eca249156dc",
                 "TUMOR.DPYD.json:md5,d2035d04b6bba7cdad1da8b35309f9bd",
-                "TUMOR_msisensor2:md5,a3290f7539dbbf83777e8590156c0e28",
-                "TUMOR_msisensor2_dis:md5,3a62613abc886884aa4b0ddcabbfed3c",
-                "TUMOR_msisensor2_somatic:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "TEST.contamination.table:md5,a47aaa6933a5cfd12bcba937d74c0991",
                 "TUMOR.flagstat:md5,9140f04f5f15fcb58cdb04c1c061c650",
                 "TEST_mutect2_filtered.vcf.gz.filteringStats.tsv:md5,63b2aba1294917fe23939a1559a37a7b"
@@ -202,11 +199,11 @@
                     "d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 [
-                    "TEST.likely_somatic.vcf.gz",
+                    "TEST-all.somatic.vep.vcf.gz",
                     "d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 [
-                    "TEST-all.somatic.vep.vcf.gz",
+                    "TEST.likely_somatic.vcf.gz",
                     "d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 [
@@ -227,7 +224,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-22T12:38:51.104578",
+        "timestamp": "2026-12-22T13:07:14.997537",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -393,11 +390,11 @@
                 "snvs/germline",
                 "snvs/germline/TEST.likely_germline.vcf.gz",
                 "snvs/germline/TEST.likely_germline.vcf.gz.tbi",
-                "snvs/germline/TEST.likely_somatic.vcf.gz",
-                "snvs/germline/TEST.likely_somatic.vcf.gz.tbi",
                 "snvs/somatic",
                 "snvs/somatic/TEST-all.somatic.vep.vcf.gz",
                 "snvs/somatic/TEST-all.somatic.vep.vcf.gz.tbi",
+                "snvs/somatic/TEST.likely_somatic.vcf.gz",
+                "snvs/somatic/TEST.likely_somatic.vcf.gz.tbi",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.filteringStats.tsv",
                 "snvs/somatic/TEST_mutect2_filtered.vcf.gz.tbi",
@@ -411,7 +408,7 @@
                 "svs/somatic/TUMOR.gripss.somatic.vcf.gz.tbi"
             ]
         ],
-        "timestamp": "2026-12-22T12:43:56.005514",
+        "timestamp": "2026-12-22T13:00:20.487585",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
