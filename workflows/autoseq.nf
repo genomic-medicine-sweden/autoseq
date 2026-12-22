@@ -14,6 +14,7 @@ include { MULTIQC                                             } from '../modules
 include { FASTP                                               } from '../modules/nf-core/fastp/main'
 include { CAT_FASTQ                                           } from '../modules/nf-core/cat/fastq/main'
 include { SAMTOOLS_INDEX                                      } from '../modules/nf-core/samtools/index/main'
+include { CLASSIFY_TUMOR_ONLY_SNVS                            } from '../modules/local/classify_tumor_only_snvs/main'
 include { PREPARE_HETSNPS_FOR_FRANKENPLOT                     } from '../modules/local/prepare_hetsnps_for_frankenplot/main'
 
 include { ALIGNMENT                                           } from '../subworkflows/local/alignment/main.nf'
@@ -275,9 +276,10 @@ workflow AUTOSEQ {
     ch_versions = ch_versions.mix(CALL_SOMATIC_SNVS.out.versions)
 
     //
-    // SUBWORKFLOW: GERMLINE Variant Calling
+    // GERMLINE Variant calling and classification
     //
 
+    // CALL_GERMLINE_SNVS for tumor-normal analyses
     ch_germline_input = normal_ch
         .combine(ch_interval_list)
         .map { _case_id, meta, bam, bai, _meta_intervals, intervals ->
@@ -296,6 +298,18 @@ workflow AUTOSEQ {
         val_ensemblvep_version,
         val_genome,
         val_vep_species,
+    )
+
+    // CLASSIFY_TUMOR_ONLY_SNVS for tumor-only analyses
+    ch_classify_tumor_only_snvs_in = CALL_SOMATIC_SNVS.out.vep_vcf
+        .filter {
+            meta, _vcf ->
+            meta.analysis_type == "tumor_only"
+        }
+
+    CLASSIFY_TUMOR_ONLY_SNVS(
+        ch_classify_tumor_only_snvs_in,
+        val_tumor_only_gnomad_af_threshold
     )
 
     //
@@ -484,6 +498,10 @@ workflow AUTOSEQ {
     hetsnps_vcf                    = PREPARE_HETSNPS_FOR_FRANKENPLOT.out.vcf                        // channel: [ val(meta), path(vcf) ]
     hs_metrics                     = QC_ALIGNMENT.out.hs_metrics                                    // channel: [ val(meta), path(metrics) ]
     jumble_cns                     = CALL_CNVS.out.jumble_cns                                       // channel: [ val(meta), path(cns) ]
+    likely_germline_tbi            = CLASSIFY_TUMOR_ONLY_SNVS.out.likely_germline_tbi               // channel: [ val(meta), path(tbi) ]
+    likely_germline_vcf            = CLASSIFY_TUMOR_ONLY_SNVS.out.likely_germline_vcf               // channel: [ val(meta), path(vcf) ]
+    likely_somatic_tbi             = CLASSIFY_TUMOR_ONLY_SNVS.out.likely_somatic_tbi                // channel: [ val(meta), path(tbi) ]
+    likely_somatic_vcf             = CLASSIFY_TUMOR_ONLY_SNVS.out.likely_somatic_vcf                // channel: [ val(meta), path(vcf) ]
     msi_distribution               = PROFILE_TUMOR_BIOMARKERS.out.msi_distribution                  // channel: [ val(meta), path(dis) ]
     msi_score                      = PROFILE_TUMOR_BIOMARKERS.out.msi_score                         // channel: [ val(meta), path(msi) ]
     msi_somatic                    = PROFILE_TUMOR_BIOMARKERS.out.msi_somatic                       // channel: [ val(meta), path(somatic) ]
