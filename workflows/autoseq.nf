@@ -312,6 +312,18 @@ workflow AUTOSEQ {
         val_tumor_only_gnomad_af_threshold
     )
 
+    // Ensure correct output file for each analysis type
+    // - tumor_normal analysis: from CALL_SOMATIC_SNVS
+    // - tumor_only analysis: from CLASSIFY_TUMOR_ONLY_SNVS
+
+    ch_somatic_vcf = CALL_SOMATIC_SNVS.out.somatic_vcf
+        .filter { meta, _vcf -> meta.analysis_type == "tumor_normal" }
+        .mix(CLASSIFY_TUMOR_ONLY_SNVS.out.somatic_vcf)
+
+    ch_somatic_tbi = CALL_SOMATIC_SNVS.out.somatic_tbi
+        .filter { meta, _tbi -> meta.analysis_type == "tumor_normal" }
+        .mix(CLASSIFY_TUMOR_ONLY_SNVS.out.somatic_tbi)
+
     //
     // SUBWORKFLOW: CNV Calling
     //
@@ -513,8 +525,8 @@ workflow AUTOSEQ {
     sage_vcf                       = CALL_SOMATIC_SNVS.out.sage_vcf                                 // channel: [ val(meta), path(vcf) ]
     seg                            = CALL_CNVS.out.seg                                              // channel: [ val(meta), path(seg) ]
     segments_bedgraph              = CALL_CNVS.out.segments_bedgraph                                // channel: [ val(meta), path(bedgraph) ]
-    somatic_tbi                    = CALL_SOMATIC_SNVS.out.somatic_tbi                              // channel: [ val(meta), path(tbi) ]
-    somatic_vcf                    = CALL_SOMATIC_SNVS.out.somatic_vcf                              // channel: [ val(meta), path(vcf) ]
+    somatic_tbi                    = ch_somatic_tbi                                                 // channel: [ val(meta), path(tbi) ]
+    somatic_vcf                    = ch_somatic_vcf                                                 // channel: [ val(meta), path(vcf) ]
     vep_tbi                        = CALL_SOMATIC_SNVS.out.vep_tbi                                  // channel: [ val(meta), path(tbi) ]
     vep_vcf                        = CALL_SOMATIC_SNVS.out.vep_vcf                                  // channel: [ val(meta), path(vcf) ]
     versions                       = ch_versions                                                    // channel: [ path(versions.yml) ]
