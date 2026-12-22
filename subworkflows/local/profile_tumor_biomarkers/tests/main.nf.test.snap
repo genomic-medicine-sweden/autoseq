@@ -112,7 +112,7 @@
                     
                 ],
                 "purecn_loh_csv": [
-                    
+
                 ],
                 "purecn_pdf": [
                     [
@@ -129,11 +129,217 @@
                     ]
                 ],
                 "purecn_variants_csv": [
-                    
+
                 ]
             }
         ],
         "timestamp": "2026-12-04T12:08:16.062398644",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "tumor only - stub": {
+        "content": [
+            {
+                "dpyd_csv": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR.DPYD.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "dpyd_json": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR.DPYD.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "frankenplot_html": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR.frankenplot.html:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "frankenplot_png": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR.frankenplot.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "msi_distribution": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR_dis:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "msi_score": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "msi_somatic": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR_somatic:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "purecn_csv": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        "TUMOR_purecn.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "purecn_genes_csv": [
+
+                ],
+                "purecn_loh_csv": [
+
+                ],
+                "purecn_pdf": [
+                    [
+                        {
+                            "id": "TUMOR",
+                            "case_id": "TEST",
+                            "sample_name": "TUMOR",
+                            "sample_type": "tumor"
+                        },
+                        [
+                            "TUMOR_purecn.pdf:md5,d41d8cd98f00b204e9800998ecf8427e",
+                            "TUMOR_purecn_local_optima.pdf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        ]
+                    ]
+                ],
+                "purecn_variants_csv": [
+
+                ]
+            }
+        ],
+        "timestamp": "2026-12-22T16:13:38.985903",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "tumor only": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor"
+                    },
+                    "TUMOR_purecn.csv:md5,6509c326c007900ef35aed58bfc34d55"
+                ]
+            ],
+            [
+
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor"
+                    },
+                    "TUMOR.DPYD.csv:md5,4e966b6e924ce8660de4b9a0ed971f07"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor"
+                    },
+                    "TUMOR.DPYD.json:md5,4c63101c786af43f474ddfcf561f7ca4"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor"
+                    },
+                    "TUMOR.frankenplot.html"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor"
+                    },
+                    "TUMOR.frankenplot.png"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "TUMOR",
+                        "case_id": "TEST",
+                        "sample_name": "TUMOR",
+                        "sample_type": "tumor"
+                    },
+                    "TUMOR_dis:md5,3a62613abc886884aa4b0ddcabbfed3c"
+                ]
+            ],
+            [
+
+            ],
+            [
+
+            ]
+        ],
+        "timestamp": "2026-12-22T16:13:16.95002",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
@@ -153,7 +359,7 @@
                 ]
             ],
             [
-                
+
             ],
             [
                 [
