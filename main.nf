@@ -357,6 +357,8 @@ workflow {
         GENOMICMEDICINESWEDEN_AUTOSEQ.out.hetsnps_vcf,
         GENOMICMEDICINESWEDEN_AUTOSEQ.out.likely_germline_tbi,
         GENOMICMEDICINESWEDEN_AUTOSEQ.out.likely_germline_vcf,
+        GENOMICMEDICINESWEDEN_AUTOSEQ.out.likely_somatic_tbi,
+        GENOMICMEDICINESWEDEN_AUTOSEQ.out.likely_somatic_vcf,
     )
 
     def ch_snvs_somatic = channel.empty().mix(
