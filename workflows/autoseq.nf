@@ -354,12 +354,10 @@ workflow AUTOSEQ {
         }
 
     def ch_germline_taf_input = tumor_ch
+        .filter {_case_id, meta, _bam, _bai -> meta.analysis_type == "tumor_normal" } // Ensure only samples from tumor-normal cases are included
         .join(ch_germline_vep_vcf_by_case)
         .map { _case_id, meta, tumor_bam, tumor_bai, germline_vcf, germline_tbi ->
             return [meta, tumor_bam, tumor_bai, germline_vcf, germline_tbi]
-        }
-        .filter { meta, _tumor_bam, _tumor_bai, _germline_vcf, _germline_tbi ->
-            meta.analysis_type == "tumor-normal"
         }
 
     ANNOTATE_GERMLINE_TAF(
