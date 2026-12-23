@@ -58,6 +58,7 @@ Initial release of genomic-medicine-sweden/autoseq, created with the [nf-core](h
 - [ #194 ](https://github.com/genomic-medicine-sweden/autoseq/pull/194) Added `tumor_only_gnomad_af_threshold` input parameter.
 - [ #195 ](https://github.com/genomic-medicine-sweden/autoseq/pull/195) Added `CLASSIFY_TUMOR_ONLY_SNVS` module for tumor-only analysis.
 - [ #196 ](https://github.com/genomic-medicine-sweden/autoseq/pull/196) Added tumor-only support to `PROFILE_TUMOR_BIOMARKERS`.
+- [ #197 ](https://github.com/genomic-medicine-sweden/autoseq/pull/197) Added tumor-only test for `CALL_CNVS`.
 
 ### `Changed`
 
