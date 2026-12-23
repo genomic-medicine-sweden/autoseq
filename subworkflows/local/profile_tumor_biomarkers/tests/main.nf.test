@@ -189,4 +189,147 @@ nextflow_workflow {
         }
     }
 
+    test("tumor only") {
+
+        when {
+
+            workflow {
+                """
+                input[0] = channel.of([
+                    [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/purecn/test.paired_end.sorted.cnr', checkIfExists: true)
+                ])
+                input[1] = channel.of([
+                    [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/purecn/test.paired_end.sorted.seg', checkIfExists: true)
+                ])
+                input[2] = channel.of([
+                    [ id:'TEST', case_id:'TEST', tumor_id:'TUMOR'],
+                    file(params.pipelines_testdata_base_path + 'testdata/purecn/test.mutect2_calls.vcf.gz', checkIfExists: true)
+                ])
+                input[3] = channel.of(
+                    [
+                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/bam/1234T_dedup.bam', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'testdata/bam/1234T_dedup.bai', checkIfExists: true)
+                    ]
+                )
+                input[4] = channel.empty()
+                input[5] = channel.empty()
+                input[6] = channel.of(
+                    [
+                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/jumble/tumor/TUMOR.cns', checkIfExists: true)
+                    ],
+                    [
+                        [ id:'NORMAL', case_id:'TEST', sample_name:'NORMAL', sample_type:'normal' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/jumble/normal/NORMAL.cns', checkIfExists: true)
+                    ]
+                )
+                input[7] = channel.of(
+                    [
+                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/jumble/tumor/TUMOR.jumble.csv', checkIfExists: true)
+                    ],
+                    [
+                        [ id:'NORMAL', case_id:'TEST', sample_name:'NORMAL', sample_type:'normal' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/jumble/normal/NORMAL.jumble.csv', checkIfExists: true)
+                    ]
+                )
+                input[8] = UNTAR_MSISENSOR2_MODELS.out.untar.collect()
+                input[9] = channel.of([
+                    [ id:'TEST', case_id:'TEST', tumor_id:'TUMOR', normal_id:'NORMAL' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_NORMAL-all.somatic.vep.vcf.gz', checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                // PDFs are non-deterministic (R embeds timestamps), so assert existence only
+                { assert workflow.out.purecn_pdf[0][1].every { f -> file(f).exists() } },
+                { assert snapshot(
+                    workflow.out.purecn_csv,
+                    workflow.out.purecn_genes_csv,
+                    workflow.out.dpyd_csv,
+                    workflow.out.dpyd_json,
+                    // The Frankenplot HTML and PNG embed run-specific content, so only their names are asserted
+                    workflow.out.frankenplot_html.collect { meta, html -> [meta, file(html).name] },
+                    workflow.out.frankenplot_png.collect { meta, png -> [meta, file(png).name] },
+                    workflow.out.msi_distribution,
+                    workflow.out.msi_score,
+                    workflow.out.msi_somatic,
+                ).match() }
+            )
+        }
+    }
+
+    test("tumor only - stub") {
+
+        options "-stub"
+
+        when {
+
+            workflow {
+                """
+                input[0] = channel.of([
+                    [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/purecn/test.paired_end.sorted.cnr', checkIfExists: true)
+                ])
+                input[1] = channel.of([
+                    [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/purecn/test.paired_end.sorted.seg', checkIfExists: true)
+                ])
+                input[2] = channel.of([
+                    [ id:'TEST', case_id:'TEST', tumor_id:'TUMOR'],
+                    file(params.pipelines_testdata_base_path + 'testdata/purecn/test.mutect2_calls.vcf.gz', checkIfExists: true)
+                ])
+                input[3] = channel.of(
+                    [
+                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/bam/1234T_dedup.bam', checkIfExists: true),
+                        file(params.pipelines_testdata_base_path + 'testdata/bam/1234T_dedup.bai', checkIfExists: true)
+                    ]
+                )
+                input[4] = channel.empty()
+                input[5] = channel.empty()
+                input[6] = channel.of(
+                    [
+                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/jumble/tumor/TUMOR.cns', checkIfExists: true)
+                    ],
+                    [
+                        [ id:'NORMAL', case_id:'TEST', sample_name:'NORMAL', sample_type:'normal' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/jumble/normal/NORMAL.cns', checkIfExists: true)
+                    ]
+                )
+                input[7] = channel.of(
+                    [
+                        [ id:'TUMOR', case_id:'TEST', sample_name:'TUMOR', sample_type:'tumor' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/jumble/tumor/TUMOR.jumble.csv', checkIfExists: true)
+                    ],
+                    [
+                        [ id:'NORMAL', case_id:'TEST', sample_name:'NORMAL', sample_type:'normal' ],
+                        file(params.pipelines_testdata_base_path + 'testdata/jumble/normal/NORMAL.jumble.csv', checkIfExists: true)
+                    ]
+                )
+                input[8] = UNTAR_MSISENSOR2_MODELS.out.untar.collect()
+                input[9] = channel.of([
+                    [ id:'TEST', case_id:'TEST', tumor_id:'TUMOR', normal_id:'NORMAL' ],
+                    file(params.pipelines_testdata_base_path + 'testdata/vcf/TUMOR_NORMAL-all.somatic.vep.vcf.gz', checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(sanitizeOutput(workflow.out)).match() }
+            )
+        }
+    }
+
 }
